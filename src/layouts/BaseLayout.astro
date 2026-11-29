@@ -20,9 +20,13 @@ const {
 } = Astro.props;
 
 const canonicalUrl = `https://honda.cat${canonicalPath}`;
-const ogImageUrl = image.startsWith('http')
-  ? image
-  : `https://honda.cat${image.startsWith('/') ? '' : '/'}${image}`;
+const safeOgImage =
+  image && !image.toLowerCase().endsWith('.svg')
+    ? image
+    : '/images/cats/hero-paddock.png';
+const ogImageUrl = safeOgImage.startsWith('http')
+  ? safeOgImage
+  : `https://honda.cat${safeOgImage.startsWith('/') ? '' : '/'}${safeOgImage}`;
 ---
 
 <!doctype html>
@@ -40,12 +44,14 @@ const ogImageUrl = image.startsWith('http')
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:alt" content={title} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@hondacats" />
     <meta name="twitter:creator" content="@hondacats" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={title} />
     <meta name="generator" content={Astro.generator} />
 
     <!-- Favicon & Touch Icons (ベタ塗り高視認性アイコン) -->

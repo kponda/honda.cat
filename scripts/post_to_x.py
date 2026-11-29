@@ -9,6 +9,9 @@ Posts new article announcements to X using the persona/tone of the assigned cat 
   - naomi: Naomi (Veteran black cat mechanic, circuit maintenance clinic, tsundere craftsman, '〜なんだよ！')
 
 Supports:
+  - Clickable X Website Card (`summary_large_image`) mode by default via page OGP/Twitter Card tags
+  - Optional native hero image upload (`--attach-media`)
+  - Live OGP/Twitter Card readiness check before posting (`--skip-card-check` to bypass)
   - Gemini API (gemini-2.5-flash) for dynamic, vibrant reporter copywriting
   - Robust template fallback when Gemini API is unavailable or rate-limited
   - OAuth 1.0a authentication (via requests_oauthlib or pure standard library fallback)
@@ -126,6 +129,80 @@ def resolve_hero_image_path(article_data: dict[str, Any]) -> Path | None:
     return default_hero if default_hero.is_file() else None
 
 
+def _extract_meta_content(html: str, attr_name: str, attr_value: str) -> str | None:
+    """Extract the content attribute of a <meta> tag regardless of attribute order or quotes."""
+    for tag_match in re.finditer(r"<meta\b[^>]*>", html, flags=re.IGNORECASE):
+        tag = tag_match.group(0)
+        name_match = re.search(
+            rf'\b{re.escape(attr_name)}\s*=\s*(["\']){re.escape(attr_value)}\1',
+            tag,
+            flags=re.IGNORECASE,
+        )
+        if not name_match:
+            continue
+        content_match = re.search(r'\bcontent\s*=\s*(["\'])(.*?)\1', tag, flags=re.IGNORECASE)
+        if content_match:
+            return content_match.group(2).strip()
+    return None
+
+
+def wait_for_card_ready(
+    article_url: str,
+    max_attempts: int = 12,
+    interval_seconds: float = 5.0,
+) -> bool:
+    """Verify the live article URL and its Twitter Card image are reachable before posting."""
+    headers = {"User-Agent": "HondaCatPublisher/1.0"}
+
+    for attempt in range(1, max_attempts + 1):
+        try:
+            req = urllib.request.Request(article_url, headers=headers, method="GET")
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                if resp.status != 200:
+                    raise RuntimeError(f"article HTTP {resp.status}")
+                html = resp.read().decode("utf-8", errors="replace")
+
+            card_type = _extract_meta_content(html, "name", "twitter:card")
+            if not card_type or card_type.lower() != "summary_large_image":
+                raise RuntimeError(f"unexpected twitter:card={card_type!r}")
+
+            image_url = _extract_meta_content(html, "name", "twitter:image") or _extract_meta_content(
+                html, "property", "og:image"
+            )
+            if not image_url:
+                raise RuntimeError("missing twitter:image / og:image meta tag")
+
+            img_status = 0
+            img_content_type = ""
+            try:
+                img_req = urllib.request.Request(image_url, headers=headers, method="HEAD")
+                with urllib.request.urlopen(img_req, timeout=10) as img_resp:
+                    img_status = img_resp.status
+                    img_content_type = (img_resp.headers.get("Content-Type") or "").lower()
+            except urllib.error.HTTPError as e:
+                if e.code in (403, 405):
+                    img_req = urllib.request.Request(image_url, headers=headers, method="GET")
+                    with urllib.request.urlopen(img_req, timeout=10) as img_resp:
+                        img_status = img_resp.status
+                        img_content_type = (img_resp.headers.get("Content-Type") or "").lower()
+                else:
+                    raise
+
+            mime = img_content_type.split(";", 1)[0].strip()
+            if img_status != 200 or not mime.startswith("image/") or mime == "image/svg+xml":
+                raise RuntimeError(f"invalid image response (status={img_status}, content-type={img_content_type!r})")
+
+            print(f"✅ Verified live article & Twitter Card image ready: {image_url}")
+            return True
+        except Exception as e:
+            print(f"⏳ Card pre-flight check attempt {attempt}/{max_attempts} not ready ({e})")
+            if attempt < max_attempts:
+                time.sleep(interval_seconds)
+
+    print("⚠️ Live Twitter Card pre-flight check did not pass within timeout; proceeding with X post anyway.")
+    return False
+
+
 def prepare_image_bytes(image_path: Path) -> tuple[bytes, str, str]:
     """Convert WebP/PNG/JPEG hero image to RGB JPEG bytes suitable for X media upload."""
     try:
@@ -238,20 +315,21 @@ def send_tweet(text: str, dry_run: bool = False, media_path: Path | None = None)
     has_bearer = bool(bearer_token or (access_token and not (api_key and api_secret)))
 
     if dry_run:
-        img_info = "none"
         if media_path is not None:
             img_bytes, mime_type, filename = prepare_image_bytes(media_path)
-            img_info = f"{media_path} -> {filename} ({len(img_bytes) // 1024} KB, {mime_type})"
+            media_line = f"🖼️ [DRY-RUN] Hero media attachment: {media_path} -> {filename} ({len(img_bytes) // 1024} KB, {mime_type})"
+        else:
+            media_line = "🔗 [DRY-RUN] Card mode: X Website Card (summary_large_image via OGP/Twitter Card; no native media attached)"
         if not has_oauth1 and not has_bearer:
             print("ℹ️ X API credentials not fully set, but running in dry-run mode.")
-            print(f"🖼️ [DRY-RUN] Hero media attachment: {img_info}")
+            print(media_line)
             return {"data": {"id": "dry_run_sample_id", "text": text}}
         auth_mode = "OAuth 1.0a (User Context)" if has_oauth1 else "OAuth 2.0 (Bearer Token)"
         print(f"🔍 [DRY-RUN] Tweet would be posted via {auth_mode} to {X_API_URL}:")
         print("--------------------------------------------------")
         print(text)
         print("--------------------------------------------------")
-        print(f"🖼️ [DRY-RUN] Hero media attachment: {img_info}")
+        print(media_line)
         print(f"Character count approx: {len(text)} chars")
         return {"data": {"id": "dry_run_id", "text": text}}
 
@@ -409,52 +487,52 @@ def build_fallback_tweet(article_data: dict[str, Any]) -> str:
             return (
                 f"🚨【電撃速報】マルク編集長ニャ🐾\n"
                 f"【{clean_title}】深い敬意と感謝を込めて、公式発表の事実と軌跡を速報記事にまとめたニャ🏁\n"
-                f"{url}\n"
-                f"#honda_cat {custom_tag}"
+                f"#honda_cat {custom_tag}\n"
+                f"{url}"
             )
         prefix = "🚨【電撃速報】"
         if featured_cat == "marc":
             return (
                 f"{prefix}マルク編集長ニャ！🐾\n"
                 f"【{clean_title}】公式発表が入ったニャ！今すぐ事実関係をチェックするニャ🏁\n"
-                f"{url}\n"
-                f"#honda_cat {custom_tag}"
+                f"#honda_cat {custom_tag}\n"
+                f"{url}"
             )
         elif featured_cat == "suzuka":
             return (
                 f"{prefix}特派員スズカです！📸\n"
                 f"【{clean_title}】公式発表の速報をお届けします！詳細はこちらです🏁\n"
-                f"{url}\n"
-                f"#honda_cat {custom_tag}"
+                f"#honda_cat {custom_tag}\n"
+                f"{url}"
             )
         else:
             return (
                 f"{prefix}現場のナオミよ🔧\n"
                 f"【{clean_title}】見逃せない公式発表よ、きっちり読んでおきなさいよね！\n"
-                f"{url}\n"
-                f"#honda_cat {custom_tag}"
+                f"#honda_cat {custom_tag}\n"
+                f"{url}"
             )
 
     if featured_cat == "marc":
         body = (
             f"アミーゴ！マルク編集長ニャ！🐾\n"
             f"【{clean_title}】を公開したニャ！極限バトルとスーパーセーブの神髄を今すぐチェックするニャ🏁\n"
-            f"{url}\n"
-            f"#honda_cat {custom_tag}"
+            f"#honda_cat {custom_tag}\n"
+            f"{url}"
         )
     elif featured_cat == "suzuka":
         body = (
             f"パドック特派員スズカです！📸✨\n"
             f"【{clean_title}】をアップしました！現場の熱気と激しい走りをバッチリ激写＆レポートですよ🏁\n"
-            f"{url}\n"
-            f"#honda_cat {custom_tag}"
+            f"#honda_cat {custom_tag}\n"
+            f"{url}"
         )
     else:  # naomi
         body = (
             f"ったく…メカニックのナオミよ🔧\n"
             f"【{clean_title}】を書いたわ。タイム削る前にまずきっちり整備しなさいよね！…べ、別にあんたの心配じゃないわよ。\n"
-            f"{url}\n"
-            f"#honda_cat {custom_tag}"
+            f"#honda_cat {custom_tag}\n"
+            f"{url}"
         )
 
     return body
@@ -624,6 +702,16 @@ def main() -> int:
         action="store_true",
         help="Publish all unposted articles found (use with caution)",
     )
+    parser.add_argument(
+        "--attach-media",
+        action="store_true",
+        help="Attach hero image as native X media (clicking enlarges image instead of opening article link card)",
+    )
+    parser.add_argument(
+        "--skip-card-check",
+        action="store_true",
+        help="Skip live OGP/Twitter Card readiness check before posting",
+    )
     args = parser.parse_args()
 
     posted_slugs = load_posted_slugs()
@@ -664,7 +752,10 @@ def main() -> int:
 
         print(f"\n📝 Generating post for: {slug} (Reporter: {cat_name})")
         tweet_text = generate_tweet_text(article)
-        media_path = resolve_hero_image_path(article)
+        media_path = resolve_hero_image_path(article) if args.attach_media else None
+
+        if not args.attach_media and not args.dry_run and not args.skip_card_check:
+            wait_for_card_ready(f"{BASE_URL}/articles/{slug}/")
 
         print(f"💬 Tweet Preview ({len(tweet_text)} chars):\n{tweet_text}\n")
 
