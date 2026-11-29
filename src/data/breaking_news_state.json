@@ -1,11 +1,33 @@
 {
   "version": "1.0",
-  "lastScoutedAt": "2026-11-29T14:05:02.758436+00:00",
+  "lastScoutedAt": "2026-11-29T23:09:56.740369+00:00",
   "dailyPublishedCount": {
     "2026-11-28": 1,
-    "2026-11-29": 1
+    "2026-11-29": 2
   },
   "events": [
+    {
+      "canonicalEventKey": "2026-11-29-alex-marquez-hospitalised-severe-bronchospasm-valencia",
+      "eventType": "injury_comeback",
+      "primaryEntities": [
+        "Alex Marquez",
+        "BK8 Gresini Racing MotoGP",
+        "Marc Marquez",
+        "MotoGP"
+      ],
+      "headlineJa": "【MotoGP】アレックス・マルケスが重度の気管支痙攣で緊急入院！最終戦バレンシア決勝を無念の欠場、兄マルクの引退レースで涙の離脱",
+      "headlineEn": "Alex Marquez Hospitalised with Severe Bronchospasm, Forced to Sit Out Valencia GP Finale and Brother Marc's Last Race",
+      "impactScore": 76,
+      "sensitivityLevel": "normal",
+      "status": "published",
+      "firstDetectedAt": "2026-11-29T23:00:26.673322+00:00",
+      "publishedAt": "2026-11-29",
+      "articleId": "2026-11-29-breaking-alex-marquez-hospitalised-severe-bronchospasm-valencia",
+      "sourceUrls": [
+        "https://www.motogp.com/en/news/2026/11/29/alex-marquez-to-miss-sundays-valencia-grand-prix/1269080",
+        "https://twitter.com/GresiniRacing"
+      ]
+    },
     {
       "canonicalEventKey": "2026-11-28-dani-pedrosa-bids-farewell-red-bull-ktm-test-role",
       "eventType": "retirement",
