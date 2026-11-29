@@ -1,10 +1,32 @@
 {
   "version": "1.0",
-  "lastScoutedAt": "2026-11-28T02:29:49.426621+00:00",
+  "lastScoutedAt": "2026-11-29T14:05:02.758436+00:00",
   "dailyPublishedCount": {
-    "2026-11-28": 1
+    "2026-11-28": 1,
+    "2026-11-29": 1
   },
   "events": [
+    {
+      "canonicalEventKey": "2026-11-28-dani-pedrosa-bids-farewell-red-bull-ktm-test-role",
+      "eventType": "retirement",
+      "primaryEntities": [
+        "Dani Pedrosa",
+        "Red Bull KTM Factory Racing",
+        "KTM",
+        "MotoGP"
+      ],
+      "headlineJa": "【MotoGP】ダニ・ペドロサが8年間務めたKTM開発テストライダーを電撃退任！RC16の躍進を支えたレジェンドが一つの時代に幕",
+      "headlineEn": "Dani Pedrosa Bids Farewell to Red Bull KTM Factory Racing Test Rider Role After Eight Groundbreaking Seasons",
+      "impactScore": 82,
+      "sensitivityLevel": "tribute_respectful",
+      "status": "published",
+      "firstDetectedAt": "2026-11-29T13:58:41.881325+00:00",
+      "publishedAt": "2026-11-29",
+      "articleId": "2026-11-29-breaking-dani-pedrosa-bids-farewell-red-bull-ktm-test-rider-role",
+      "sourceUrls": [
+        "https://www.motogp.com/en/news/2026/11/28/pedrosa-bids-farewell-to-red-bull-ktm-testing-role/1268932"
+      ]
+    },
     {
       "canonicalEventKey": "2026-11-27-marc-marquez-announces-motogp-retirement",
       "eventType": "retirement",
