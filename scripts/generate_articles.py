@@ -224,7 +224,7 @@ ARTICLE_JSON_SCHEMA: dict[str, Any] = {
         },
         "articleType": {
             "type": "string",
-            "enum": ["preview", "digest", "spotlight", "maintenance"],
+            "enum": ["preview", "digest", "spotlight", "maintenance", "breaking"],
         },
         "circuit": {"type": "string"},
         "region": {"type": "string"},
@@ -626,6 +626,31 @@ def _build_x_search_params(
     circuit_names = re.findall(r'"circuit"\s*:\s*\{\s*"ja"\s*:\s*"([^"]+)"', cleaned_ctx)
     raw_sns_handles = re.findall(r'"snsHandle"\s*:\s*"([^"]+)"', cleaned_ctx)
 
+    # Extract breaking-news brief hints if embedded in prompt_context
+    breaking_queries: list[str] = []
+    breaking_handles: list[str] = []
+    for arr_key, target_list in (("xSearchQueries", breaking_queries), ("xHandles", breaking_handles)):
+        m_arr = re.search(rf'"{arr_key}"\s*:\s*(\[[^\]]*\])', cleaned_ctx, flags=re.S)
+        if m_arr:
+            try:
+                parsed_arr = json.loads(m_arr.group(1))
+                if isinstance(parsed_arr, list):
+                    for item in parsed_arr:
+                        if isinstance(item, str):
+                            _add_unique(target_list, item.lstrip("@") if arr_key == "xHandles" else item)
+            except Exception:
+                pass
+    m_ent = re.search(r'"primaryEntities"\s*:\s*(\[[^\]]*\])', cleaned_ctx, flags=re.S)
+    if m_ent:
+        try:
+            ents = json.loads(m_ent.group(1))
+            if isinstance(ents, list):
+                for ent in ents:
+                    if isinstance(ent, str) and len(ent.strip()) >= 2:
+                        _add_unique(relevance_keywords, ent.strip())
+        except Exception:
+            pass
+
     for cname in circuit_names:
         short_c = re.sub(r"（.*?）|\(.*?\)|【.*?】", "", cname).strip()
         short_c = re.sub(r"\s+(?:国際レーシングコース|ロードコース|インターナショナルレーシングコース)$", "", short_c).strip()
@@ -717,8 +742,11 @@ def _build_x_search_params(
         relevance_keywords.extend(["整備", "サーキット", "タイヤ", "ブレーキ", "チェーン", "トルク", "冷却水", "ワイヤリング"])
     else:
         x_queries = []
-        for q in event_queries + src_queries:
+        for q in breaking_queries + event_queries + src_queries:
             _add_unique(x_queries, q)
+
+    for bh in breaking_handles:
+        _add_unique(x_handles, bh)
 
     if not x_queries:
         x_queries = ["MotoGP 2026", "全日本ロードレース", "バイク サーキット 整備"]
@@ -899,6 +927,7 @@ def author_and_audit_article(
     prompt_context: str,
     today_str: str,
     image_backend: str = "auto",
+    breaking_meta: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Run Stage 1/2/3 grounded authoring + strict independent fact audit and save the article JSON."""
     from google import genai
@@ -917,11 +946,16 @@ def author_and_audit_article(
     relevant_sources = extract_relevant_sources(prompt_context, all_sources)
     sources_context = json.dumps(relevant_sources, ensure_ascii=False, indent=2)
 
-    # Explore & fetch official circuit result pages automatically unless this is a pre-race preview or maintenance clinic,
+    # Explore & fetch official circuit result pages automatically unless this is a pre-race preview, maintenance clinic, or breaking news,
     # or unless `check_online_results_for_event` already embedded `DIRECT OFFICIAL CIRCUIT RESULT PAGE DATA`.
     is_preview_or_maint = any(
         marker in prompt_context
-        for marker in ("articleType: 'preview'", "articleType: 'maintenance'", "category: 'maintenance'")
+        for marker in (
+            "articleType: 'preview'",
+            "articleType: 'maintenance'",
+            "articleType: 'breaking'",
+            "category: 'maintenance'",
+        )
     )
     direct_circuit_results_dossier = ""
     direct_circuit_result_urls: list[str] = []
@@ -1071,6 +1105,13 @@ def author_and_audit_article(
     _normalize_and_ground(draft_json, rejected_handles, rejected_status_ids)
 
     print("[3/3] Running Independent Fact-Auditor Gate...")
+    is_breaking_article = "articleType: 'breaking'" in prompt_context or breaking_meta is not None
+    breaking_audit_rule = (
+        "6. Breaking News Verification: Verify the exact official announcement date, primary-source confirmation, "
+        "career statistics (championship count, wins, years/teams), and ensure NO unconfirmed rumors are presented as confirmed fact.\n"
+        if is_breaking_article
+        else ""
+    )
 
     def _run_audit(candidate_doc: dict[str, Any]) -> dict[str, Any]:
         audit_interaction = client.interactions.create(
@@ -1084,6 +1125,7 @@ def author_and_audit_article(
                 "3. Incorrect circuit lengths or false technical/physics claims.\n"
                 "4. Unrelated SNS/Web citations: Official series, organizer, host circuit (including recent 2-wheel motorcycle road/minibike posts at the host circuit for pre-race previews), and competing 2-wheel riders/teams ARE valid; fail Rule 4 if a citation is about 4-wheel racing (Super Formula, Super GT, F1, Caterham, etc.) or an unrelated circuit/championship.\n"
                 "5. Hallucinated / Fabricated post URLs: Status IDs and texts listed in `VERIFIED PHOTO-ATTACHED X POSTS` are HTTP-verified directly from X Syndication API — do NOT mark them as fabricated. Fail Rule 5 only if a status URL/post URL or quoted text is fabricated and absent from both `VERIFIED PHOTO-ATTACHED X POSTS` and `RESEARCH DOSSIER`.\n"
+                f"{breaking_audit_rule}"
                 f"{circuit_results_block}\n"
                 f"VERIFIED PHOTO-ATTACHED X POSTS (HTTP-VERIFIED REAL TWEETS WITH PHOTOS):\n{verified_x_context}\n\n"
                 f"TARGET RELEVANT OFFICIAL SOURCES:\n{sources_context}\n\n"
@@ -1152,8 +1194,15 @@ def author_and_audit_article(
 
     print(f"[3/3] ✅ Fact Audit Passed: {audit_result.get('summary')}")
     print("[4/4] 📸 Generating authentic motorsport hero photo...")
+    if breaking_meta:
+        draft_json["breakingMeta"] = breaking_meta
     hero_image_url = generate_and_save_hero_image(draft_json, client, image_backend=image_backend)
-    article = finalize_article_record(draft_json, today_str, hero_image=hero_image_url)
+    article = finalize_article_record(
+        draft_json,
+        today_str,
+        hero_image=hero_image_url,
+        breaking_meta=breaking_meta,
+    )
     _sanitize_article_domains(article, relevant_sources)
 
     pre_write_errors = validate_article_record(
@@ -1488,6 +1537,24 @@ HERO_SCENE_DIRECTIVES: dict[str, list[dict[str, Any]]] = {
             "prop_rule": "No stopwatch and no notepad; rest one paw on the terrace railing and hold a folded race weekend program booklet in the other.",
             "setting_lighting": "Warm golden-hour sunset rays across tiered grandstands, sweeping ribbon of distant racetrack, and dramatic clouds.",
         },
+        {
+            "id": "marc_breaking_press_briefing",
+            "preferred_types": ("breaking",),
+            "shot_framing": "Dynamic medium shot inside a MotoGP media briefing room, Marc seated off-center on the left third behind a press table",
+            "pose_action": "Leaning slightly forward over a silver laptop with one paw holding a press broadcast microphone, looking alertly toward the camera",
+            "expression": "Serious, deeply engaged veteran journalist expression with bright focused amber eyes and attentive ears",
+            "prop_rule": "Hold a compact broadcast microphone beside an open laptop and official press release papers. Do NOT hold a stopwatch or notepad.",
+            "setting_lighting": "Crisp indoor press-center tungsten and cool window daylight overlooking pit lane, with blurred press backdrop banners behind.",
+        },
+        {
+            "id": "marc_respectful_tribute_dusk",
+            "preferred_types": ("breaking",),
+            "shot_framing": "Poetic cinematic 3/4 wide profile shot on the empty main straight pit wall at dusk, Marc positioned on the right third",
+            "pose_action": "Standing quietly beside the pit wall rail overlooking the Circuit de Barcelona-Catalunya main straight, resting both paws gently on the concrete wall",
+            "expression": "Dignified, heartfelt, bittersweet respectful cat expression with soft gentle amber eyes and calm closed mouth (no laughing)",
+            "prop_rule": "No stopwatch, no notepad, no microphone; only his retro red-white-and-blue PRESS jacket and media lanyard as he gazes toward the sunlit horizon.",
+            "setting_lighting": "Warm amber and deep indigo twilight glow across an empty MotoGP main straight, long reflective shadows on tarmac, quiet emotional tribute atmosphere.",
+        },
     ],
     "suzuka": [
         {
@@ -1561,6 +1628,24 @@ HERO_SCENE_DIRECTIVES: dict[str, list[dict[str, Any]]] = {
             "expression": "Fresh, gentle morning cat smile with softly upturned whisker pads and warm relaxed gaze",
             "prop_rule": "Hold a classic compact metallic SLR camera at waist level while adjusting its lens dial, with a small press notebook tucked in her vest pocket.",
             "setting_lighting": "Fresh early-morning golden rim light with long shadows across pit lane asphalt, mist rising off distant hills, and bikes warming up.",
+        },
+        {
+            "id": "suzuka_breaking_paddock_flash",
+            "preferred_types": ("breaking",),
+            "shot_framing": "Candid eye-level medium shot outside a Japanese paddock media center, Suzuka framed off-center on the left third",
+            "pose_action": "Standing alertly near a pit lane gate holding a compact digital camera at chest height while checking breaking press bulletin notes",
+            "expression": "Earnest, attentive photojournalist expression with clear green eyes and perked calico ears",
+            "prop_rule": "Camera hanging on neck strap with one paw steadying the lens and the other holding a printed official press bulletin sheet.",
+            "setting_lighting": "Crisp overcast paddock daylight with blurred team transporters and circuit timing tower in the background.",
+        },
+        {
+            "id": "suzuka_respectful_circuit_dusk",
+            "preferred_types": ("breaking",),
+            "shot_framing": "Quiet wide 3/4 profile shot along the Suzuka pit wall at twilight, Suzuka positioned on the right third",
+            "pose_action": "Standing peacefully near the pit lane rail with her camera lowered at her side, gazing down the sunlit track toward the first corner",
+            "expression": "Gentle, respectful, heartfelt feline expression with softened green eyes and serene calm face",
+            "prop_rule": "Camera resting quietly on her shoulder strap at her side; paws resting lightly on the pit wall rail.",
+            "setting_lighting": "Soft golden-violet sunset sky over a quiet Japanese road racing circuit with distant grandstands and warm pit lights.",
         },
     ],
     "naomi": [
@@ -1636,6 +1721,15 @@ HERO_SCENE_DIRECTIVES: dict[str, list[dict[str, Any]]] = {
             "prop_rule": "Hold ONLY a folded red cotton shop rag wiping her paws, with an open helmet resting on a work mat nearby. No wrench.",
             "setting_lighting": "Golden-orange sunset rays streaming diagonally across the concrete apron and illuminating warm glowing silhouettes inside the pit bay.",
         },
+        {
+            "id": "naomi_breaking_tech_bulletin",
+            "preferred_types": ("breaking",),
+            "shot_framing": "Medium environmental shot inside a quiet race garage, Naomi positioned off-center on the left third beside a workstand",
+            "pose_action": "Leaning against a metal tool cabinet reading an official FIM/MFJ technical bulletin folder held in both paws",
+            "expression": "Serious, sharp-eyed veteran mechanic expression with focused green eyes studying the technical notice",
+            "prop_rule": "Hold ONLY a dark blue official technical bulletin clipboard/folder in both paws. Do NOT hold a wrench.",
+            "setting_lighting": "Crisp overhead garage task lighting with racing motorcycle silhouette and stacked spare wheels softly blurred in background.",
+        },
     ],
 }
 
@@ -1647,6 +1741,20 @@ def _pick_preferred_directives(
     article_type = str(article_data.get("articleType") or "").lower()
     category = str(article_data.get("category") or "").lower()
     weather_raw = json.dumps(article_data.get("eventMeta", {}).get("weather", {}), ensure_ascii=False).lower()
+    breaking_meta = article_data.get("breakingMeta") or {}
+    sensitivity = str(breaking_meta.get("sensitivityLevel") or "").lower()
+    ja_title = str((article_data.get("locales") or {}).get("ja", {}).get("title") or "").lower()
+
+    if article_type == "breaking":
+        if sensitivity == "tribute_respectful" or any(
+            kw in ja_title for kw in ("引退", "勇退", "卒業", "retire", "farewell")
+        ):
+            tribute_matches = [d for d in directives if "respectful" in d["id"] or "tribute" in d["id"]]
+            if tribute_matches:
+                return tribute_matches
+        breaking_matches = [d for d in directives if "breaking" in d.get("preferred_types", ())]
+        if breaking_matches:
+            return breaking_matches
 
     if any(w in weather_raw for w in ("rain", "wet", "雨", "pluja")):
         wet_matches = [d for d in directives if "rain" in d["id"] or "rain" in d["setting_lighting"].lower()]
@@ -1676,7 +1784,10 @@ def select_hero_scene_directive(
     featured_cat = article_data.get("featuredCat", "naomi")
     directives = HERO_SCENE_DIRECTIVES.get(featured_cat, HERO_SCENE_DIRECTIVES["naomi"])
     candidates = _pick_preferred_directives(directives, article_data)
-    if len(candidates) < 2:
+    if not candidates or (
+        len(candidates) < 2
+        and str(article_data.get("articleType") or "").lower() != "breaking"
+    ):
         candidates = directives
 
     if exclude_ids:
@@ -1945,6 +2056,7 @@ def finalize_article_record(
     data: dict[str, Any],
     today_str: str,
     hero_image: str | None = None,
+    breaking_meta: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     slug = slugify(data.get("slug", f"{today_str}-paddock-special"))
     featured_cat = data.get("featuredCat", "naomi")
@@ -1954,7 +2066,7 @@ def finalize_article_record(
         "naomi": "/images/cats/naomi.png",
     }
     fallback_hero = cat_images.get(featured_cat, "/images/cats/hero-paddock.png")
-    return {
+    record: dict[str, Any] = {
         "id": f"{today_str}-{slug}",
         "slug": slug,
         "publishedAt": today_str,
@@ -1970,6 +2082,9 @@ def finalize_article_record(
         "eventMeta": data["eventMeta"],
         "locales": data["locales"],
     }
+    if breaking_meta:
+        record["breakingMeta"] = breaking_meta
+    return record
 
 
 def run_schedule_driven_mode(
@@ -1977,6 +2092,7 @@ def run_schedule_driven_mode(
     custom_topic: str | None = None,
     ref_date_override: dt.date | None = None,
     image_backend: str = "auto",
+    brief_file: str | None = None,
 ) -> int:
     today = ref_date_override or dt.date.today()
     today_str = today.isoformat()
@@ -2152,7 +2268,71 @@ def run_schedule_driven_mode(
         author_and_audit_article(prompt, today_str, image_backend=image_backend)
         return 0
 
-    # 6. Manual Custom Dispatch (`workflow_dispatch`)
+    # 6. Breaking News Auto-Collection Mode (`breaking`)
+    if mode == "breaking":
+        import scout_breaking_news  # noqa: E402
+
+        brief: dict[str, Any] | None = None
+        if brief_file:
+            brief_path = Path(brief_file)
+            if not brief_path.exists():
+                print(f"⏭️ [SKIP] Breaking brief file not found: {brief_path}")
+                return 0
+            brief = json.loads(brief_path.read_text(encoding="utf-8"))
+        else:
+            scout_res = scout_breaking_news.scout_once(
+                ref_date=today,
+                manual_query=custom_topic,
+                dry_run=False,
+            )
+            brief = scout_res.get("selected")
+            if scout_res.get("sensitiveHold"):
+                print("⚠️ Sensitive breaking event detected and held for manual review; skipping auto-publish.")
+
+        if not brief:
+            print("⏭️ [SKIP] No eligible breaking motorsport news met the publish gate today.")
+            return 0
+
+        sensitivity = str(brief.get("sensitivityLevel") or "normal")
+        tone_directive = (
+            "TONE MANDATE (RESPECTFUL TRIBUTE): This is a milestone retirement/farewell announcement. "
+            "Write with deep journalistic respect, dignity, and warmth. In `catDialogues`, keep each cat's voice natural "
+            "but sincere, appreciative, and heartfelt (avoid slapstick jokes or overly silly reactions)."
+            if sensitivity == "tribute_respectful"
+            else "TONE MANDATE: Crisp, urgent, strictly factual breaking motorsport journalism in each cat reporter's authentic voice."
+        )
+
+        breaking_meta = {
+            "canonicalEventKey": brief.get("canonicalEventKey", ""),
+            "eventType": brief.get("eventType", "other"),
+            "impactScore": int(brief.get("impactScore") or 0),
+            "sensitivityLevel": sensitivity,
+            "detectedAt": brief.get("detectedAt") or dt.datetime.now(dt.timezone.utc).isoformat(),
+        }
+
+        prompt = (
+            f"Task: Create a Breaking Motorsport News Flash article (`articleType: 'breaking'`, "
+            f"`category: '{brief.get('category', 'motogp')}'`, `featuredCat: '{brief.get('featuredCat', 'marc')}'`) "
+            "strictly grounded in the verified breaking news brief below.\n\n"
+            f"{tone_directive}\n\n"
+            "BREAKING NEWS AUTHORING REQUIREMENTS:\n"
+            "1. Title & Summary: Lead with clear, factual breaking-news framing (e.g., `【電撃速報】...` in `ja`, `🚨 Última Hora: ...` in `ca`, `Breaking: ...` in `en`) stating ONLY confirmed official facts.\n"
+            "2. Official Grounding: Cite the confirmed official primary URLs in `factCheck.sources` and `officialSourceUrls`, and strictly state exact announcement dates, teams, championship/win figures, and official quotes/statements.\n"
+            "3. Structured Table (`results`): Because this is a breaking news article rather than a race result sheet, repurpose `locales.{ja,ca,en}.results` as a clean 4-column **Career Milestones & Key Official Facts Timeline** (set `resultTableTitle` appropriately, e.g. '主要キャリア戦績＆公式発表ファクト一覧', using `pos` for Year/Date, `riderOrTeam` for Milestone/Fact, `machine` for Team/Bike/Category, `timeOrNote` for Verified Record/Detail).\n"
+            "4. Slug: Use a clean descriptive English slug (e.g., `breaking-marc-marquez-announces-motogp-retirement`).\n\n"
+            f"VERIFIED BREAKING BRIEF:\n{json.dumps(brief, ensure_ascii=False, indent=2)}"
+        )
+
+        article = author_and_audit_article(
+            prompt,
+            today_str,
+            image_backend=image_backend,
+            breaking_meta=breaking_meta,
+        )
+        scout_breaking_news.mark_event_published(brief, article["id"], today_str)
+        return 0
+
+    # 7. Manual Custom Dispatch (`workflow_dispatch`)
     prompt = custom_topic or "Create a strictly fact-verified motorsport or circuit maintenance article."
     author_and_audit_article(prompt, today_str, image_backend=image_backend)
     return 0
@@ -2432,15 +2612,31 @@ OFFICIAL_ALLOWED_DOMAINS = [
     "kyototool.co.jp",
     "honda.co.jp",
     "global.honda",
+    "honda.racing",
+    "hondaracingcorporation.com",
     "yamaha-motor.co.jp",
+    "yamaha-racing.com",
+    "yamahamotogp.com",
     "suzuki.co.jp",
+    "suzuki-racing.com",
     "kawasaki-motors.com",
     "ducati.com",
+    "ducaticorse.com",
     "aprilia.com",
     "ktm.com",
     "bmw-motorrad.com",
     "triumphmotorcycles.com",
     "triumphmotorcycles.jp",
+    "dorna.com",
+    "gresiniracing.com",
+    "vr46racingteam.com",
+    "pramacracing.com",
+    "lcr.mc",
+    "trackhouse.com",
+    "tech3racing.fr",
+    "krtworldsbk.com",
+    "arubaracing.it",
+    "marcmarquez93.com",
     # Official Platforms & Social Media
     "x.com",
     "twitter.com",
@@ -2721,12 +2917,14 @@ def main() -> int:
             "digest_monday",
             "digest_wednesday",
             "maintenance",
+            "breaking",
             "custom",
             "backfill",
         ],
         default="preview_world",
         help="Schedule-driven execution mode",
     )
+    parser.add_argument("--brief-file", type=str, default=None, help="Path to breaking-news brief JSON from scout_breaking_news.py")
     parser.add_argument("--date", type=str, default=None, help="Override execution date (YYYY-MM-DD) for retroactive runs")
     parser.add_argument("--start-date", type=str, default="2026-04-01", help="Start date for --mode backfill (YYYY-MM-DD)")
     parser.add_argument("--end-date", type=str, default="2026-06-30", help="End date for --mode backfill (YYYY-MM-DD)")
@@ -2794,6 +2992,7 @@ def main() -> int:
         custom_topic=args.topic,
         ref_date_override=ref_date,
         image_backend=args.image_backend,
+        brief_file=args.brief_file,
     )
 
 

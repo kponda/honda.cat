@@ -1,0 +1,236 @@
+name: "🚨 Breaking Motorsport News Auto-Scout & Publisher"
+
+on:
+  schedule:
+    # Run 4 times per day (every 6 hours): 08:00, 14:00, 20:00, 02:00 JST
+    - cron: "0 23,5,11,17 * * *"
+
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (scout and score only without publishing article)"
+        required: false
+        default: false
+        type: boolean
+      manual_query:
+        description: "Optional manual breaking news query / topic hint"
+        required: false
+        default: ""
+        type: string
+      threshold:
+        description: "Minimum Breaking Impact Score (default: 70)"
+        required: false
+        default: "70"
+        type: string
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+  issues: write
+
+concurrency:
+  group: "honda-cat-auto-pipeline"
+  cancel-in-progress: false
+
+jobs:
+  scout-and-generate:
+    runs-on: ubuntu-latest
+    outputs:
+      has_new_article: ${{ steps.commit_step.outputs.has_new_article }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install AI Pipeline Dependencies
+        run: pip install -r scripts/requirements.txt
+
+      - name: Scout & Triage Breaking News (World + Japan)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          ARGS=(--output-json /tmp/breaking_target.json --sensitive-output-json /tmp/sensitive_hold.json)
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            ARGS+=(--dry-run)
+          fi
+          if [ -n "${{ inputs.threshold }}" ]; then
+            ARGS+=(--threshold "${{ inputs.threshold }}")
+          fi
+          if [ -n "${{ inputs.manual_query }}" ]; then
+            ARGS+=(--manual-query "${{ inputs.manual_query }}")
+          fi
+          python3 scripts/scout_breaking_news.py "${ARGS[@]}"
+
+      - name: Open Review Issue for Sensitive Hold Candidate
+        if: ${{ inputs.dry_run != true }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -f /tmp/sensitive_hold.json ]; then
+            TITLE=$(python3 -c 'import json; d=json.load(open("/tmp/sensitive_hold.json")); print(f"[Breaking Review] {d.get(\"headlineJa\", d.get(\"canonicalEventKey\"))}")')
+            BODY=$(python3 -c 'import json; d=json.load(open("/tmp/sensitive_hold.json")); print("Sensitive breaking news event held from auto-publish for human review:\n\n" + json.dumps(d, ensure_ascii=False, indent=2))')
+            gh issue create --title "$TITLE" --body "$BODY" || echo "⚠️ Could not create GitHub issue."
+          fi
+
+      - name: Generate Breaking News Article & Hero Image
+        if: ${{ inputs.dry_run != true }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          COLAB_ADC_JSON: ${{ secrets.COLAB_ADC_JSON }}
+          HERO_IMAGE_BACKEND: ${{ vars.HERO_IMAGE_BACKEND || 'auto' }}
+        run: |
+          if [ -f /tmp/breaking_target.json ]; then
+            echo "🚨 Eligible breaking news brief found! Generating trilingual article..."
+            python3 scripts/generate_articles.py --mode breaking --brief-file /tmp/breaking_target.json
+          else
+            echo "⏭️ No breaking news brief met the publish threshold this run."
+          fi
+
+      - name: Audit Articles Integrity
+        run: |
+          python3 scripts/generate_articles.py --dry-run
+
+      - name: Commit & Push Breaking State or New Article
+        id: commit_step
+        run: |
+          git config user.name "honda-cat-editorial-bot"
+          git config user.email "bot@honda.cat"
+          git add src/data/breaking_news_state.json src/data/articles/*.json public/images/articles/ 2>/dev/null || true
+          NEW_ARTICLES=$(git diff --staged --name-only -- 'src/data/articles/*.json' | wc -l | tr -d ' ')
+          if [ "${NEW_ARTICLES:-0}" -ge 1 ]; then
+            echo "has_new_article=true" >> $GITHUB_OUTPUT
+            COMMIT_MSG="chore(breaking): automated breaking-news publish [skip ci]"
+          elif [ -f /tmp/sensitive_hold.json ]; then
+            echo "has_new_article=false" >> $GITHUB_OUTPUT
+            git reset --quiet
+            git add src/data/breaking_news_state.json
+            COMMIT_MSG="chore(breaking): record sensitive_hold event [skip ci]"
+          else
+            echo "has_new_article=false" >> $GITHUB_OUTPUT
+            git reset --quiet
+            echo "⏭️ No new breaking article or sensitive_hold event; skipping commit."
+            exit 0
+          fi
+
+          if git diff --staged --quiet; then
+            echo "⏭️ No state or article changes to commit."
+          else
+            git commit -m "$COMMIT_MSG"
+            for i in 1 2 3; do
+              git push && break
+              echo "⚠️ Push conflict on attempt $i; rebasing onto latest origin/main..."
+              git pull --rebase origin main
+              sleep 2
+            done
+          fi
+
+  build-autonomous-site:
+    needs: scout-and-generate
+    if: needs.scout-and-generate.outputs.has_new_article == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout latest published code
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm install && node node_modules/esbuild/install.js
+
+      - name: Build Astro static site
+        run: npm run build
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./dist
+
+  deploy-autonomous-site:
+    needs: [scout-and-generate, build-autonomous-site]
+    if: needs.scout-and-generate.outputs.has_new_article == 'true'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: "pages"
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Wait for Pages artifact index visibility
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 15); do
+            COUNT=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts" --jq '[.artifacts[] | select(.name == "github-pages" and .expired == false)] | length' 2>/dev/null || echo 0)
+            if [ "${COUNT:-0}" -ge 1 ]; then
+              echo "✅ Verified github-pages artifact is visible in API (attempt $i)."
+              exit 0
+            fi
+            echo "⏳ Waiting for github-pages artifact visibility (attempt $i/15)..."
+            sleep 2
+          done
+          echo "❌ github-pages artifact did not appear in API after 30s."
+          exit 1
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
+
+  post-to-x:
+    needs: [scout-and-generate, deploy-autonomous-site]
+    if: needs.scout-and-generate.outputs.has_new_article == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout latest published code
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r scripts/requirements.txt
+
+      - name: Post breaking news article to X
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+        run: |
+          python3 scripts/post_to_x.py --limit 1
+
+      - name: Commit & Push updated posted registry
+        run: |
+          git config user.name "honda-cat-editorial-bot"
+          git config user.email "bot@honda.cat"
+          git add src/data/x_posted.json
+          if git diff --staged --quiet; then
+            echo "🐾 No newly posted articles recorded; registry is clean."
+          else
+            git commit -m "chore(x): update posted article registry [skip ci]"
+            for i in 1 2 3; do
+              git push && break
+              echo "⚠️ Push conflict on attempt $i; rebasing onto latest origin/main..."
+              git pull --rebase origin main
+              sleep 2
+            done
+          fi

@@ -3,6 +3,71 @@
   "description": "honda.cat Comprehensive Official Race Schedule, Result Page & SNS Source Registry (World MotoGP/SBK + Nationwide MFJ All-Japan & Regional Championships + Major Japanese Circuits + HSR Kyushu Mini-Bike Series)",
   "platformPriority": ["X", "YouTube", "OfficialWeb", "Facebook", "Instagram"],
   "offSeasonFocusMonths": [12, 1, 2],
+  "breakingNewsSources": {
+    "impactThreshold": 70,
+    "maxArticlesPerRun": 1,
+    "maxArticlesPerDay": 2,
+    "dedupLookbackDays": 30,
+    "world": {
+      "newsPages": [
+        { "id": "motogp-news", "name": "MotoGP Official News", "url": "https://www.motogp.com/en/news" },
+        { "id": "worldsbk-news", "name": "WorldSBK Official News", "url": "https://www.worldsbk.com/en/news" },
+        { "id": "fim-news", "name": "FIM Official News", "url": "https://www.fim-moto.com/en/news" },
+        { "id": "fimewc-news", "name": "FIM EWC Official News", "url": "https://www.fimewc.com/en/news" },
+        { "id": "circuitcat-news", "name": "Circuit de Barcelona-Catalunya", "url": "https://www.circuitcat.com/ca/actualitat/" },
+        { "id": "honda-racing-motogp", "name": "Honda Racing MotoGP", "url": "https://honda.racing/motogp" },
+        { "id": "ducati-motogp-news", "name": "Ducati Corse MotoGP", "url": "https://www.ducati.com/ww/en/racing/motogp/news" },
+        { "id": "yamaha-motogp-news", "name": "Yamaha MotoGP", "url": "https://www.yamahamotogp.com/news" }
+      ],
+      "xHandles": [
+        "MotoGP",
+        "WorldSBK",
+        "FIM_EWC",
+        "Circuitcat_cat",
+        "ducaticorse",
+        "HRC_MotoGP",
+        "YamahaMotoGP",
+        "ApriliaOfficial",
+        "KTM_Racing",
+        "marcmarquez93",
+        "ArubaRacing"
+      ],
+      "searchQueries": [
+        "MotoGP breaking news retirement OR retires OR announces retirement OR shock transfer OR signs OR withdraws",
+        "WorldSBK breaking news retirement OR signs OR manufacturer entry OR withdrawal",
+        "FIM EWC OR Suzuka 8 Hours breaking news team announcement OR withdrawal",
+        "MotoGP 引退 OR 電撃移籍 OR 撤退 OR 参戦発表"
+      ]
+    },
+    "japan": {
+      "newsPages": [
+        { "id": "mfj-news", "name": "MFJ Official News", "url": "https://www.mfj.or.jp/news/" },
+        { "id": "jrr-news", "name": "JRR All-Japan Road Race News", "url": "https://www.jrr.jp/news/" },
+        { "id": "suzuka-news", "name": "Suzuka Circuit Motorsports", "url": "https://www.suzukacircuit.jp/motorsports_s/" },
+        { "id": "motegi-news", "name": "Mobility Resort Motegi", "url": "https://www.mr-motegi.jp/motorsports_m/" },
+        { "id": "autopolis-news", "name": "Autopolis Official", "url": "https://autopolis.jp/ap/" },
+        { "id": "spa-naoiri-news", "name": "SPA Naoiri Official", "url": "https://autopolis.jp/spa/" },
+        { "id": "hsr-kyushu-news", "name": "HSR Kyushu Official", "url": "https://www.rms.co.jp/kumamoto/hsr/event/" },
+        { "id": "honda-racing-jp", "name": "Honda Racing Japan", "url": "https://honda.racing/ja" }
+      ],
+      "xHandles": [
+        "MFJ_JRR",
+        "HondaRacing_JP",
+        "yamaha_race",
+        "suzukiracingjp",
+        "suzuka_event",
+        "motegi_official",
+        "autopolis2005",
+        "spa_naoiri",
+        "HSR_KYUSHU"
+      ],
+      "searchQueries": [
+        "全日本ロードレース OR JSB1000 引退 OR 電撃移籍 OR 体制発表 OR 撤退 OR 参戦",
+        "鈴鹿8耐 OR MFJ 重大発表 OR 規則改定 OR ワークス参戦",
+        "オートポリス OR SPA直入 OR HSR九州 重大発表 OR 開催変更 OR レギュレーション"
+      ]
+    }
+  },
   "circuitResultPages": [
     {
       "circuitId": "motogp",

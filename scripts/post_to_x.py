@@ -394,12 +394,46 @@ def build_fallback_tweet(article_data: dict[str, Any]) -> str:
     if len(clean_title) > 42:
         clean_title = clean_title[:40] + "…"
 
+    is_breaking = article_data.get("articleType") == "breaking"
+    sensitivity = (article_data.get("breakingMeta") or {}).get("sensitivityLevel", "normal")
+
     tags = article_data.get("tags", [])
     primary_tag = tags[0] if tags else "バイク"
     if not primary_tag.startswith("#"):
         primary_tag = f"#{primary_tag}"
     # Avoid duplicate tags
     custom_tag = primary_tag if primary_tag not in ["#honda_cat", "#honda"] else "#モータースポーツ"
+
+    if is_breaking:
+        if sensitivity == "tribute_respectful" and featured_cat == "marc":
+            return (
+                f"🚨【電撃速報】マルク編集長ニャ🐾\n"
+                f"【{clean_title}】深い敬意と感謝を込めて、公式発表の事実と軌跡を速報記事にまとめたニャ🏁\n"
+                f"{url}\n"
+                f"#honda_cat {custom_tag}"
+            )
+        prefix = "🚨【電撃速報】"
+        if featured_cat == "marc":
+            return (
+                f"{prefix}マルク編集長ニャ！🐾\n"
+                f"【{clean_title}】公式発表が入ったニャ！今すぐ事実関係をチェックするニャ🏁\n"
+                f"{url}\n"
+                f"#honda_cat {custom_tag}"
+            )
+        elif featured_cat == "suzuka":
+            return (
+                f"{prefix}特派員スズカです！📸\n"
+                f"【{clean_title}】公式発表の速報をお届けします！詳細はこちらです🏁\n"
+                f"{url}\n"
+                f"#honda_cat {custom_tag}"
+            )
+        else:
+            return (
+                f"{prefix}現場のナオミよ🔧\n"
+                f"【{clean_title}】見逃せない公式発表よ、きっちり読んでおきなさいよね！\n"
+                f"{url}\n"
+                f"#honda_cat {custom_tag}"
+            )
 
     if featured_cat == "marc":
         body = (
@@ -441,8 +475,20 @@ def build_gemini_tweet(article_data: dict[str, Any]) -> str | None:
     title = ja_meta.get("title") or article_data.get("title", "")
     summary = ja_meta.get("summary") or ja_meta.get("highlightPoint") or ""
     category = article_data.get("category", "")
+    article_type = article_data.get("articleType", "")
+    sensitivity = (article_data.get("breakingMeta") or {}).get("sensitivityLevel", "normal")
     tags = article_data.get("tags", [])
     tag_str = " ".join(f"#{t}" for t in tags[:2] if t)
+
+    breaking_rule = ""
+    if article_type == "breaking":
+        breaking_rule = (
+            "6. この記事は【電撃速報（Breaking News）】です。冒頭に「🚨【電撃速報】」を付けて速報性を伝えてください。\n"
+        )
+        if sensitivity == "tribute_respectful":
+            breaking_rule += (
+                "7. 引退・勇退などの節目のニュースのため、キャラクターの口調は保ちつつも茶化さず、選手への深い敬意と感謝が伝わる真摯で落ち着いたトーンにしてください。\n"
+            )
 
     system_instruction = (
         "あなたはモータースポーツ＆サーキット情報ポータル「HONDA.CAT」の記者キャラクターです。\n"
@@ -456,7 +502,8 @@ def build_gemini_tweet(article_data: dict[str, Any]) -> str | None:
         "2. URLはシステム側で末尾に付加するため、**出力内にURLは含めないでください**。\n"
         "3. 本文＋ハッシュタグ全体で【全角80文字〜105文字以内】に必ず収めてください（厳格）。140文字制限を絶対に超過しないこと。\n"
         "4. 末尾には #honda_cat と、もう1つ関連ハッシュタグを含めてください。\n"
-        "5. 言語は日本語のみです。"
+        "5. 言語は日本語のみです。\n"
+        f"{breaking_rule}"
     )
 
     prompt = (

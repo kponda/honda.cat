@@ -1,0 +1,32 @@
+{
+  "version": "1.0",
+  "lastScoutedAt": "2026-11-28T02:29:49.426621+00:00",
+  "dailyPublishedCount": {
+    "2026-11-28": 1
+  },
+  "events": [
+    {
+      "canonicalEventKey": "2026-11-27-marc-marquez-announces-motogp-retirement",
+      "eventType": "retirement",
+      "primaryEntities": [
+        "Marc Marquez",
+        "Ducati Lenovo Team",
+        "MotoGP",
+        "Honda Racing Corporation"
+      ],
+      "headlineJa": "【電撃引退】8度王者マルク・マルケスがMotoGP現役引退を発表！2026年最終戦バレンシアGPがキャリア最後のレースに",
+      "headlineEn": "BREAKING: 8-Time MotoGP World Champion Marc Marquez Announces Retirement Ahead of Valencia Finale",
+      "impactScore": 100,
+      "sensitivityLevel": "tribute_respectful",
+      "status": "published",
+      "firstDetectedAt": "2026-11-28T02:20:35.850924+00:00",
+      "publishedAt": "2026-11-28",
+      "articleId": "2026-11-28-breaking-marc-marquez-announces-motogp-retirement",
+      "sourceUrls": [
+        "https://www.motogp.com/en/news",
+        "https://x.com/MotoGP/status/2126253837455593840",
+        "https://x.com/HRC_MotoGP/status/2126249417011568710"
+      ]
+    }
+  ]
+}

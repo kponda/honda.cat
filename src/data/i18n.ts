@@ -236,7 +236,12 @@ export const UI_TEXT = {
     preview: { ja: '📅 今週の開催情報＆見どころ', ca: '📅 Prèvia i Horaris', en: '📅 Weekly Race Preview' },
     digest: { ja: '🏆 レース結果＆ダイジェスト', ca: '🏆 Resultats i Resum', en: '🏆 Race Results & Digest' },
     spotlight: { ja: '⚡ スーパーセーブ・深掘り特集', ca: '⚡ Salvada / Punt Clau', en: '⚡ Super Save & Spotlight' },
-    maintenance: { ja: '🔧 週1連載：サーキット整備＆豆知識', ca: '🔧 Manteniment Setmanal de Pàdoc', en: '🔧 Weekly Track Maintenance & Trivia' }
+    maintenance: { ja: '🔧 サーキット整備＆豆知識', ca: '🔧 Manteniment i Trucs', en: '🔧 Weekly Track Maintenance & Trivia' },
+    breaking: { ja: '🚨 電撃速報・緊急ニュース', ca: '🚨 Última Hora / Notícia d\'Impacte', en: '🚨 Breaking News Flash' }
+  },
+  breakingBanner: {
+    badge: { ja: 'BREAKING FLASH', ca: 'ÚLTIMA HORA', en: 'BREAKING FLASH' },
+    cta: { ja: '速報記事を読む →', ca: 'Llegir l\'última hora →', en: 'Read Breaking Report →' }
   },
   kyushuHub: {
     title: {

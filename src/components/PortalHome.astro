@@ -10,11 +10,50 @@ const TOP_LIMIT = 12;
 const articles = allArticles.slice(0, TOP_LIMIT);
 const totalCount = allArticles.length;
 const categories = ['all', 'motogp', 'sbk', 'kyushu', 'endurance-fun', 'maintenance', 'all-japan', 'spotlight'] as const;
+
+const latestBreakingArticle = allArticles.find((a) => a.articleType === 'breaking');
+const showBreakingBanner = (() => {
+  if (!latestBreakingArticle?.publishedAt) return false;
+  const pubMs = Date.parse(latestBreakingArticle.publishedAt);
+  if (Number.isNaN(pubMs)) return false;
+  const ageDays = (Date.now() - pubMs) / (1000 * 60 * 60 * 24);
+  return ageDays <= 4;
+})();
 ---
 
 <Header activeNav="home" />
 
 <main>
+  {showBreakingBanner && latestBreakingArticle && (
+    <section
+      class="breaking-flash-bar"
+      id="breaking-flash-bar"
+      data-breaking-published={latestBreakingArticle.publishedAt}
+      aria-label="Breaking News Flash"
+    >
+      <div class="container">
+        <a href={`/articles/${latestBreakingArticle.slug}/`} class="breaking-flash-link">
+          <span class="breaking-flash-pill racing-font">
+            <span data-i18n="ja">🚨 {UI_TEXT.breakingBanner.badge.ja}</span>
+            <span data-i18n="ca">🚨 {UI_TEXT.breakingBanner.badge.ca}</span>
+            <span data-i18n="en">🚨 {UI_TEXT.breakingBanner.badge.en}</span>
+          </span>
+          <span class="breaking-flash-date racing-font">{latestBreakingArticle.publishedAt}</span>
+          <span class="breaking-flash-title">
+            <span data-i18n="ja">{latestBreakingArticle.locales.ja.title}</span>
+            <span data-i18n="ca">{latestBreakingArticle.locales.ca.title}</span>
+            <span data-i18n="en">{latestBreakingArticle.locales.en.title}</span>
+          </span>
+          <span class="breaking-flash-cta racing-font">
+            <span data-i18n="ja">{UI_TEXT.breakingBanner.cta.ja}</span>
+            <span data-i18n="ca">{UI_TEXT.breakingBanner.cta.ca}</span>
+            <span data-i18n="en">{UI_TEXT.breakingBanner.cta.en}</span>
+          </span>
+        </a>
+      </div>
+    </section>
+  )}
+
   <!-- Hero Section -->
   <section class="hero-section">
     <div class="container hero-grid">
@@ -165,6 +204,17 @@ const categories = ['all', 'motogp', 'sbk', 'kyushu', 'endurance-fun', 'maintena
 
 <script is:inline>
   document.addEventListener('DOMContentLoaded', () => {
+    const breakingBar = document.getElementById('breaking-flash-bar');
+    if (breakingBar) {
+      const pubStr = breakingBar.getAttribute('data-breaking-published');
+      if (pubStr) {
+        const pubMs = Date.parse(pubStr);
+        if (!Number.isNaN(pubMs) && (Date.now() - pubMs) > 4 * 24 * 60 * 60 * 1000) {
+          breakingBar.style.display = 'none';
+        }
+      }
+    }
+
     const filterButtons = document.querySelectorAll('[data-filter-category]');
     const articleCards = document.querySelectorAll('.article-card[data-category]');
 
@@ -191,6 +241,59 @@ const categories = ['all', 'motogp', 'sbk', 'kyushu', 'endurance-fun', 'maintena
 </script>
 
 <style>
+  .breaking-flash-bar {
+    background: linear-gradient(90deg, rgba(217, 4, 41, 0.24), rgba(230, 57, 70, 0.12) 60%, rgba(217, 4, 41, 0.2));
+    border-bottom: 1px solid rgba(239, 35, 60, 0.45);
+    padding: 0.7rem 0;
+  }
+
+  .breaking-flash-link {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+    text-decoration: none;
+    color: #fff;
+  }
+
+  .breaking-flash-link:hover .breaking-flash-title {
+    color: var(--accent-gold);
+  }
+
+  .breaking-flash-pill {
+    background: linear-gradient(135deg, #d90429, #ef233c);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    padding: 0.24rem 0.65rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    white-space: nowrap;
+  }
+
+  .breaking-flash-date {
+    font-size: 0.78rem;
+    color: #ffccd5;
+    white-space: nowrap;
+  }
+
+  .breaking-flash-title {
+    font-weight: 800;
+    font-size: 0.94rem;
+    line-height: 1.4;
+    flex: 1;
+    min-width: 220px;
+    transition: color 0.15s ease;
+  }
+
+  .breaking-flash-cta {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #ff758f;
+    white-space: nowrap;
+  }
+
   .hero-section {
     padding: 3.5rem 0 4rem;
     border-bottom: 1px solid var(--border-subtle);

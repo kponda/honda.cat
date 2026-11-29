@@ -26,6 +26,7 @@ const cat = CAT_TEAM[article.featuredCat] || CAT_TEAM.marc;
 const langs: Lang[] = ['ja', 'ca', 'en'];
 const catLabel = UI_TEXT.categories[article.category];
 const typeLabel = UI_TEXT.articleTypes[article.articleType];
+const isBreaking = article.articleType === 'breaking';
 const articleActiveNav = article.category === 'kyushu' ? 'kyushu' : 'home';
 ---
 
@@ -82,7 +83,10 @@ const articleActiveNav = article.category === 'kyushu' ? 'kyushu' : 'home';
                   <span class="badge-icon">🏷️</span>
                   <span>{catLabel[lang]}</span>
                 </a>
-                <span class="badge" style="background: rgba(255, 183, 3, 0.16); color: var(--accent-gold);">
+                <span
+                  class={`badge ${isBreaking ? 'badge-breaking' : ''}`}
+                  style={isBreaking ? '' : 'background: rgba(255, 183, 3, 0.16); color: var(--accent-gold);'}
+                >
                   {typeLabel[lang]}
                 </span>
                 <span class="badge" style="background: rgba(255, 255, 255, 0.08);">
@@ -107,8 +111,10 @@ const articleActiveNav = article.category === 'kyushu' ? 'kyushu' : 'home';
               <img src={article.heroImage} alt={content.title} class="detail-hero-img" />
             </div>
 
-            <div class="highlight-banner">
-              <span class="hl-badge racing-font">⚡ PADDOCK SPOTLIGHT</span>
+            <div class={`highlight-banner ${isBreaking ? 'highlight-banner--breaking' : ''}`}>
+              <span class="hl-badge racing-font">
+                {isBreaking ? '🚨 BREAKING NEWS FLASH' : '⚡ PADDOCK SPOTLIGHT'}
+              </span>
               <p>{content.highlightPoint}</p>
             </div>
 
@@ -322,6 +328,22 @@ const articleActiveNav = article.category === 'kyushu' ? 'kyushu' : 'home';
     padding: 1.1rem 1.35rem;
     border-radius: 0 0.75rem 0.75rem 0;
     margin-bottom: 2.2rem;
+  }
+
+  .badge-breaking {
+    background: linear-gradient(135deg, #d90429, #ef233c);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    font-weight: 800;
+  }
+
+  .highlight-banner--breaking {
+    background: linear-gradient(135deg, rgba(217, 4, 41, 0.24), rgba(230, 57, 70, 0.1));
+    border-left-color: #ef233c;
+  }
+
+  .highlight-banner--breaking .hl-badge {
+    color: #ff758f;
   }
 
   .hl-badge {

@@ -72,17 +72,26 @@ export interface LocalizedArticleContent {
   diagram?: LocalizedDiagram;
 }
 
+export interface BreakingNewsMeta {
+  canonicalEventKey: string;
+  eventType: string;
+  impactScore: number;
+  sensitivityLevel?: 'normal' | 'tribute_respectful' | 'sensitive_hold';
+  detectedAt?: string;
+}
+
 export interface ArticleData {
   id: string;
   slug: string;
   publishedAt: string;
   category: 'motogp' | 'sbk' | 'world' | 'kyushu' | 'endurance-fun' | 'all-japan' | 'spotlight' | 'maintenance';
-  articleType: 'preview' | 'digest' | 'spotlight' | 'maintenance';
+  articleType: 'preview' | 'digest' | 'spotlight' | 'maintenance' | 'breaking';
   circuit: string;
   region: string;
   featuredCat: 'marc' | 'suzuka' | 'naomi';
   heroImage: string;
   tags: string[];
+  breakingMeta?: BreakingNewsMeta;
   snsCitations?: SnsCiteItem[];
   factCheck?: FactCheckMeta;
   eventMeta: {
