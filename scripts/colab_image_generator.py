@@ -22,6 +22,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from typing import Iterator
 import uuid
 
@@ -383,7 +384,6 @@ def generate_hero_images_batch(
         return {}
 
     target_gpu = (gpu or os.environ.get("COLAB_GPU") or DEFAULT_COLAB_GPU).strip()
-    session_name = f"hero-flux2-{uuid.uuid4().hex[:8]}"
     generated: dict[str, Path] = {}
 
     with _colab_adc_env() as (colab_bin, env):
@@ -412,103 +412,124 @@ def generate_hero_images_batch(
             jobs_json_path = work_dir / "hero_jobs.json"
             jobs_json_path.write_text(json.dumps(serialized_jobs, ensure_ascii=False, indent=2), encoding="utf-8")
 
-            session_created = False
-            try:
-                print(f"☁️ Provisioning Colab {target_gpu} session '{session_name}' for {len(jobs)} hero image(s)...")
-                _run_colab_cmd(colab_bin, ["new", "-s", session_name, "--gpu", target_gpu], env)
-                session_created = True
+            max_attempts = 2
+            for attempt in range(1, max_attempts + 1):
+                session_name = f"hero-flux2-{uuid.uuid4().hex[:8]}"
+                session_created = False
+                retry_exc: Exception | None = None
+                generated.clear()
 
-                for remote_name, local_ref in unique_refs.items():
-                    _run_colab_cmd(colab_bin, ["upload", "-s", session_name, str(local_ref), f"/content/{remote_name}"], env)
-                _run_colab_cmd(colab_bin, ["upload", "-s", session_name, str(jobs_json_path), "/content/hero_jobs.json"], env)
-                _run_colab_cmd(
-                    colab_bin,
-                    ["upload", "-s", session_name, str(worker_path), "/content/remote_flux2_worker.py"],
-                    env,
-                )
-
-                print("📦 Installing FLUX.2-klein-4B runtime dependencies on Colab...")
-                _run_colab_cmd(
-                    colab_bin,
-                    [
-                        "install",
-                        "-s",
-                        session_name,
-                        "git+https://github.com/huggingface/diffusers.git",
-                        "transformers>=4.51.0",
-                        "accelerate",
-                        "safetensors",
-                        "bitsandbytes",
-                        "sentencepiece",
-                        "protobuf",
-                    ],
-                    env,
-                )
-
-                for stage in ("encode", "generate"):
-                    print(f"🚀 Running Colab FLUX.2-klein-4B stage [{stage}]...")
-                    runner_code = (
-                        "import subprocess, sys\n"
-                        f"p = subprocess.Popen([sys.executable, '-u', '/content/remote_flux2_worker.py', '--stage', '{stage}'], "
-                        "stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)\n"
-                        "for line in p.stdout:\n"
-                        "    print(line, end='', flush=True)\n"
-                        "rc = p.wait()\n"
-                        "if rc != 0:\n"
-                        "    sys.exit(rc)\n"
-                    )
-                    rc = _run_colab_cmd(
-                        colab_bin,
-                        ["exec", "-s", session_name, "--timeout", "600"],
-                        env,
-                        stream_output=True,
-                        stdin_text=runner_code,
-                    )
-                    if rc != 0:
-                        raise RuntimeError(f"Colab remote stage '{stage}' exited with code {rc}")
-
-                remote_results_local = work_dir / "hero_results.json"
                 try:
+                    print(
+                        f"☁️ Provisioning Colab {target_gpu} session '{session_name}' "
+                        f"for {len(jobs)} hero image(s) (attempt {attempt}/{max_attempts})..."
+                    )
+                    _run_colab_cmd(colab_bin, ["new", "-s", session_name, "--gpu", target_gpu], env)
+                    session_created = True
+
+                    for remote_name, local_ref in unique_refs.items():
+                        _run_colab_cmd(colab_bin, ["upload", "-s", session_name, str(local_ref), f"/content/{remote_name}"], env)
+                    _run_colab_cmd(colab_bin, ["upload", "-s", session_name, str(jobs_json_path), "/content/hero_jobs.json"], env)
                     _run_colab_cmd(
                         colab_bin,
-                        ["download", "-s", session_name, "/content/hero_results.json", str(remote_results_local)],
+                        ["upload", "-s", session_name, str(worker_path), "/content/remote_flux2_worker.py"],
                         env,
                     )
-                    if remote_results_local.exists():
-                        summary = json.loads(remote_results_local.read_text(encoding="utf-8"))
-                        print(f"📊 Colab GPU summary: {summary.get('gpu')} | peak_vram={summary.get('peak_vram_gb')} GB")
-                except Exception as exc:
-                    print(f"⚠️ Could not download hero_results.json: {exc}")
 
-                for job, job_meta in zip(jobs, serialized_jobs):
-                    remote_out = f"/content/{job_meta['output_file']}"
-                    job.output_webp_path.parent.mkdir(parents=True, exist_ok=True)
+                    print("📦 Installing FLUX.2-klein-4B runtime dependencies on Colab...")
+                    _run_colab_cmd(
+                        colab_bin,
+                        [
+                            "install",
+                            "-s",
+                            session_name,
+                            "git+https://github.com/huggingface/diffusers.git",
+                            "transformers>=4.51.0",
+                            "accelerate",
+                            "safetensors",
+                            "bitsandbytes",
+                            "sentencepiece",
+                            "protobuf",
+                        ],
+                        env,
+                    )
+
+                    for stage in ("encode", "generate"):
+                        print(f"🚀 Running Colab FLUX.2-klein-4B stage [{stage}]...")
+                        runner_code = (
+                            "import subprocess, sys\n"
+                            f"p = subprocess.Popen([sys.executable, '-u', '/content/remote_flux2_worker.py', '--stage', '{stage}'], "
+                            "stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)\n"
+                            "for line in p.stdout:\n"
+                            "    print(line, end='', flush=True)\n"
+                            "rc = p.wait()\n"
+                            "if rc != 0:\n"
+                            "    sys.exit(rc)\n"
+                        )
+                        rc = _run_colab_cmd(
+                            colab_bin,
+                            ["exec", "-s", session_name, "--timeout", "600"],
+                            env,
+                            stream_output=True,
+                            stdin_text=runner_code,
+                        )
+                        if rc != 0:
+                            raise RuntimeError(f"Colab remote stage '{stage}' exited with code {rc}")
+
+                    remote_results_local = work_dir / "hero_results.json"
                     try:
                         _run_colab_cmd(
                             colab_bin,
-                            ["download", "-s", session_name, remote_out, str(job.output_webp_path)],
+                            ["download", "-s", session_name, "/content/hero_results.json", str(remote_results_local)],
                             env,
                         )
-                        if job.output_webp_path.exists() and job.output_webp_path.stat().st_size > 1024:
-                            generated[job.slug] = job.output_webp_path
-                            size_kb = job.output_webp_path.stat().st_size // 1024
-                            print(f"✅ Downloaded Colab hero image: {job.output_webp_path} ({size_kb} KB)")
-                        else:
-                            print(f"⚠️ Downloaded empty/invalid hero image for '{job.slug}'")
-                    except Exception as dl_err:
-                        print(f"⚠️ Failed to download Colab hero image for '{job.slug}': {dl_err}")
-            finally:
-                if session_created:
-                    print(f"🧹 Stopping Colab session '{session_name}'...")
-                    try:
-                        subprocess.run(
-                            [colab_bin, "--auth=adc", "stop", "-s", session_name],
-                            env=env,
-                            text=True,
-                            check=False,
-                        )
-                    except Exception as stop_err:
-                        print(f"⚠️ Error while stopping Colab session '{session_name}': {stop_err}")
+                        if remote_results_local.exists():
+                            summary = json.loads(remote_results_local.read_text(encoding="utf-8"))
+                            print(f"📊 Colab GPU summary: {summary.get('gpu')} | peak_vram={summary.get('peak_vram_gb')} GB")
+                    except Exception as exc:
+                        print(f"⚠️ Could not download hero_results.json: {exc}")
+
+                    for job, job_meta in zip(jobs, serialized_jobs):
+                        remote_out = f"/content/{job_meta['output_file']}"
+                        job.output_webp_path.parent.mkdir(parents=True, exist_ok=True)
+                        try:
+                            _run_colab_cmd(
+                                colab_bin,
+                                ["download", "-s", session_name, remote_out, str(job.output_webp_path)],
+                                env,
+                            )
+                            if job.output_webp_path.exists() and job.output_webp_path.stat().st_size > 1024:
+                                generated[job.slug] = job.output_webp_path
+                                size_kb = job.output_webp_path.stat().st_size // 1024
+                                print(f"✅ Downloaded Colab hero image: {job.output_webp_path} ({size_kb} KB)")
+                            else:
+                                print(f"⚠️ Downloaded empty/invalid hero image for '{job.slug}'")
+                        except Exception as dl_err:
+                            print(f"⚠️ Failed to download Colab hero image for '{job.slug}': {dl_err}")
+                    break
+                except Exception as exc:
+                    if attempt >= max_attempts:
+                        raise
+                    retry_exc = exc
+                finally:
+                    if session_created:
+                        print(f"🧹 Stopping Colab session '{session_name}'...")
+                        try:
+                            subprocess.run(
+                                [colab_bin, "--auth=adc", "stop", "-s", session_name],
+                                env=env,
+                                text=True,
+                                check=False,
+                            )
+                        except Exception as stop_err:
+                            print(f"⚠️ Error while stopping Colab session '{session_name}': {stop_err}")
+
+                if retry_exc is not None:
+                    print(
+                        f"⚠️ Colab session attempt {attempt}/{max_attempts} failed ({retry_exc}); "
+                        f"retrying with a fresh session in 5s..."
+                    )
+                    time.sleep(5)
 
     return generated
 
