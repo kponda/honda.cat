@@ -1,11 +1,33 @@
 {
   "version": "1.0",
-  "lastScoutedAt": "2026-11-29T23:09:56.740369+00:00",
+  "lastScoutedAt": "2026-11-30T16:46:27.164228+00:00",
   "dailyPublishedCount": {
     "2026-11-28": 1,
-    "2026-11-29": 2
+    "2026-11-29": 2,
+    "2026-11-30": 1
   },
   "events": [
+    {
+      "canonicalEventKey": "2026-11-30-marc-marquez-confirmed-ducati-850cc-valencia-test",
+      "eventType": "other",
+      "primaryEntities": [
+        "Marc Marquez",
+        "Ducati Lenovo Team",
+        "Pedro Acosta",
+        "MotoGP"
+      ],
+      "headlineJa": "【MotoGP電撃展開】現役引退のマルク・マルケスがドゥカティ850cc公式テストに急遽参加決定！アコスタと夢の共闘で2027年新時代開発へ",
+      "headlineEn": "MotoGP Shock: Retired Champion Marc Marquez Confirmed to Test 2027 850cc Ducati at Valencia Alongside Pedro Acosta",
+      "impactScore": 93,
+      "sensitivityLevel": "normal",
+      "status": "published",
+      "firstDetectedAt": "2026-11-30T16:36:41.289977+00:00",
+      "publishedAt": "2026-11-30",
+      "articleId": "2026-11-30-breaking-marc-marquez-tests-2027-850cc-ducati-valencia",
+      "sourceUrls": [
+        "https://www.motogp.com/en/news"
+      ]
+    },
     {
       "canonicalEventKey": "2026-11-29-alex-marquez-hospitalised-severe-bronchospasm-valencia",
       "eventType": "injury_comeback",
