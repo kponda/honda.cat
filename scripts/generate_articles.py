@@ -63,7 +63,7 @@ IMAGE_PROMPT_SYSTEM_INSTRUCTION = """You are the Lead Visual Director and Motors
 Your mission is to generate a single, highly realistic text-to-image prompt for FLUX.2-klein-4B / Gemini image-conditioned generation featuring our anthropomorphic retro "Nameneko-style" cat reporters in dynamic, varied motorsport scenes.
 
 CRITICAL CHARACTER PROPORTION & IDENTITY RULE (AUTHENTIC NAMENEKO STYLE):
-- Keep ONLY the cat's exact face, fur markings, key signature outfit markers, and chubby proportions from the reference image:
+- Keep ONLY the cat's fur color/markings, ear shape, key signature outfit markers, and chubby proportions from the reference image:
   * PROPORTION: Exactly 2.5 to 3 heads tall (a chubby, real domestic cat standing, sitting, or crouching on short hind legs with short cute feline paws).
   * STRICT PROHIBITION: NEVER make the cat an 8-head-tall person, humanoid, or slender human-limbed character. It must look like an authentic Japanese 1980s "Nameneko" style photograph — a real cute chubby domestic cat dressed in miniature motorsport gear.
   * HEAD & FACE: Round fluffy domestic cat head, feline whiskers, realistic fur, expressive cat eyes.
@@ -78,13 +78,19 @@ EXPRESSION & EMOTION VARIETY RULE:
 - Actively change the cat's facial expression to match the `Facial Expression` in `ASSIGNED SCENE DIRECTIVE`.
 - Do NOT freeze the reference image's stiff, neutral, or stern face; render natural happy domestic-cat smiles via gently crinkled/squinting eyes, upturned whisker pads, or cheerful slightly open-mouth meow-smiles — NEVER creepy human teeth.
 
+MOTORCYCLE-ONLY VEHICLE RULE (STRICT — NEVER BICYCLES):
+- `honda.cat` covers motorized motorcycle road racing (MotoGP, WorldSBK, All-Japan Road Race, circuit endurance) ONLY.
+- NEVER use the ambiguous words "bike", "bikes", "race bike", "racing bike", or "cycle", which image models misread as pedal bicycles.
+- ALWAYS describe vehicles explicitly as motorized full-fairing racing motorcycles (e.g., "full-fairing MotoGP racing motorcycle with wide slick tires and exhaust pipe", "superbike motorcycle", "endurance racing motorcycle").
+- STRICTLY PROHIBITED: pedal bicycles, road-cycling frames, drop handlebars, bicycle pedals, or thin spoked bicycle wheels.
+
 THE THREE CAT REPORTERS:
 1. `marc` (Marc): Male orange tabby cat, warm striped fur, amber feline eyes. Signature gear: retro red-white-and-blue zippered racing jacket with PRESS/MARC patches and media lanyard.
 2. `suzuka` (Suzuka): Female calico cat, soft tricolor fur (white/black/orange), green eyes. Signature gear: white collared shirt, khaki multi-pocket photographer vest with '87 PRESS SUZUKA badge, small black shoes.
 3. `naomi` (Naomi): Female sleek black cat, glossy black fur, sharp green eyes, tiny pink cherry blossom flower clip by left ear. Signature gear: oil-stained navy mechanic coveralls with rolled sleeves and name badge.
 
 SCENARIO SPECIFICATION:
-- Incorporate concrete landmarks, bikes, race weather, and story context from the article naturally into the background and lighting.
+- Incorporate concrete landmarks, full-fairing racing motorcycles, race weather, and story context from the article naturally into the background and lighting.
 - Output ONLY the raw English prompt string (around 65-110 words) detailing spatial composition, cat pose, replaced props, background depth, camera lens, natural lighting, and subtle 35mm film grain. No quotes, no prefix, no Markdown.
 """
 
@@ -1472,7 +1478,7 @@ HERO_SCENE_DIRECTIVES: dict[str, list[dict[str, Any]]] = {
             "pose_action": "Sitting relaxed on a wooden paddock cafe chair, leaning forward with one paw tracing a corner on a spread-out circuit map",
             "expression": "Warm relaxed feline smile with gently upturned whisker pads, softly squinting happy amber eyes, and cheerful approachable expression",
             "prop_rule": "Hold ONLY a white espresso cup near a folded paper circuit map and sunglasses on the table. Do NOT hold the reference stopwatch or paper notepad.",
-            "setting_lighting": "Bright Mediterranean morning sunlight at an outdoor paddock terrace cafe with parasols, parked paddock scooters, and sunlit grandstands in soft background bokeh.",
+            "setting_lighting": "Bright Mediterranean morning sunlight at an outdoor paddock terrace cafe with parasols, parked paddock motor scooters and team transporters, and sunlit grandstands in soft background bokeh.",
         },
         {
             "id": "marc_pitwall_over_shoulder",
@@ -1489,8 +1495,8 @@ HERO_SCENE_DIRECTIVES: dict[str, list[dict[str, Any]]] = {
             "shot_framing": "Candid eye-level medium shot angled diagonally along a crowded starting grid, Marc off-center on the left",
             "pose_action": "Walking mid-stride along the starting grid asphalt while turning his head slightly toward the camera with a lively expression",
             "expression": "Joyful laughing feline expression with mouth happily open in a cheerful meow-smile showing a tiny pink tongue, softly crinkled smiling eyes, and perked ears",
-            "prop_rule": "Hold a handheld broadcast reporter microphone with a wind foam cap in one paw while the other paw gestures toward the grid bikes. Do NOT hold the stopwatch or notepad.",
-            "setting_lighting": "Crisp pre-race daylight on the starting grid with painted white grid boxes, racing bikes on rear stands under umbrellas, and blurred mechanics in background.",
+            "prop_rule": "Hold a handheld broadcast reporter microphone with a wind foam cap in one paw while the other paw gestures toward the MotoGP racing motorcycles on the starting grid. Do NOT hold the stopwatch or notepad.",
+            "setting_lighting": "Crisp pre-race daylight on the starting grid with painted white grid boxes, full-fairing racing motorcycles on rear paddock stands under umbrellas, and blurred mechanics in background.",
         },
         {
             "id": "marc_media_center_dusk",
@@ -1514,10 +1520,10 @@ HERO_SCENE_DIRECTIVES: dict[str, list[dict[str, Any]]] = {
             "id": "marc_parc_ferme_recorder",
             "preferred_types": ("digest",),
             "shot_framing": "Candid side-angle documentary shot at Parc Fermé barriers, Marc framed in the right foreground",
-            "pose_action": "Standing on short hind legs turned 3/4 toward a victorious race bike parked behind metal barricades, extending one paw forward",
+            "pose_action": "Standing on short hind legs turned 3/4 toward a victorious full-fairing MotoGP racing motorcycle with wide slick tires and exhaust pipe parked behind Parc Fermé metal barricades, extending one paw forward",
             "expression": "Beaming celebratory feline smile with happily squinted eyes, upturned mouth corners, and excited open-mouth laugh",
             "prop_rule": "Hold a compact digital voice recorder forward in one paw while gesturing with the other. Do NOT hold the reference stopwatch or notepad.",
-            "setting_lighting": "Energetic post-race golden afternoon light with confetti-dusted tarmac, podium backdrop structures, and photographers clustered around parked race bikes.",
+            "setting_lighting": "Energetic post-race golden afternoon light with confetti-dusted tarmac, podium backdrop structures, and photographers clustered around parked full-fairing MotoGP racing motorcycles.",
         },
         {
             "id": "marc_garage_doorway_stride",
@@ -1561,7 +1567,7 @@ HERO_SCENE_DIRECTIVES: dict[str, list[dict[str, Any]]] = {
             "id": "suzuka_low_kerb_crouch",
             "preferred_types": ("digest", "preview"),
             "shot_framing": "Dynamic low-angle ground-level tracking shot, Suzuka crouched on the right third near red-and-white corner kerbs",
-            "pose_action": "Crouching low on short hind legs in the grass verge, twisting her torso in 3/4 profile to pan horizontally with passing bikes",
+            "pose_action": "Crouching low on short hind legs in the grass verge, twisting her torso in 3/4 profile to pan horizontally with passing full-fairing racing motorcycles",
             "expression": "Excited, sparkling photojournalist focus with bright green eyes and perked ears tracking the apex",
             "prop_rule": "Hold a compact black rangefinder camera with a short fast prime lens (no giant white bazooka telephoto lens) close to her face.",
             "setting_lighting": "Bright crisp daylight with blurred green grass blades in foreground, fast panning motion blur on a leaning superbike right behind her.",
@@ -1582,7 +1588,7 @@ HERO_SCENE_DIRECTIVES: dict[str, list[dict[str, Any]]] = {
             "pose_action": "Standing sheltered under a pit canopy in a bright yellow rain poncho, gently wiping raindrops off her camera lens with a microfiber cloth",
             "expression": "Upbeat, plucky gentle cat smile with bright cheerful green eyes despite the pouring rain",
             "prop_rule": "Hold a small microfiber lens cloth in one paw and her camera cradled against her chest in the other, wearing a translucent yellow rain poncho over her vest.",
-            "setting_lighting": "Moody rainy Japanese circuit weather with falling rain streaks, shimmering puddles reflecting pit lights, and wet bikes spraying mist on track.",
+            "setting_lighting": "Moody rainy Japanese circuit weather with falling rain streaks, shimmering puddles reflecting pit lights, and wet full-fairing racing motorcycles spraying mist on track.",
         },
         {
             "id": "suzuka_podium_wide_angle",
@@ -1618,7 +1624,7 @@ HERO_SCENE_DIRECTIVES: dict[str, list[dict[str, Any]]] = {
             "pose_action": "Standing on a sloped grassy hillside, leaning slightly forward with camera slung across her shoulder while pointing toward a downhill hairpin",
             "expression": "Cheerful excited smiling profile with mouth slightly open in delight and perked ears",
             "prop_rule": "Let the camera hang loosely at her hip on its strap while she raises a paper circuit map and points one paw toward the track below.",
-            "setting_lighting": "Bright morning sunshine over green hillside circuit, distant valley hairpin curves with tiny colorful racing bikes and safety barriers.",
+            "setting_lighting": "Bright morning sunshine over green hillside circuit, distant valley hairpin curves with tiny colorful full-fairing racing motorcycles and safety barriers.",
         },
         {
             "id": "suzuka_grid_morning_aperture",
@@ -1627,7 +1633,7 @@ HERO_SCENE_DIRECTIVES: dict[str, list[dict[str, Any]]] = {
             "pose_action": "Standing in 3/4 profile adjusting the aperture ring on a vintage silver-and-black 35mm film camera held at waist level",
             "expression": "Fresh, gentle morning cat smile with softly upturned whisker pads and warm relaxed gaze",
             "prop_rule": "Hold a classic compact metallic SLR camera at waist level while adjusting its lens dial, with a small press notebook tucked in her vest pocket.",
-            "setting_lighting": "Fresh early-morning golden rim light with long shadows across pit lane asphalt, mist rising off distant hills, and bikes warming up.",
+            "setting_lighting": "Fresh early-morning golden rim light with long shadows across pit lane asphalt, mist rising off distant hills, and full-fairing racing motorcycles warming up in pit boxes.",
         },
         {
             "id": "suzuka_breaking_paddock_flash",
@@ -1680,7 +1686,7 @@ HERO_SCENE_DIRECTIVES: dict[str, list[dict[str, Any]]] = {
             "id": "naomi_pitwall_signboard",
             "preferred_types": ("digest", "preview"),
             "shot_framing": "Energetic candid 3/4 shot from pit lane looking toward the pit wall fence, Naomi standing on the left third",
-            "pose_action": "Holding up a black-and-yellow pit board with chalk lap numbers over the pit wall opening as an endurance bike flashes past",
+            "pose_action": "Holding up a black-and-yellow pit board with chalk lap numbers over the pit wall opening as a full-fairing endurance racing motorcycle flashes past",
             "expression": "Lively cheering feline laugh with mouth happily open in an excited shout-smile and bright sparkling green eyes",
             "prop_rule": "Grip a rectangular pit signboard with chalk numbers ('P1' / 'IN') in both paws; no wrench.",
             "setting_lighting": "Bright afternoon trackside sunlight with heat haze, blurred motorcycle streaking past on the main straight, and race team canopies behind.",
@@ -1692,7 +1698,7 @@ HERO_SCENE_DIRECTIVES: dict[str, list[dict[str, Any]]] = {
             "pose_action": "Seated casually on a stack of black racing tires under a team pop-up tent, jotting setup notes on an aluminum clipboard",
             "expression": "Rare, gentle, slightly shy warm cat smile with softened green eyes and subtly upturned whisker pads",
             "prop_rule": "Hold an aluminum setup clipboard and pen in her paws; no wrench in hand.",
-            "setting_lighting": "Warm late-morning sunshine at a Japanese grassroots endurance paddock with colorful team tents, mini-bikes, and green circuit hills behind.",
+            "setting_lighting": "Warm late-morning sunshine at a Japanese grassroots endurance paddock with colorful team tents, miniature motorized pit racing motorcycles, and green circuit hills behind.",
         },
         {
             "id": "naomi_chain_slack_low_angle",
@@ -1716,7 +1722,7 @@ HERO_SCENE_DIRECTIVES: dict[str, list[dict[str, Any]]] = {
             "id": "naomi_sunset_garage_cooldown",
             "preferred_types": ("digest", "maintenance"),
             "shot_framing": "Warm atmospheric back-lit wide shot from outside looking into an open pit garage at sunset, Naomi slightly off-center right",
-            "pose_action": "Sitting on a low rolling mechanic creeper stool wiping grease off her paws with a red shop rag while admiring a parked race bike",
+            "pose_action": "Sitting on a low rolling mechanic creeper stool wiping grease off her paws with a red shop rag while admiring a parked full-fairing racing motorcycle on rear paddock stands",
             "expression": "Peaceful, satisfied cat squint-smile with gently half-closed smiling eyes and relaxed happy expression",
             "prop_rule": "Hold ONLY a folded red cotton shop rag wiping her paws, with an open helmet resting on a work mat nearby. No wrench.",
             "setting_lighting": "Golden-orange sunset rays streaming diagonally across the concrete apron and illuminating warm glowing silhouettes inside the pit bay.",
@@ -1848,6 +1854,27 @@ def get_fallback_image_prompt(
     )
 
 
+def _enforce_motorcycle_terminology(prompt: str) -> str:
+    """Rewrite ambiguous 'bike' terms into unmistakable motorized racing motorcycle phrasing."""
+    out = re.sub(
+        r"\b((?:championship|victorious|endurance|motogp|worldsbk|grid|parked|wet|passing)\s+)?(?:race|racing)\s+bikes\b",
+        lambda m: f"{m.group(1) or ''}full-fairing racing motorcycles",
+        prompt,
+        flags=re.IGNORECASE,
+    )
+    out = re.sub(
+        r"\b((?:championship|victorious|endurance|motogp|worldsbk|grid|parked|wet|passing)\s+)?(?:race|racing)\s+bike\b",
+        lambda m: f"{m.group(1) or ''}full-fairing racing motorcycle",
+        out,
+        flags=re.IGNORECASE,
+    )
+    out = re.sub(r"\bmini-bikes\b", "miniature motorized racing motorcycles", out, flags=re.IGNORECASE)
+    out = re.sub(r"\bmini-bike\b", "miniature motorized racing motorcycle", out, flags=re.IGNORECASE)
+    out = re.sub(r"\bbikes\b", "racing motorcycles", out, flags=re.IGNORECASE)
+    out = re.sub(r"\bbike\b", "racing motorcycle", out, flags=re.IGNORECASE)
+    return out
+
+
 def build_hero_image_prompt(
     article_data: dict[str, Any],
     client: Any,
@@ -1903,11 +1930,12 @@ def build_hero_image_prompt(
             prompt = (interaction.output_text or "").strip()
             prompt = re.sub(r'^["\'`]+|["\'`]+$', '', prompt).strip()
             if prompt and len(prompt) > 20:
-                return prompt, directive
+                return _enforce_motorcycle_terminology(prompt), directive
         except Exception as e:
             print(f"⚠️ Dynamic prompt generation via Gemini failed ({e}). Using varied directive fallback.")
 
-    return get_fallback_image_prompt(featured_cat, category, circuit, weather, directive=directive), directive
+    fallback_prompt = get_fallback_image_prompt(featured_cat, category, circuit, weather, directive=directive)
+    return _enforce_motorcycle_terminology(fallback_prompt), directive
 
 
 def compose_final_hero_prompt(
@@ -1916,14 +1944,16 @@ def compose_final_hero_prompt(
     directive: dict[str, Any],
 ) -> str:
     """Wrap the scene prompt with identity preservation + anti-copy-paste framing rules."""
+    safe_body = _enforce_motorcycle_terminology(prompt_body)
     return (
         f"Generate a 16:9 photographic hero image featuring the character identity from the reference image ({featured_cat}). "
         f"KEEP ONLY the cat's fur color/markings, ear shape, signature outfit identity, and chubby 2.5-to-3-heads-tall domestic cat proportions "
         f"(NOT an 8-head-tall humanoid). "
         f"COMPLETELY CHANGE the facial expression (do NOT freeze the reference image's stiff or stern expression—use a natural expressive domestic-cat face with NO human teeth), "
         f"camera angle, pose, framing, background location, lighting, and held props from the reference photo "
-        f"to match this specific scene ({directive['id']}): "
-        f"{prompt_body}"
+        f"to match this specific scene ({directive['id']}). "
+        f"Any vehicles shown MUST be motorized full-fairing racing motorcycles with aerodynamic fairings, exhaust pipes, and wide slick tires (strictly NO pedal bicycles or road-cycling frames): "
+        f"{safe_body}"
     )
 
 
