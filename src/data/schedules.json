@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-11-25T21:15:00+09:00",
-  "season": 2026,
+  "lastUpdated": "2026-12-01T14:57:41+00:00",
+  "season": 2027,
   "collectionMethod": "Weekly Official Calendar Database Sync (Dec–Feb Off-Season Full-Year Ingestion + Weekly Differential Check)",
   "events": [
     {
@@ -35,7 +35,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-02-23-worldsbk-rd1-phillip-island-bulega-sweep-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -70,7 +70,7 @@
         "previewPublished": true,
         "resultStatus": "not_available",
         "resultArticleId": null,
-        "lastCheckedAt": "2026-11-25T21:15:00+09:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -105,7 +105,41 @@
         "previewPublished": true,
         "resultStatus": "not_available",
         "resultArticleId": null,
-        "lastCheckedAt": "2026-11-25T21:15:00+09:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
+      }
+    },
+    {
+      "id": "2026-03-15-spa-naoiri-mini-bike-festa-rd1",
+      "scope": "japan",
+      "category": "kyushu",
+      "series": "2026 九州ミニバイク祭 Rd.1 in SPA直入",
+      "startDate": "2026-03-15",
+      "endDate": "2026-03-15",
+      "circuit": {
+        "ja": "SPA直入（大分県竹田市直入町・全長1,430m）",
+        "ca": "Circuit SPA Naoiri (Takeda, Oita · 1.430m)",
+        "en": "SPA Naoiri Circuit (Takeda, Oita · 1,430m)"
+      },
+      "eventName": {
+        "ja": "2026 九州ミニバイク祭 Rd.1（4時間耐久レース＆スプリント）",
+        "ca": "Kyushu Minibike Festa 2026 Rd.1 (4 Hores i Sprint) a SPA Naoiri",
+        "en": "2026 Kyushu Minibike Festa Rd.1 (4-Hour Endurance & Sprint) at SPA Naoiri"
+      },
+      "scheduleWindow": {
+        "ja": "2026年3月15日(日) 1Day開催（4時間耐久＆九州ST125・HRC GROM Cupスプリント）",
+        "ca": "15 de març de 2026 (Resistència de 4 hores i sprint a SPA Naoiri)",
+        "en": "March 15, 2026 (4-hour endurance & sprint races at SPA Naoiri)"
+      },
+      "classes": "アンチレプリカmini / レーサーレプリカmini / HRC GROM Cup / 九州ST125ブリヂストンカップ",
+      "officialWebUrl": "https://autopolis.jp/spa/entry/race-bike/mini-bike-festa/",
+      "circuitWebUrl": "https://autopolis.jp/spa/",
+      "snsHandle": "SPA直入公式FB / @autopolis2005",
+      "snsUrl": "https://www.facebook.com/spanaoiri",
+      "verifiedSource": "SPA直入公式 (autopolis.jp/spa/)",
+      "publicationState": {
+        "previewPublished": false,
+        "resultStatus": "pending",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -140,7 +174,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-03-30-worldsbk-rd2-portimao-bulega-lecuona-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -175,7 +209,7 @@
         "previewPublished": true,
         "resultStatus": "not_available",
         "resultArticleId": null,
-        "lastCheckedAt": "2026-11-25T21:15:00+09:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -210,7 +244,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-04-06-mfj-rd1-motegi-2and4-jsb1000-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -245,7 +279,7 @@
         "previewPublished": true,
         "resultStatus": "not_available",
         "resultArticleId": null,
-        "lastCheckedAt": "2026-11-25T21:15:00+09:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -280,7 +314,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-04-13-kyushu-spa-naoiri-sunday-festa-spring-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -315,7 +349,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-04-20-worldsbk-assen-dutch-round-bulega-treble-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -350,7 +384,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-04-27-motogp-rd4-jerez-alex-marquez-victory-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -385,7 +419,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-04-27-mfj-rd2-sugo-and-suzuka-sunday-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -420,7 +454,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-05-04-worldsbk-rd4-balaton-park-bulega-record12wins-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -455,7 +489,41 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-05-04-hsr-kyushu-tetsuma-kassen-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
+      }
+    },
+    {
+      "id": "2026-05-05-spa-naoiri-mini-bike-festa-rd2-7h",
+      "scope": "japan",
+      "category": "kyushu",
+      "series": "2026 九州ミニバイク祭 Rd.2 7時間耐久レース in SPA直入",
+      "startDate": "2026-05-05",
+      "endDate": "2026-05-05",
+      "circuit": {
+        "ja": "SPA直入（大分県竹田市直入町・全長1,430m）",
+        "ca": "Circuit SPA Naoiri (Takeda, Oita · 1.430m)",
+        "en": "SPA Naoiri Circuit (Takeda, Oita · 1,430m)"
+      },
+      "eventName": {
+        "ja": "2026 九州ミニバイク祭 Rd.2（ゴールデンウィーク 7時間耐久レース）",
+        "ca": "Kyushu Minibike Festa 2026 Rd.2 (Resistència de 7 Hores) a SPA Naoiri",
+        "en": "2026 Kyushu Minibike Festa Rd.2 (Golden Week 7-Hour Endurance) at SPA Naoiri"
+      },
+      "scheduleWindow": {
+        "ja": "2026年5月5日(火・祝) 1Day開催（SPA直入伝統のゴールデンウィーク長丁場7時間耐久）",
+        "ca": "5 de maig de 2026 (Cursa de 7 hores de minibikes a SPA Naoiri)",
+        "en": "May 5, 2026 (Traditional Golden Week 7-hour minibike endurance at SPA Naoiri)"
+      },
+      "classes": "アンチレプリカmini / レーサーレプリカmini / HRC GROM Cup / ST125-17",
+      "officialWebUrl": "https://autopolis.jp/spa/entry/race-bike/mini-bike-festa/",
+      "circuitWebUrl": "https://autopolis.jp/spa/",
+      "snsHandle": "SPA直入公式FB / @autopolis2005",
+      "snsUrl": "https://www.facebook.com/spanaoiri",
+      "verifiedSource": "SPA直入公式 (autopolis.jp/spa/)",
+      "publicationState": {
+        "previewPublished": false,
+        "resultStatus": "pending",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -490,7 +558,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-05-11-motogp-rd5-lemans-martin-ogura-podium-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -525,7 +593,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-05-11-polispa-rd1-autopolis-and-tot-satsuki-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -560,7 +628,7 @@
         "previewPublished": true,
         "resultStatus": "not_available",
         "resultArticleId": null,
-        "lastCheckedAt": "2026-11-25T21:15:00+09:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -595,7 +663,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-05-18-motogp-rd6-catalunya-digiannantonio-aldeguer-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -630,7 +698,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-05-18-worldsbk-rd5-most-bulega-streak-czech-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -665,7 +733,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-05-25-kyushu-odai-r2-nakakyushu-and-rentai-ajimu-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -700,7 +768,7 @@
         "previewPublished": true,
         "resultStatus": "not_available",
         "resultArticleId": null,
-        "lastCheckedAt": "2026-11-25T21:15:00+09:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -735,7 +803,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-05-25-kyushu-odai-r2-nakakyushu-and-rentai-ajimu-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -770,7 +838,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-06-01-motogp-rd7-mugello-bezzecchi-raul-fernandez-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -805,7 +873,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-06-01-worldsbk-rd6-aragon-bulega-hattrick-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -840,7 +908,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-06-01-mfj-rd3-autopolis-kyushu-superbike-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -875,7 +943,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-06-08-motogp-rd8-hungary-balaton-marquez-sweep-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -910,7 +978,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-06-08-suzuka-motegi-regional-and-spa-naoiri-presummer-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -945,7 +1013,7 @@
         "previewPublished": true,
         "resultStatus": "not_available",
         "resultArticleId": null,
-        "lastCheckedAt": "2026-11-25T21:15:00+09:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -980,7 +1048,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-06-15-worldsbk-misano-bulega-treble-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -1015,7 +1083,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-06-22-motogp-rd9-brno-marquez-ogura-bagnaia-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -1050,7 +1118,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-06-22-mfj-rd4-tsukuba-jgp3-ono-wakamatsu-and-hsr-kyushu-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -1085,7 +1153,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-06-29-motogp-rd10-assen-ai-ogura-maiden-win-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -1120,7 +1188,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-07-06-ewc-rd3-suzuka-8hours-hrc-5peat-takahashi-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -1155,7 +1223,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-07-13-motogp-rd11-sachsenring-marquez-fernandez-ogura-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -1178,7 +1246,7 @@
       "scheduleWindow": {
         "ja": "2026-07-10 - 2026-07-12 Race 1 / Superpole Race / Race 2",
         "ca": "2026-07-10 - 2026-07-12 (Race 1, Superpole Race i Race 2)",
-        "en": "2026-07-10 - 2026-07-10 (Race 1, Superpole Race & Race 2)"
+        "en": "2026-07-10 - 2026-07-12 (Race 1, Superpole Race & Race 2)"
       },
       "classes": "WorldSBK / WorldSSP / WorldSSP300",
       "officialWebUrl": "https://www.worldsbk.com/en/calendar",
@@ -1190,7 +1258,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-07-13-worldsbk-rd8-donington-lecuona-maiden-win-bulega-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -1225,7 +1293,75 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-07-13-hsr-kyushu-trophy-rd3-and-dreamcup-summer-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
+      }
+    },
+    {
+      "id": "2026-08-01-suzuka-sunday-rd3",
+      "scope": "japan",
+      "category": "all-japan",
+      "series": "2026 鈴鹿サンデーロードレース 第3戦",
+      "startDate": "2026-08-01",
+      "endDate": "2026-08-02",
+      "circuit": {
+        "ja": "鈴鹿サーキット国際レーシングコース（三重県鈴鹿市・全長5,821m）",
+        "ca": "Circuit de Suzuka (Prefectura de Mie · Curs complet 5.821 km)",
+        "en": "Suzuka Circuit International Racing Course (Mie · 5,821m)"
+      },
+      "eventName": {
+        "ja": "2026 鈴鹿サンデーロードレース 第3戦",
+        "ca": "2026 Campionat de Velocitat Suzuka Sunday Rd.3",
+        "en": "2026 Suzuka Sunday Road Race Round 3"
+      },
+      "scheduleWindow": {
+        "ja": "2026年8月1日(土)〜8月2日(日) 開催（真夏の鈴鹿フルコース決戦）",
+        "ca": "1-2 d'agost de 2026 (Suzuka Sunday Rd.3 al traçat complet)",
+        "en": "August 1–2, 2026 (Midsummer Suzuka Sunday Round 3 full course)"
+      },
+      "classes": "JSB1000 / ST1000 / ST600 / J-GP3 / JP-SPORT / CBR250R Dream Cup / CBR250RR Dream Cup",
+      "officialWebUrl": "https://www.suzukacircuit.jp/sundayr/",
+      "circuitWebUrl": "https://www.suzukacircuit.jp/",
+      "snsHandle": "@suzuka_event",
+      "snsUrl": "https://x.com/suzuka_event",
+      "verifiedSource": "鈴鹿サーキット公式 (suzukacircuit.jp/sundayr/)",
+      "publicationState": {
+        "previewPublished": false,
+        "resultStatus": "pending",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
+      }
+    },
+    {
+      "id": "2026-08-02-spa-naoiri-mini-bike-festa-rd3",
+      "scope": "japan",
+      "category": "kyushu",
+      "series": "2026 九州ミニバイク祭 Rd.3 in SPA直入",
+      "startDate": "2026-08-02",
+      "endDate": "2026-08-02",
+      "circuit": {
+        "ja": "SPA直入（大分県竹田市直入町・全長1,430m）",
+        "ca": "Circuit SPA Naoiri (Takeda, Oita · 1.430m)",
+        "en": "SPA Naoiri Circuit (Takeda, Oita · 1,430m)"
+      },
+      "eventName": {
+        "ja": "2026 九州ミニバイク祭 Rd.3（真夏の4時間耐久＆スプリント）",
+        "ca": "Kyushu Minibike Festa 2026 Rd.3 (4 Hores d'estiu i Sprint) a SPA Naoiri",
+        "en": "2026 Kyushu Minibike Festa Rd.3 (Midsummer 4-Hour Endurance & Sprint) at SPA Naoiri"
+      },
+      "scheduleWindow": {
+        "ja": "2026年8月2日(日) 1Day開催（真夏のミニバイク4時間耐久レース＆スプリント）",
+        "ca": "2 d'agost de 2026 (Resistència de 4 hores i sprint a SPA Naoiri)",
+        "en": "August 2, 2026 (Midsummer 4-hour endurance & sprint at SPA Naoiri)"
+      },
+      "classes": "アンチレプリカmini / レーサーレプリカmini / HRC GROM Cup / 九州ST125ブリヂストンカップ",
+      "officialWebUrl": "https://autopolis.jp/spa/entry/race-bike/mini-bike-festa/",
+      "circuitWebUrl": "https://autopolis.jp/spa/",
+      "snsHandle": "SPA直入公式FB / @autopolis2005",
+      "snsUrl": "https://www.facebook.com/spanaoiri",
+      "verifiedSource": "SPA直入公式 (autopolis.jp/spa/)",
+      "publicationState": {
+        "previewPublished": false,
+        "resultStatus": "pending",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -1260,7 +1396,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-08-10-motogp-rd12-silverstone-raul-fernandez-aprilia-123-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -1295,7 +1431,7 @@
         "previewPublished": true,
         "resultStatus": "not_available",
         "resultArticleId": null,
-        "lastCheckedAt": "2026-11-25T21:15:00+09:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -1330,7 +1466,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-08-24-hsr-kyushu-trophy-rd4-season-finale-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -1365,7 +1501,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-08-31-motogp-rd13-aragon-marquez-acosta-bezzecchi-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -1400,7 +1536,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-08-31-mfj-rd5-motegi-mizuno-double-hada-fujita-chishiki-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -1435,7 +1571,7 @@
         "previewPublished": true,
         "resultStatus": "not_available",
         "resultArticleId": null,
-        "lastCheckedAt": "2026-11-25T21:15:00+09:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -1470,7 +1606,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-09-07-worldsbk-rd9-magny-cours-bulega-10th-pole-treble-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -1505,7 +1641,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-09-07-polispa-rd3-spa-naoiri-autumn-and-hsr-4h-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -1540,7 +1676,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-09-14-motogp-rd14-misano-marquez-brothers-1-2-acosta-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -1575,7 +1711,7 @@
         "previewPublished": true,
         "resultStatus": "not_available",
         "resultArticleId": null,
-        "lastCheckedAt": "2026-11-25T21:15:00+09:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -1610,7 +1746,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-09-21-motogp-rd15-austria-pedro-acosta-ktm-home-victory-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -1645,7 +1781,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-09-21-hsr-kyushu-tetsuma-kessen-no-hi-september-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -1680,7 +1816,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-09-28-worldsbk-rd10-cremona-bulega-champion-lecuona-win-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -1715,7 +1851,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-09-28-mfj-rd6-okayama-nagashima-maiden-jsb1000-win-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -1750,7 +1886,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-10-05-motogp-rd16-japan-motegi-marc-marquez-2026-champion-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -1785,7 +1921,7 @@
         "previewPublished": true,
         "resultStatus": "not_available",
         "resultArticleId": null,
-        "lastCheckedAt": "2026-11-25T21:15:00+09:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -1820,7 +1956,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-10-05-polispa-rd4-autopolis-finale-and-sunday-festa-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -1855,7 +1991,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-10-12-motogp-rd17-indonesia-mandalika-bezzecchi-aprilia-123-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -1890,7 +2026,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-10-12-worldsbk-rd11-estoril-bulega-record-points-hattrick-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -1925,7 +2061,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-10-12-kyushu-brows-odai-r3-sonic-park-ajimu-finale-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -1960,7 +2096,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-10-19-worldsbk-rd12-jerez-finale-bulega-32wins-wet-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -1995,7 +2131,7 @@
         "previewPublished": true,
         "resultStatus": "not_available",
         "resultArticleId": null,
-        "lastCheckedAt": "2026-11-25T21:15:00+09:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -2030,7 +2166,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-10-26-motogp-rd18-australia-phillip-island-marquez-sprint-weather-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -2065,7 +2201,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-10-26-mfj-rd7-suzuka-mfjgp-mizuno-ducati-title-nakasuga-farewell-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -2100,7 +2236,41 @@
         "previewPublished": true,
         "resultStatus": "not_available",
         "resultArticleId": null,
-        "lastCheckedAt": "2026-11-25T21:15:00+09:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
+      }
+    },
+    {
+      "id": "2026-10-25-spa-naoiri-mini-bike-festa-rd4-finale",
+      "scope": "japan",
+      "category": "kyushu",
+      "series": "2026 九州ミニバイク祭 Rd.4（最終戦）in SPA直入",
+      "startDate": "2026-10-25",
+      "endDate": "2026-10-25",
+      "circuit": {
+        "ja": "SPA直入（大分県竹田市直入町・全長1,430m）",
+        "ca": "Circuit SPA Naoiri (Takeda, Oita · 1.430m)",
+        "en": "SPA Naoiri Circuit (Takeda, Oita · 1,430m)"
+      },
+      "eventName": {
+        "ja": "2026 九州ミニバイク祭 Rd.4 最終戦（秋の4時間耐久＆スプリント）",
+        "ca": "Kyushu Minibike Festa 2026 Rd.4 Final (4 Hores i Sprint) a SPA Naoiri",
+        "en": "2026 Kyushu Minibike Festa Rd.4 Finale (4-Hour Endurance & Sprint) at SPA Naoiri"
+      },
+      "scheduleWindow": {
+        "ja": "2026年10月25日(日) 1Day開催（シリーズ最終戦・ミニバイク4時間耐久＆スプリント）",
+        "ca": "25 d'octubre de 2026 (Final de temporada de 4 hores i sprint a SPA Naoiri)",
+        "en": "October 25, 2026 (Season finale 4-hour endurance & sprint at SPA Naoiri)"
+      },
+      "classes": "アンチレプリカmini / レーサーレプリカmini / HRC GROM Cup / 九州ST125ブリヂストンカップ",
+      "officialWebUrl": "https://autopolis.jp/spa/entry/race-bike/mini-bike-festa/",
+      "circuitWebUrl": "https://autopolis.jp/spa/",
+      "snsHandle": "SPA直入公式FB / @autopolis2005",
+      "snsUrl": "https://www.facebook.com/spanaoiri",
+      "verifiedSource": "SPA直入公式 (autopolis.jp/spa/)",
+      "publicationState": {
+        "previewPublished": false,
+        "resultStatus": "pending",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -2135,7 +2305,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-11-02-motogp-rd19-malaysia-sepang-marquez-acosta-alex-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -2170,7 +2340,41 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-11-09-motogp-rd20-qatar-lusail-bezzecchi-marquez-fernandez-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
+      }
+    },
+    {
+      "id": "2026-11-07-suzuka-sunday-rd4-finale",
+      "scope": "japan",
+      "category": "all-japan",
+      "series": "2026 鈴鹿サンデーロードレース 最終戦",
+      "startDate": "2026-11-07",
+      "endDate": "2026-11-08",
+      "circuit": {
+        "ja": "鈴鹿サーキット国際レーシングコース（三重県鈴鹿市・全長5,821m）",
+        "ca": "Circuit de Suzuka (Prefectura de Mie · Curs complet 5.821 km)",
+        "en": "Suzuka Circuit International Racing Course (Mie · 5,821m)"
+      },
+      "eventName": {
+        "ja": "2026 鈴鹿サンデーロードレース 最終戦（第4戦）",
+        "ca": "2026 Campionat de Velocitat Suzuka Sunday Ronda Final (Rd.4)",
+        "en": "2026 Suzuka Sunday Road Race Final Round (Rd.4)"
+      },
+      "scheduleWindow": {
+        "ja": "2026年11月7日(土)〜11月8日(日) 開催（鈴鹿サンデー年間シリーズ最終決戦）",
+        "ca": "7-8 de novembre de 2026 (Final del campionat regional Suzuka Sunday)",
+        "en": "November 7–8, 2026 (Suzuka Sunday regional road racing championship season finale)"
+      },
+      "classes": "JSB1000 / ST1000 / ST600 / J-GP3 / JP-SPORT / CBR250R / CBR250RR",
+      "officialWebUrl": "https://www.suzukacircuit.jp/sundayr/",
+      "circuitWebUrl": "https://www.suzukacircuit.jp/",
+      "snsHandle": "@suzuka_event",
+      "snsUrl": "https://x.com/suzuka_event",
+      "verifiedSource": "鈴鹿サーキット公式 (suzukacircuit.jp/sundayr/)",
+      "publicationState": {
+        "previewPublished": false,
+        "resultStatus": "pending",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -2205,7 +2409,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-11-09-kyushu-endurance-festa-spa-naoiri-and-tot-kaguraduki-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -2231,16 +2435,16 @@
         "en": "November 8, 2026 (SPA Naoiri · Under-250cc 5-Hour Endurance)"
       },
       "classes": "5時間耐久（250cc以下各クラス・クラブマン＆エンジョイ枠）",
-      "officialWebUrl": "https://autopolis.jp/spa/",
+      "officialWebUrl": "https://autopolis.jp/spa/entry/race-bike/gogo-5tai/",
       "circuitWebUrl": "https://autopolis.jp/spa/",
       "snsHandle": "SPA直入公式FB / @autopolis2005",
       "snsUrl": "https://www.facebook.com/spanaoiri",
-      "verifiedSource": "SPA直入公式 (autopolis.jp/spa/) ＆ オートポリス公式 (autopolis.jp)",
+      "verifiedSource": "SPA直入公式 (autopolis.jp/spa/)",
       "publicationState": {
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-11-09-kyushu-endurance-festa-spa-naoiri-and-tot-kaguraduki-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -2275,7 +2479,7 @@
         "previewPublished": true,
         "resultStatus": "not_available",
         "resultArticleId": null,
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -2303,14 +2507,14 @@
       "classes": "ミニバイク（〜125cc MT / GROM / NSR50 / XR100等）",
       "officialWebUrl": "https://www.rms.co.jp/kumamoto/hsr/event/2025/12/745/",
       "circuitWebUrl": "https://www.rms.co.jp/kumamoto/hsr/",
-      "snsHandle": "@Webike_net / @hsr_kyushu",
-      "snsUrl": "https://x.com/Webike_net",
-      "verifiedSource": "WebikeイベントNAVI (event.webike.net/event/4469/) ＆ HSR九州公式",
+      "snsHandle": "@HSR_KYUSHU",
+      "snsUrl": "https://x.com/HSR_KYUSHU",
+      "verifiedSource": "HSR九州公式 (rms.co.jp/kumamoto/hsr/event/2025/12/745/)",
       "publicationState": {
         "previewPublished": true,
         "resultStatus": "not_available",
         "resultArticleId": null,
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00",
         "previewArticleId": "2026-11-13-japan-autumn-circuit-endurance-preview-2026-sugo-hsr-okayama-ake"
       }
     },
@@ -2337,16 +2541,16 @@
         "en": "November 14, 2026 (Autumn 4-hour road race endurance at Sportsland SUGO)"
       },
       "classes": "JP-SPORT / SUGO OPEN 各クラス",
-      "officialWebUrl": "https://event.webike.net/event/4146/",
+      "officialWebUrl": "https://www.sportsland-sugo.co.jp/race/",
       "circuitWebUrl": "https://www.sportsland-sugo.co.jp/",
-      "snsHandle": "@Webike_net / @sugo_official",
+      "snsHandle": "@sugo_official",
       "snsUrl": "https://x.com/sugo_official",
-      "verifiedSource": "WebikeイベントNAVI (event.webike.net/event/4146/) ＆ スポーツランドSUGO公式",
+      "verifiedSource": "スポーツランドSUGO公式 (sportsland-sugo.co.jp)",
       "publicationState": {
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-11-16-2026-11-16-japan-domestic-race-digest-sugo-4h-6h-okayama-rd5",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00",
         "previewArticleId": "2026-11-13-japan-autumn-circuit-endurance-preview-2026-sugo-hsr-okayama-ake"
       }
     },
@@ -2377,12 +2581,12 @@
       "circuitWebUrl": "https://www.rms.co.jp/kumamoto/hsr/",
       "snsHandle": "@HSR_KYUSHU",
       "snsUrl": "https://x.com/HSR_KYUSHU",
-      "verifiedSource": "HSR九州公式 (rms.co.jp/kumamoto/hsr/) ＆ 公式リザルト (ms-event.net)",
+      "verifiedSource": "HSR九州公式 (rms.co.jp/kumamoto/hsr/)",
       "publicationState": {
         "previewPublished": true,
         "resultStatus": "not_available",
         "resultArticleId": null,
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00",
         "previewArticleId": "2026-11-13-japan-autumn-circuit-endurance-preview-2026-sugo-hsr-okayama-ake"
       }
     },
@@ -2409,16 +2613,16 @@
         "en": "November 15, 2026 (Rental Grom endurance produced by Takuma Aoki)"
       },
       "classes": "新型Grom125 4時間耐久 / 初心者60分耐久",
-      "officialWebUrl": "https://event.webike.net/event/4645/",
+      "officialWebUrl": "http://rentai.takuma-gp.com/",
       "circuitWebUrl": "http://rentai.takuma-gp.com/",
       "snsHandle": "@rentai_official",
       "snsUrl": "https://x.com/rentai_official",
-      "verifiedSource": "WebikeイベントNAVI (event.webike.net/event/4645/) ＆ レン耐公式",
+      "verifiedSource": "Let's レン耐！公式 (rentai.takuma-gp.com)",
       "publicationState": {
         "previewPublished": true,
         "resultStatus": "not_available",
         "resultArticleId": null,
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00",
         "previewArticleId": "2026-11-13-japan-autumn-circuit-endurance-preview-2026-sugo-hsr-okayama-ake"
       }
     },
@@ -2445,16 +2649,16 @@
         "en": "November 15, 2026 (Okayama regional road race season finale)"
       },
       "classes": "地方選手権各クラス（JSB1000 / ST600 / JP250等）＆ モトレボリューション",
-      "officialWebUrl": "https://event.webike.net/event/4424/",
+      "officialWebUrl": "https://www.okayama-international-circuit.jp/",
       "circuitWebUrl": "https://www.okayama-international-circuit.jp/",
-      "snsHandle": "@Webike_net",
-      "snsUrl": "https://x.com/Webike_net",
-      "verifiedSource": "WebikeイベントNAVI (event.webike.net/event/4424/) ＆ 岡山国際サーキット公式",
+      "snsHandle": "@oic_pr",
+      "snsUrl": "https://x.com/oic_pr",
+      "verifiedSource": "岡山国際サーキット公式 (okayama-international-circuit.jp)",
       "publicationState": {
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-11-16-2026-11-16-japan-domestic-race-digest-sugo-4h-6h-okayama-rd5",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00",
         "previewArticleId": "2026-11-13-japan-autumn-circuit-endurance-preview-2026-sugo-hsr-okayama-ake"
       }
     },
@@ -2481,16 +2685,16 @@
         "en": "November 15, 2026 (6-hour minibike & ST150 endurance on SUGO international track)"
       },
       "classes": "MINI BIKE / ST150 各クラス",
-      "officialWebUrl": "https://event.webike.net/event/4147/",
+      "officialWebUrl": "https://www.sportsland-sugo.co.jp/race/",
       "circuitWebUrl": "https://www.sportsland-sugo.co.jp/",
-      "snsHandle": "@Webike_net / @sugo_official",
+      "snsHandle": "@sugo_official",
       "snsUrl": "https://x.com/sugo_official",
-      "verifiedSource": "WebikeイベントNAVI (event.webike.net/event/4147/) ＆ スポーツランドSUGO公式",
+      "verifiedSource": "スポーツランドSUGO公式 (sportsland-sugo.co.jp)",
       "publicationState": {
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-11-16-2026-11-16-japan-domestic-race-digest-sugo-4h-6h-okayama-rd5",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00",
         "previewArticleId": "2026-11-13-japan-autumn-circuit-endurance-preview-2026-sugo-hsr-okayama-ake"
       }
     },
@@ -2525,7 +2729,7 @@
       "publicationState": {
         "previewPublished": false,
         "resultStatus": "pending",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -2560,7 +2764,7 @@
         "previewPublished": true,
         "resultStatus": "not_available",
         "resultArticleId": null,
-        "lastCheckedAt": "2026-11-25"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -2595,7 +2799,7 @@
         "previewPublished": false,
         "resultStatus": "pending",
         "resultArticleId": null,
-        "lastCheckedAt": "2026-11-25T21:15:00+09:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -2621,16 +2825,16 @@
         "en": "November 21, 2026 (Popular amateur clubman road racing at Tsukuba Course 2000)"
       },
       "classes": "B-SPORT / Frontier / NS2 / KTM RC390 / 各クラス",
-      "officialWebUrl": "https://event.webike.net/event/4232/",
+      "officialWebUrl": "https://www.tsukuba-circuit.jp/",
       "circuitWebUrl": "https://www.tsukuba-circuit.jp/",
       "snsHandle": "@tsukuba_circuit",
       "snsUrl": "https://x.com/tsukuba_circuit",
-      "verifiedSource": "WebikeイベントNAVI (event.webike.net/event/4232/) ＆ 筑波サーキット公式",
+      "verifiedSource": "筑波サーキット公式 (tsukuba-circuit.jp)",
       "publicationState": {
         "previewPublished": true,
         "resultStatus": "published_wednesday",
         "resultArticleId": "2026-11-25-2026-11-25-digest-tsukuba-tourist-trophy-november",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00",
         "previewArticleId": "2026-11-20-preview-2026-11-21-tsukuba-tt-spa-naoiri-rentai"
       }
     },
@@ -2657,7 +2861,7 @@
         "en": "November 22, 2026 (Season-closing amateur racing at SPA Naoiri bowl)"
       },
       "classes": "S80 / SST250 / クォーター250 / CBR250R Dream Cup / CBR250RR Dream Cup / HighwayStar / NK",
-      "officialWebUrl": "https://autopolis.jp/spa/",
+      "officialWebUrl": "https://autopolis.jp/spa/entry/race-bike/super-sunday-festa/",
       "circuitWebUrl": "https://autopolis.jp/spa/",
       "snsHandle": "SPA直入公式FB / @autopolis2005",
       "snsUrl": "https://www.facebook.com/spanaoiri",
@@ -2666,7 +2870,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-11-23-2026-spa-naoiri-super-sunday-festa-winter-digest",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00",
         "previewArticleId": "2026-11-20-preview-2026-11-21-tsukuba-tt-spa-naoiri-rentai"
       }
     },
@@ -2693,16 +2897,16 @@
         "en": "November 22, 2026 (Fun 4-hour rental bike endurance at Tsukuba Course 1000)"
       },
       "classes": "Grom125 4時間耐久クラス / 初心者クラス",
-      "officialWebUrl": "https://event.webike.net/event/4646/",
+      "officialWebUrl": "http://rentai.takuma-gp.com/",
       "circuitWebUrl": "http://rentai.takuma-gp.com/",
       "snsHandle": "@rentai_official",
       "snsUrl": "https://x.com/rentai_official",
-      "verifiedSource": "WebikeイベントNAVI (event.webike.net/event/4646/) ＆ レン耐公式",
+      "verifiedSource": "Let's レン耐！公式 (rentai.takuma-gp.com)",
       "publicationState": {
         "previewPublished": true,
         "resultStatus": "not_available",
         "resultArticleId": null,
-        "lastCheckedAt": "2026-11-25",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00",
         "previewArticleId": "2026-11-20-preview-2026-11-21-tsukuba-tt-spa-naoiri-rentai"
       }
     },
@@ -2738,7 +2942,7 @@
         "previewPublished": false,
         "resultStatus": "pending",
         "resultArticleId": null,
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -2772,7 +2976,7 @@
       "publicationState": {
         "previewPublished": true,
         "resultStatus": "published_monday",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00",
         "previewArticleId": "2026-11-26-motogp-valencia-finale-and-worldsbk-jerez-test-preview",
         "resultArticleId": "2026-11-30-motogp-valencia-finale-worldsbk-jerez-test-digest"
       }
@@ -2808,7 +3012,7 @@
       "publicationState": {
         "previewPublished": true,
         "resultStatus": "published_monday",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00",
         "previewArticleId": "2026-11-26-motogp-valencia-finale-and-worldsbk-jerez-test-preview",
         "resultArticleId": "2026-11-30-motogp-valencia-finale-worldsbk-jerez-test-digest"
       }
@@ -2845,7 +3049,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-11-30-digest-suzuka-fun-and-run-full-course-finale",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00",
         "previewArticleId": "2026-11-27-weekend-preview-suzuka-fun-and-run-hsr-dream-sunday-rentai-msl-h"
       }
     },
@@ -2881,7 +3085,7 @@
         "previewPublished": true,
         "resultStatus": "published_monday",
         "resultArticleId": "2026-11-30-digest-suzuka-fun-and-run-full-course-finale",
-        "lastCheckedAt": "2026-11-25T21:15:00+09:00",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00",
         "previewArticleId": "2026-11-27-weekend-preview-suzuka-fun-and-run-hsr-dream-sunday-rentai-msl-h"
       }
     },
@@ -2916,7 +3120,7 @@
       "publicationState": {
         "previewPublished": true,
         "resultStatus": "retry_wednesday",
-        "lastCheckedAt": "2026-11-30",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00",
         "previewArticleId": "2026-11-27-weekend-preview-suzuka-fun-and-run-hsr-dream-sunday-rentai-msl-h"
       }
     },
@@ -2951,7 +3155,41 @@
       "publicationState": {
         "previewPublished": false,
         "resultStatus": "pending",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
+      }
+    },
+    {
+      "id": "2026-12-09-worldsbk-valencia-test",
+      "scope": "world",
+      "category": "sbk",
+      "series": "2026-2027 FIM WorldSBK バレンシア公式テスト",
+      "startDate": "2026-12-09",
+      "endDate": "2026-12-10",
+      "circuit": {
+        "ja": "サーキット・リカルド・トルモ（スペイン・バレンシア・チェステ / 全長4,005m）",
+        "ca": "Circuit Ricardo Tormo (Xest, País Valencià · 4.005 m)",
+        "en": "Circuit Ricardo Tormo (Cheste, Valencia, Spain · 4,005m)"
+      },
+      "eventName": {
+        "ja": "2026 WorldSBK バレンシア公式オフシーズンテスト",
+        "ca": "Test Oficial de WorldSBK a València 2026",
+        "en": "2026 WorldSBK Valencia Official Test"
+      },
+      "scheduleWindow": {
+        "ja": "2026年12月9日(水)〜12月10日(木) 開催（2027年プレシーズン・プライベート合同テスト）",
+        "ca": "9-10 de desembre de 2026 (Test oficial de WorldSBK a València)",
+        "en": "December 9–10, 2026 (WorldSBK official off-season test at Valencia)"
+      },
+      "classes": "WorldSBK / WorldSSP",
+      "officialWebUrl": "https://www.worldsbk.com/en/calendar",
+      "circuitWebUrl": "https://www.circuitvalencia.com/",
+      "snsHandle": "@WorldSBK",
+      "snsUrl": "https://x.com/WorldSBK",
+      "verifiedSource": "FIM WorldSBK Official (worldsbk.com)",
+      "publicationState": {
+        "previewPublished": false,
+        "resultStatus": "pending",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -2986,7 +3224,7 @@
         "previewPublished": false,
         "resultStatus": "pending",
         "resultArticleId": null,
-        "lastCheckedAt": "2026-11-25T21:15:00+09:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -3020,7 +3258,7 @@
       "publicationState": {
         "previewPublished": false,
         "resultStatus": "pending",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -3055,7 +3293,7 @@
         "previewPublished": false,
         "resultStatus": "pending",
         "resultArticleId": null,
-        "lastCheckedAt": "2026-11-25T21:15:00+09:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     },
     {
@@ -3089,7 +3327,1231 @@
       "publicationState": {
         "previewPublished": false,
         "resultStatus": "pending",
-        "lastCheckedAt": "2026-11-24T08:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
+      }
+    },
+    {
+      "id": "2027-01-10-lets-rentai-east-rd1-sodegaura",
+      "scope": "japan",
+      "category": "endurance-fun",
+      "series": "2027 Let'sレン耐 東日本シリーズ第1戦（開幕戦）袖ヶ浦フォレストレースウェイ",
+      "startDate": "2027-01-10",
+      "endDate": "2027-01-10",
+      "circuit": {
+        "ja": "袖ヶ浦フォレストレースウェイ（千葉県袖ケ浦市・全長2,436m）",
+        "ca": "Sodegaura Forest Raceway (Chiba · 2.436 m)",
+        "en": "Sodegaura Forest Raceway (Chiba · 2,436m)"
+      },
+      "eventName": {
+        "ja": "2027 Let'sレン耐 東日本シリーズ第1戦 袖ヶ浦 4時間耐久",
+        "ca": "Let's Rentai! 2027 Ronda 1 a Sodegaura Forest Raceway (4 hores)",
+        "en": "2027 Let's Rentai East Japan Series Rd.1 at Sodegaura (4-Hour Endurance)"
+      },
+      "scheduleWindow": {
+        "ja": "2027年1月10日(日) 1Day開催（2027年シーズンオープナー・新春4時間耐久）",
+        "ca": "10 de gener de 2027 (Obertura de temporada 2027 a Sodegaura)",
+        "en": "January 10, 2027 (2027 season opener 4-hour endurance at Sodegaura)"
+      },
+      "classes": "新型Grom125 / モンキー125 / 初心者クラス",
+      "officialWebUrl": "http://rentai.takuma-gp.com/",
+      "circuitWebUrl": "http://rentai.takuma-gp.com/",
+      "snsHandle": "@rentai_official",
+      "snsUrl": "https://x.com/rentai_official",
+      "verifiedSource": "Let's レン耐！公式 (rentai.takuma-gp.com)",
+      "publicationState": {
+        "previewPublished": false,
+        "resultStatus": "pending",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
+      }
+    },
+    {
+      "id": "2027-01-20-worldsbk-jerez-test",
+      "scope": "world",
+      "category": "sbk",
+      "series": "2027 FIM WorldSBK ヘレス公式テスト",
+      "startDate": "2027-01-20",
+      "endDate": "2027-01-21",
+      "circuit": {
+        "ja": "ヘレス・サーキット＝アンヘル・ニエト（スペイン・アンダルシア・全長4,423m）",
+        "ca": "Circuito de Jerez-Ángel Nieto (Andalusia, Espanya · 4.423 m)",
+        "en": "Circuito de Jerez-Ángel Nieto (Andalusia, Spain · 4,423m)"
+      },
+      "eventName": {
+        "ja": "2027 WorldSBK ヘレス公式プレシーズンテスト",
+        "ca": "Test Oficial de WorldSBK a Jerez 2027 (Pretemporada)",
+        "en": "2027 WorldSBK Jerez Official Pre-Season Test"
+      },
+      "scheduleWindow": {
+        "ja": "2027年1月20日(水)〜1月21日(木) 開催（2027年新春オフィシャルテスト）",
+        "ca": "20-21 de gener de 2027 (Test de pretemporada a Jerez)",
+        "en": "January 20–21, 2027 (Official pre-season test at Jerez)"
+      },
+      "classes": "WorldSBK / WorldSSP",
+      "officialWebUrl": "https://www.worldsbk.com/en/calendar",
+      "circuitWebUrl": "https://www.circuitodejerez.com/",
+      "snsHandle": "@WorldSBK",
+      "snsUrl": "https://x.com/WorldSBK",
+      "verifiedSource": "FIM WorldSBK Official (worldsbk.com)",
+      "publicationState": {
+        "previewPublished": false,
+        "resultStatus": "pending",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
+      }
+    },
+    {
+      "id": "2027-02-14-lets-rentai-east-rd2-tsukuba1000",
+      "scope": "japan",
+      "category": "endurance-fun",
+      "series": "2027 Let'sレン耐 東日本シリーズ第2戦 筑波コース1000",
+      "startDate": "2027-02-14",
+      "endDate": "2027-02-14",
+      "circuit": {
+        "ja": "筑波サーキット コース1000（茨城県下妻市・全長1,039m）",
+        "ca": "Circuit de Tsukuba Curs 1000 (Shimotsuma, Ibaraki · 1.039 m)",
+        "en": "Tsukuba Circuit Course 1000 (Shimotsuma, Ibaraki · 1,039m)"
+      },
+      "eventName": {
+        "ja": "2027 Let'sレン耐 東日本シリーズ第2戦 筑波変則4時間耐久【コース1000】",
+        "ca": "Let's Rentai! 2027 Ronda 2 a Tsukuba Curs 1000 (4 hores)",
+        "en": "2027 Let's Rentai East Japan Series Rd.2 at Tsukuba Course 1000 (4-Hour Endurance)"
+      },
+      "scheduleWindow": {
+        "ja": "2027年2月14日(日) 1Day開催（バレンタイン4時間耐久）",
+        "ca": "14 de febrer de 2027 (Resistència de 4 hores a Tsukuba Curs 1000)",
+        "en": "February 14, 2027 (Valentine's 4-hour rental bike endurance at Tsukuba Course 1000)"
+      },
+      "classes": "新型Grom125 / モンキー125 / 初心者クラス",
+      "officialWebUrl": "http://rentai.takuma-gp.com/",
+      "circuitWebUrl": "http://rentai.takuma-gp.com/",
+      "snsHandle": "@rentai_official",
+      "snsUrl": "https://x.com/rentai_official",
+      "verifiedSource": "Let's レン耐！公式 (rentai.takuma-gp.com)",
+      "publicationState": {
+        "previewPublished": false,
+        "resultStatus": "pending",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
+      }
+    },
+    {
+      "id": "2027-02-19-worldsbk-phillip-island-australian-round",
+      "scope": "world",
+      "category": "sbk",
+      "series": "2027 FIM WorldSBK スーパーバイク世界選手権 第1戦（開幕戦）",
+      "startDate": "2027-02-19",
+      "endDate": "2027-02-21",
+      "circuit": {
+        "ja": "フィリップ・アイランド・サーキット（オーストラリア・全長4,448m）",
+        "ca": "Phillip Island Grand Prix Circuit (Austràlia · 4.448m)",
+        "en": "Phillip Island Grand Prix Circuit (Australia · 4,448m)"
+      },
+      "eventName": {
+        "ja": "2027 FIM WorldSBK 第1戦 オーストラリア大会（フィリップ・アイランド）",
+        "ca": "FIM WorldSBK 2027 Rd.1 Australian Round (Phillip Island)",
+        "en": "2027 FIM WorldSBK Rd.1 Australian Round (Phillip Island)"
+      },
+      "scheduleWindow": {
+        "ja": "2027年2月19日(金)〜2月21日(日) Race 1 / Superpole Race / Race 2",
+        "ca": "19-21 de febrer de 2027 (Race 1, Superpole Race i Race 2)",
+        "en": "February 19–21, 2027 (Race 1, Superpole Race & Race 2)"
+      },
+      "classes": "WorldSBK / WorldSSP / WorldSSP300",
+      "officialWebUrl": "https://www.worldsbk.com/en/calendar",
+      "circuitWebUrl": "https://www.worldsbk.com/",
+      "snsHandle": "@WorldSBK",
+      "snsUrl": "https://x.com/WorldSBK",
+      "verifiedSource": "FIM WorldSBK Official (worldsbk.com)",
+      "publicationState": {
+        "previewPublished": false,
+        "resultStatus": "pending",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
+      }
+    },
+    {
+      "id": "2027-03-05-motogp-rd1-thailand-buriram",
+      "scope": "world",
+      "category": "motogp",
+      "series": "2027 FIM MotoGP 世界選手権 第1戦（開幕戦）タイGP（ブリーラム）",
+      "startDate": "2027-03-05",
+      "endDate": "2027-03-07",
+      "circuit": {
+        "ja": "チャン・インターナショナル・サーキット（タイ・ブリーラム・全長4,554m）",
+        "ca": "Chang International Circuit (Buriram, Tailàndia · 4.554 m)",
+        "en": "Chang International Circuit (Buriram, Thailand · 4,554m)"
+      },
+      "eventName": {
+        "ja": "2027 FIM MotoGP 第1戦 グランプリ・オブ・タイランド（シーズン開幕戦）",
+        "ca": "2027 Gran Premi de Tailàndia de MotoGP (Inauguració)",
+        "en": "2027 MotoGP Rd.1 Grand Prix of Thailand (Season Opener)"
+      },
+      "scheduleWindow": {
+        "ja": "2027年3月5日(金)〜3月7日(日) 開催（新レギュレーション850cc時代開幕戦）",
+        "ca": "5-7 de març de 2027 (Inici històric de l'era 850cc a MotoGP)",
+        "en": "March 5–7, 2027 (Season opener ushering in the new 850cc MotoGP era)"
+      },
+      "classes": "MotoGP / Moto2 / Moto3",
+      "officialWebUrl": "https://www.motogp.com/en/calendar",
+      "circuitWebUrl": "https://www.motogp.com/en/calendar",
+      "snsHandle": "@MotoGP",
+      "snsUrl": "https://x.com/MotoGP",
+      "verifiedSource": "FIM MotoGP 公式 (motogp.com)",
+      "publicationState": {
+        "previewPublished": false,
+        "resultStatus": "pending",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
+      }
+    },
+    {
+      "id": "2027-03-19-worldsbk-portimao-portuguese-round",
+      "scope": "world",
+      "category": "sbk",
+      "series": "2027 FIM WorldSBK スーパーバイク世界選手権 第2戦",
+      "startDate": "2027-03-19",
+      "endDate": "2027-03-21",
+      "circuit": {
+        "ja": "アウトードロモ・インテルナシオナル・ド・アルガルヴェ（ポルトガル・ポルティマオ・全長4,592m）",
+        "ca": "Autódromo Internacional do Algarve (Portimão · 4.592m)",
+        "en": "Autódromo Internacional do Algarve (Portimão · 4,592m)"
+      },
+      "eventName": {
+        "ja": "2027 FIM WorldSBK 第2戦 ポルトガル大会（ポルティマオ）",
+        "ca": "FIM WorldSBK 2027 Rd.2 Portuguese Round (Autódromo do Algarve)",
+        "en": "2027 FIM WorldSBK Rd.2 Portuguese Round (Autódromo do Algarve)"
+      },
+      "scheduleWindow": {
+        "ja": "2027年3月19日(金)〜3月21日(日) Race 1 / Superpole Race / Race 2",
+        "ca": "19-21 de març de 2027 (Race 1, Superpole Race i Race 2)",
+        "en": "March 19–21, 2027 (Race 1, Superpole Race & Race 2)"
+      },
+      "classes": "WorldSBK / WorldSSP / WorldSSP300",
+      "officialWebUrl": "https://www.worldsbk.com/en/calendar",
+      "circuitWebUrl": "https://www.worldsbk.com/",
+      "snsHandle": "@WorldSBK",
+      "snsUrl": "https://x.com/WorldSBK",
+      "verifiedSource": "FIM WorldSBK Official (worldsbk.com)",
+      "publicationState": {
+        "previewPublished": false,
+        "resultStatus": "pending",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
+      }
+    },
+    {
+      "id": "2027-04-02-motogp-rd2-brazil-goiania",
+      "scope": "world",
+      "category": "motogp",
+      "series": "2027 FIM MotoGP 世界選手権 第2戦 ブラジルGP",
+      "startDate": "2027-04-02",
+      "endDate": "2027-04-04",
+      "circuit": {
+        "ja": "アイルトン・セナ国際サーキット（ブラジル・ゴイアニア）",
+        "ca": "Autódromo Internacional Ayrton Senna (Goiânia, Brasil)",
+        "en": "Autódromo Internacional Ayrton Senna (Goiânia, Brazil)"
+      },
+      "eventName": {
+        "ja": "2027 FIM MotoGP 第2戦 ブラジルGP (GP of Brazil)",
+        "ca": "2027 Gran Premi de Brasil de MotoGP",
+        "en": "2027 MotoGP Rd.2 Grand Prix of Brazil"
+      },
+      "scheduleWindow": {
+        "ja": "2027年4月2日(金)〜4月4日(日) 開催（南米ラウンド開幕）",
+        "ca": "2-4 d'abril de 2027 (Retorn del campionat a Brasil)",
+        "en": "April 2–4, 2027 (MotoGP returns to Brazil)"
+      },
+      "classes": "MotoGP / Moto2 / Moto3",
+      "officialWebUrl": "https://www.motogp.com/en/calendar",
+      "circuitWebUrl": "https://www.motogp.com/en/calendar",
+      "snsHandle": "@MotoGP",
+      "snsUrl": "https://x.com/MotoGP",
+      "verifiedSource": "FIM MotoGP 公式 (motogp.com)",
+      "publicationState": {
+        "previewPublished": false,
+        "resultStatus": "pending",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
+      }
+    },
+    {
+      "id": "2027-04-02-worldsbk-valencia-round",
+      "scope": "world",
+      "category": "sbk",
+      "series": "2027 FIM WorldSBK スーパーバイク世界選手権 第3戦",
+      "startDate": "2027-04-02",
+      "endDate": "2027-04-04",
+      "circuit": {
+        "ja": "サーキット・リカルド・トルモ（スペイン・バレンシア・全長4,005m）",
+        "ca": "Circuit Ricardo Tormo (Xest, València · 4.005 m)",
+        "en": "Circuit Ricardo Tormo (Cheste, Valencia · 4,005m)"
+      },
+      "eventName": {
+        "ja": "2027 FIM WorldSBK 第3戦 バレンシア大会（チェステ）",
+        "ca": "FIM WorldSBK 2027 Rd.3 Valencian Round (Circuit Ricardo Tormo)",
+        "en": "2027 FIM WorldSBK Rd.3 Valencian Round (Circuit Ricardo Tormo)"
+      },
+      "scheduleWindow": {
+        "ja": "2027年4月2日(金)〜4月4日(日) Race 1 / Superpole Race / Race 2",
+        "ca": "2-4 d'abril de 2027 (Race 1, Superpole Race i Race 2)",
+        "en": "April 2–4, 2027 (Race 1, Superpole Race & Race 2)"
+      },
+      "classes": "WorldSBK / WorldSSP / WorldSSP300",
+      "officialWebUrl": "https://www.worldsbk.com/en/calendar",
+      "circuitWebUrl": "https://www.circuitvalencia.com/",
+      "snsHandle": "@WorldSBK",
+      "snsUrl": "https://x.com/WorldSBK",
+      "verifiedSource": "FIM WorldSBK Official (worldsbk.com)",
+      "publicationState": {
+        "previewPublished": false,
+        "resultStatus": "pending",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
+      }
+    },
+    {
+      "id": "2027-04-09-motogp-rd3-argentina-termas",
+      "scope": "world",
+      "category": "motogp",
+      "series": "2027 FIM MotoGP 世界選手権 第3戦 アルゼンチンGP",
+      "startDate": "2027-04-09",
+      "endDate": "2027-04-11",
+      "circuit": {
+        "ja": "アウトードロモ・テルマス・デ・リオ・オンド（アルゼンチン・全長4,806m）",
+        "ca": "Autódromo Termas de Río Hondo (Argentina · 4.806 m)",
+        "en": "Autódromo Termas de Río Hondo (Argentina · 4,806m)"
+      },
+      "eventName": {
+        "ja": "2027 FIM MotoGP 第3戦 アルゼンチンGP (Termas de Río Hondo)",
+        "ca": "2027 Gran Premi de la República Argentina de MotoGP",
+        "en": "2027 MotoGP Rd.3 Gran Premio de la República Argentina"
+      },
+      "scheduleWindow": {
+        "ja": "2027年4月9日(金)〜4月11日(日) 開催",
+        "ca": "9-11 d'abril de 2027 a Termas de Río Hondo",
+        "en": "April 9–11, 2027 at Termas de Río Hondo"
+      },
+      "classes": "MotoGP / Moto2 / Moto3",
+      "officialWebUrl": "https://www.motogp.com/en/calendar",
+      "circuitWebUrl": "https://www.motogp.com/en/calendar",
+      "snsHandle": "@MotoGP",
+      "snsUrl": "https://x.com/MotoGP",
+      "verifiedSource": "FIM MotoGP 公式 (motogp.com)",
+      "publicationState": {
+        "previewPublished": false,
+        "resultStatus": "pending",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
+      }
+    },
+    {
+      "id": "2027-04-16-worldsbk-assen-dutch-round",
+      "scope": "world",
+      "category": "sbk",
+      "series": "2027 FIM WorldSBK スーパーバイク世界選手権 第4戦",
+      "startDate": "2027-04-16",
+      "endDate": "2027-04-18",
+      "circuit": {
+        "ja": "TTサーキット・アッセン（オランダ・全長4,542m）",
+        "ca": "TT Circuit Assen (Països Baixos · 4.542m)",
+        "en": "TT Circuit Assen (Netherlands · 4,542m)"
+      },
+      "eventName": {
+        "ja": "2027 FIM WorldSBK 第4戦 オランダ大会（アッセン）",
+        "ca": "FIM WorldSBK 2027 Rd.4 Dutch Round (TT Circuit Assen)",
+        "en": "2027 FIM WorldSBK Rd.4 Dutch Round (TT Circuit Assen)"
+      },
+      "scheduleWindow": {
+        "ja": "2027年4月16日(金)〜4月18日(日) Race 1 / Superpole Race / Race 2",
+        "ca": "16-18 d'abril de 2027 (Race 1, Superpole Race i Race 2)",
+        "en": "April 16–18, 2027 (Race 1, Superpole Race & Race 2)"
+      },
+      "classes": "WorldSBK / WorldSSP / WorldSSP300",
+      "officialWebUrl": "https://www.worldsbk.com/en/calendar",
+      "circuitWebUrl": "https://www.ttcircuit.com/",
+      "snsHandle": "@WorldSBK",
+      "snsUrl": "https://x.com/WorldSBK",
+      "verifiedSource": "FIM WorldSBK Official (worldsbk.com)",
+      "publicationState": {
+        "previewPublished": false,
+        "resultStatus": "pending",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
+      }
+    },
+    {
+      "id": "2027-04-17-mfj-rd1-motegi-2and4",
+      "scope": "japan",
+      "category": "all-japan",
+      "series": "2027 MFJ 全日本ロードレース選手権シリーズ 第1戦 もてぎ2&4レース",
+      "startDate": "2027-04-17",
+      "endDate": "2027-04-18",
+      "circuit": {
+        "ja": "モビリティリゾートもてぎ（栃木県芳賀郡茂木町・全長4,801m）",
+        "ca": "Mobility Resort Motegi (Tochigi · 4.801m)",
+        "en": "Mobility Resort Motegi (Tochigi · 4,801m)"
+      },
+      "eventName": {
+        "ja": "2027 MFJ全日本ロードレース選手権 第1戦 もてぎ2&4レース（暫定）",
+        "ca": "Campionat del Japó MFJ de Velocitat 2027 Rd.1 Motegi 2&4 Race",
+        "en": "2027 MFJ All-Japan Road Race Championship Rd.1 Motegi 2&4 Race"
+      },
+      "scheduleWindow": {
+        "ja": "2027年4月17日(土)〜4月18日(日) 開催（JSB1000開幕戦・スーパーフォーミュラ併催）",
+        "ca": "17-18 d'abril de 2027 (Obertura de JSB1000 conjuntament amb Super Formula)",
+        "en": "April 17–18, 2027 (JSB1000 season opener co-hosted with Super Formula)"
+      },
+      "classes": "JSB1000",
+      "officialWebUrl": "https://www.jrr.jp/calendar/",
+      "circuitWebUrl": "https://www.mr-motegi.jp/",
+      "snsHandle": "@jrr_official / @MFJ_JRR",
+      "snsUrl": "https://x.com/MFJ_JRR",
+      "verifiedSource": "MFJ公式暫定カレンダー (mfj.or.jp) ＆ JRR公式 (jrr.jp)",
+      "publicationState": {
+        "previewPublished": false,
+        "resultStatus": "pending",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
+      }
+    },
+    {
+      "id": "2027-04-23-motogp-rd4-cota-usa",
+      "scope": "world",
+      "category": "motogp",
+      "series": "2027 FIM MotoGP 世界選手権 第4戦 アメリカズGP（COTA）",
+      "startDate": "2027-04-23",
+      "endDate": "2027-04-25",
+      "circuit": {
+        "ja": "サーキット・オブ・ジ・アメリカズ（アメリカ・オースティン・全長5,513m）",
+        "ca": "Circuit of the Americas (Austin, Texas · 5.513 m)",
+        "en": "Circuit of the Americas (Austin, Texas · 5,513m)"
+      },
+      "eventName": {
+        "ja": "2027 FIM MotoGP 第4戦 アメリカズGP (Grand Prix of the Americas)",
+        "ca": "2027 Gran Premi de les Amèriques de MotoGP (COTA)",
+        "en": "2027 MotoGP Rd.4 Grand Prix of the Americas (COTA)"
+      },
+      "scheduleWindow": {
+        "ja": "2027年4月23日(金)〜4月25日(日) スプリント＆決勝",
+        "ca": "23-25 d'abril de 2027 a Austin, Texas",
+        "en": "April 23–25, 2027 at Austin, Texas"
+      },
+      "classes": "MotoGP / Moto2 / Moto3",
+      "officialWebUrl": "https://www.motogp.com/en/calendar",
+      "circuitWebUrl": "https://circuitoftheamericas.com/",
+      "snsHandle": "@MotoGP / @COTA",
+      "snsUrl": "https://x.com/MotoGP",
+      "verifiedSource": "FIM MotoGP 公式 (motogp.com)",
+      "publicationState": {
+        "previewPublished": false,
+        "resultStatus": "pending",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
+      }
+    },
+    {
+      "id": "2027-05-21-worldsbk-aragon-round",
+      "scope": "world",
+      "category": "sbk",
+      "series": "2027 FIM WorldSBK スーパーバイク世界選手権 第5戦",
+      "startDate": "2027-05-21",
+      "endDate": "2027-05-23",
+      "circuit": {
+        "ja": "モーターランド・アラゴン（スペイン・アルカニス・全長5,077m）",
+        "ca": "MotorLand Aragón (Alcañiz · 5.077m)",
+        "en": "MotorLand Aragón (Spain · 5,077m)"
+      },
+      "eventName": {
+        "ja": "2027 FIM WorldSBK 第5戦 アラゴン大会（モーターランド・アラゴン）",
+        "ca": "FIM WorldSBK 2027 Rd.5 Aragon Round (MotorLand Aragón)",
+        "en": "2027 FIM WorldSBK Rd.5 Aragon Round (MotorLand Aragón)"
+      },
+      "scheduleWindow": {
+        "ja": "2027年5月21日(金)〜5月23日(日) Race 1 / Superpole Race / Race 2",
+        "ca": "21-23 de maig de 2027 (Race 1, Superpole Race i Race 2)",
+        "en": "May 21–23, 2027 (Race 1, Superpole Race & Race 2)"
+      },
+      "classes": "WorldSBK / WorldSSP / WorldSSP300",
+      "officialWebUrl": "https://www.worldsbk.com/en/calendar",
+      "circuitWebUrl": "https://www.motorlandaragon.com/",
+      "snsHandle": "@WorldSBK",
+      "snsUrl": "https://x.com/WorldSBK",
+      "verifiedSource": "FIM WorldSBK Official (worldsbk.com)",
+      "publicationState": {
+        "previewPublished": false,
+        "resultStatus": "pending",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
+      }
+    },
+    {
+      "id": "2027-05-29-mfj-rd2-sugo-superbike",
+      "scope": "japan",
+      "category": "all-japan",
+      "series": "2027 MFJ 全日本ロードレース選手権 第2戦 スーパーバイクレース in SUGO",
+      "startDate": "2027-05-29",
+      "endDate": "2027-05-30",
+      "circuit": {
+        "ja": "スポーツランドSUGO（宮城県柴田郡村田町・全長3,586m）",
+        "ca": "Sportsland SUGO (Murata, Miyagi · 3.586 m)",
+        "en": "Sportsland SUGO International Racing Course (Miyagi · 3,586m)"
+      },
+      "eventName": {
+        "ja": "2027 MFJ全日本ロードレース選手権 第2戦 スーパーバイクレース in SUGO（暫定）",
+        "ca": "MFJ All-Japan 2027 Rd.2 Superbike Race in SUGO",
+        "en": "2027 MFJ All-Japan Road Race Championship Rd.2 Superbike Race in SUGO"
+      },
+      "scheduleWindow": {
+        "ja": "2027年5月29日(土)〜5月30日(日) 全クラス開催（JSB1000 2レース制 / ST600 2レース制）",
+        "ca": "29-30 de maig de 2027 (JSB1000 2 curses, ST1000, ST600 2 curses, J-GP3, JP-SPORT)",
+        "en": "May 29–30, 2027 (JSB1000 double race, ST1000, ST600 double race, J-GP3, JP-SPORT)"
+      },
+      "classes": "JSB1000 (2レース) / ST1000 / ST600 (2レース) / J-GP3 / JP-SPORT",
+      "officialWebUrl": "https://www.jrr.jp/calendar/",
+      "circuitWebUrl": "https://www.sportsland-sugo.co.jp/",
+      "snsHandle": "@jrr_official / @sugo_official",
+      "snsUrl": "https://x.com/jrr_official",
+      "verifiedSource": "MFJ公式暫定カレンダー (mfj.or.jp) ＆ JRR公式 (jrr.jp)",
+      "publicationState": {
+        "previewPublished": false,
+        "resultStatus": "pending",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
+      }
+    },
+    {
+      "id": "2027-06-04-worldsbk-most-czech-round",
+      "scope": "world",
+      "category": "sbk",
+      "series": "2027 FIM WorldSBK スーパーバイク世界選手権 第6戦",
+      "startDate": "2027-06-04",
+      "endDate": "2027-06-06",
+      "circuit": {
+        "ja": "アウトードロモ・モスト（チェコ共和国・全長4,212m）",
+        "ca": "Autodrom Most (República Txeca · 4.212m)",
+        "en": "Autodrom Most (Czech Republic · 4,212m)"
+      },
+      "eventName": {
+        "ja": "2027 FIM WorldSBK 第6戦 チェコ大会（モスト）",
+        "ca": "FIM WorldSBK 2027 Rd.6 Czech Round (Autodrom Most)",
+        "en": "2027 FIM WorldSBK Rd.6 Czech Round (Autodrom Most)"
+      },
+      "scheduleWindow": {
+        "ja": "2027年6月4日(金)〜6月6日(日) Race 1 / Superpole Race / Race 2",
+        "ca": "4-6 de juny de 2027 (Race 1, Superpole Race i Race 2)",
+        "en": "June 4–6, 2027 (Race 1, Superpole Race & Race 2)"
+      },
+      "classes": "WorldSBK / WorldSSP / WorldSSP300",
+      "officialWebUrl": "https://www.worldsbk.com/en/calendar",
+      "circuitWebUrl": "https://www.worldsbk.com/",
+      "snsHandle": "@WorldSBK",
+      "snsUrl": "https://x.com/WorldSBK",
+      "verifiedSource": "FIM WorldSBK Official (worldsbk.com)",
+      "publicationState": {
+        "previewPublished": false,
+        "resultStatus": "pending",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
+      }
+    },
+    {
+      "id": "2027-06-11-motogp-rd-catalunya-montmelo",
+      "scope": "world",
+      "category": "motogp",
+      "series": "2027 FIM MotoGP 世界選手権 カタルーニャGP（モンメロ）",
+      "startDate": "2027-06-11",
+      "endDate": "2027-06-13",
+      "circuit": {
+        "ja": "バルセロナ＝カタルーニャ・サーキット（カタルーニャ州モンメロ・全長4,657m）",
+        "ca": "Circuit de Barcelona-Catalunya (Montmeló, Catalunya · 4.657m)",
+        "en": "Circuit de Barcelona-Catalunya (Montmeló, Catalonia · 4,657m)"
+      },
+      "eventName": {
+        "ja": "2027 FIM MotoGP カタルーニャGP（モンメロ）",
+        "ca": "2027 Gran Premi Monster Energy de Catalunya de MotoGP (Montmeló)",
+        "en": "2027 MotoGP Catalan Grand Prix (Circuit de Barcelona-Catalunya)"
+      },
+      "scheduleWindow": {
+        "ja": "2027年6月11日(金)〜6月13日(日) スプリント＆決勝",
+        "ca": "11-13 de juny de 2027 al Circuit de Barcelona-Catalunya",
+        "en": "June 11–13, 2027 at Circuit de Barcelona-Catalunya"
+      },
+      "classes": "MotoGP / Moto2 / Moto3",
+      "officialWebUrl": "https://www.motogp.com/en/calendar",
+      "circuitWebUrl": "https://www.circuitcat.com/ca/calendari/",
+      "snsHandle": "@Circuitcat_cat / @MotoGP",
+      "snsUrl": "https://x.com/Circuitcat_cat",
+      "verifiedSource": "Circuit de Barcelona-Catalunya (circuitcat.com) & FIM MotoGP Official (motogp.com)",
+      "publicationState": {
+        "previewPublished": false,
+        "resultStatus": "pending",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
+      }
+    },
+    {
+      "id": "2027-06-18-worldsbk-misano-emilia-romagna-round",
+      "scope": "world",
+      "category": "sbk",
+      "series": "2027 FIM WorldSBK スーパーバイク世界選手権 第7戦",
+      "startDate": "2027-06-18",
+      "endDate": "2027-06-20",
+      "circuit": {
+        "ja": "ミサノ・ワールド・サーキット・マルコ・シモンチェリ（イタリア・全長4,226m）",
+        "ca": "Misano World Circuit Marco Simoncelli (Itàlia · 4.226m)",
+        "en": "Misano World Circuit Marco Simoncelli (Italy · 4,226m)"
+      },
+      "eventName": {
+        "ja": "2027 FIM WorldSBK 第7戦 エミリア・ロマーニャ大会（ミサノ）",
+        "ca": "FIM WorldSBK 2027 Rd.7 Emilia-Romagna Round (Misano)",
+        "en": "2027 FIM WorldSBK Rd.7 Emilia-Romagna Round (Misano)"
+      },
+      "scheduleWindow": {
+        "ja": "2027年6月18日(金)〜6月20日(日) Race 1 / Superpole Race / Race 2",
+        "ca": "18-20 de juny de 2027 (Race 1, Superpole Race i Race 2)",
+        "en": "June 18–20, 2027 (Race 1, Superpole Race & Race 2)"
+      },
+      "classes": "WorldSBK / WorldSSP / WorldSSP300",
+      "officialWebUrl": "https://www.worldsbk.com/en/calendar",
+      "circuitWebUrl": "https://www.misanocircuit.com/",
+      "snsHandle": "@WorldSBK",
+      "snsUrl": "https://x.com/WorldSBK",
+      "verifiedSource": "FIM WorldSBK Official (worldsbk.com)",
+      "publicationState": {
+        "previewPublished": false,
+        "resultStatus": "pending",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
+      }
+    },
+    {
+      "id": "2027-06-20-mfj-rd3-tsukuba-jgp3",
+      "scope": "japan",
+      "category": "all-japan",
+      "series": "2027 MFJ 全日本ロードレース選手権 第3戦 筑波大会",
+      "startDate": "2027-06-20",
+      "endDate": "2027-06-20",
+      "circuit": {
+        "ja": "筑波サーキット（茨城県下妻市・全長2,045m）",
+        "ca": "Circuit de Tsukuba (Shimotsuma, Ibaraki · 2.045m)",
+        "en": "Tsukuba Circuit (Shimotsuma, Ibaraki · 2,045m)"
+      },
+      "eventName": {
+        "ja": "2027 MFJ全日本ロードレース選手権 第3戦 筑波大会（暫定）",
+        "ca": "MFJ All-Japan 2027 Rd.3 Tsukuba Round",
+        "en": "2027 MFJ All-Japan Road Race Championship Rd.3 Tsukuba Round"
+      },
+      "scheduleWindow": {
+        "ja": "2027年6月20日(日) 1Day開催（J-GP3 / JP-SPORT）",
+        "ca": "20 de juny de 2027 (J-GP3 i JP-SPORT a Tsukuba)",
+        "en": "June 20, 2027 (J-GP3 & JP-SPORT at Tsukuba Circuit)"
+      },
+      "classes": "J-GP3 / JP-SPORT",
+      "officialWebUrl": "https://www.jrr.jp/calendar/",
+      "circuitWebUrl": "https://www.tsukuba-circuit.jp/",
+      "snsHandle": "@jrr_official / @tsukuba_circuit",
+      "snsUrl": "https://x.com/jrr_official",
+      "verifiedSource": "MFJ公式暫定カレンダー (mfj.or.jp) ＆ JRR公式 (jrr.jp)",
+      "publicationState": {
+        "previewPublished": false,
+        "resultStatus": "pending",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
+      }
+    },
+    {
+      "id": "2027-06-25-motogp-rd-assen-dutch-tt",
+      "scope": "world",
+      "category": "motogp",
+      "series": "2027 FIM MotoGP 世界選手権 オランダGP（ダッチTT・アッセン）",
+      "startDate": "2027-06-25",
+      "endDate": "2027-06-27",
+      "circuit": {
+        "ja": "TTサーキット・アッセン（オランダ・全長4,542m）",
+        "ca": "TT Circuit Assen (Països Baixos · 4.542m)",
+        "en": "TT Circuit Assen (Netherlands · 4,542m)"
+      },
+      "eventName": {
+        "ja": "2027 FIM MotoGP オランダGP（ダッチTT・アッセン）",
+        "ca": "2027 FIM MotoGP Gran Premi dels Països Baixos (TT Assen)",
+        "en": "2027 MotoGP Dutch TT (Assen)"
+      },
+      "scheduleWindow": {
+        "ja": "2027年6月25日(金)〜6月27日(日) スプリント＆決勝",
+        "ca": "25-27 de juny de 2027 a Assen",
+        "en": "June 25–27, 2027 at Assen"
+      },
+      "classes": "MotoGP / Moto2 / Moto3",
+      "officialWebUrl": "https://www.motogp.com/en/calendar",
+      "circuitWebUrl": "https://www.ttcircuit.com/",
+      "snsHandle": "@MotoGP",
+      "snsUrl": "https://x.com/MotoGP",
+      "verifiedSource": "FIM MotoGP 公式 (motogp.com)",
+      "publicationState": {
+        "previewPublished": false,
+        "resultStatus": "pending",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
+      }
+    },
+    {
+      "id": "2027-07-09-motogp-rd-germany-sachsenring",
+      "scope": "world",
+      "category": "motogp",
+      "series": "2027 FIM MotoGP 世界選手権 ドイツGP（ザクセンリンク）",
+      "startDate": "2027-07-09",
+      "endDate": "2027-07-11",
+      "circuit": {
+        "ja": "ザクセンリンク（ドイツ・ケムニッツ近郊・全長3,671m）",
+        "ca": "Sachsenring (Alemanya · 3.671m)",
+        "en": "Sachsenring (Germany · 3,671m)"
+      },
+      "eventName": {
+        "ja": "2027 FIM MotoGP ドイツGP（ザクセンリンク）",
+        "ca": "2027 FIM MotoGP Gran Premi d'Alemanya (Sachsenring)",
+        "en": "2027 MotoGP German Grand Prix (Sachsenring)"
+      },
+      "scheduleWindow": {
+        "ja": "2027年7月9日(金)〜7月11日(日) スプリント＆決勝",
+        "ca": "9-11 de juliol de 2027 a Sachsenring",
+        "en": "July 9–11, 2027 at Sachsenring"
+      },
+      "classes": "MotoGP / Moto2 / Moto3",
+      "officialWebUrl": "https://www.motogp.com/en/calendar",
+      "circuitWebUrl": "https://www.adac-motorsport.de/motogp-sachsenring/",
+      "snsHandle": "@MotoGP",
+      "snsUrl": "https://x.com/MotoGP",
+      "verifiedSource": "FIM MotoGP 公式 (motogp.com)",
+      "publicationState": {
+        "previewPublished": false,
+        "resultStatus": "pending",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
+      }
+    },
+    {
+      "id": "2027-07-09-worldsbk-donington-uk-round",
+      "scope": "world",
+      "category": "sbk",
+      "series": "2027 FIM WorldSBK スーパーバイク世界選手権 第8戦",
+      "startDate": "2027-07-09",
+      "endDate": "2027-07-11",
+      "circuit": {
+        "ja": "ドニントン・パーク（イギリス・レスターシャー・全長4,023m）",
+        "ca": "Donington Park (Regne Unit · 4.023m)",
+        "en": "Donington Park (United Kingdom · 4,023m)"
+      },
+      "eventName": {
+        "ja": "2027 FIM WorldSBK 第8戦 イギリス大会（ドニントン・パーク）",
+        "ca": "FIM WorldSBK 2027 Rd.8 UK Round (Donington Park)",
+        "en": "2027 FIM WorldSBK Rd.8 UK Round (Donington Park)"
+      },
+      "scheduleWindow": {
+        "ja": "2027年7月9日(金)〜7月11日(日) Race 1 / Superpole Race / Race 2",
+        "ca": "9-11 de juliol de 2027 (Race 1, Superpole Race i Race 2)",
+        "en": "July 9–11, 2027 (Race 1, Superpole Race & Race 2)"
+      },
+      "classes": "WorldSBK / WorldSSP / WorldSSP300",
+      "officialWebUrl": "https://www.worldsbk.com/en/calendar",
+      "circuitWebUrl": "https://www.worldsbk.com/",
+      "snsHandle": "@WorldSBK",
+      "snsUrl": "https://x.com/WorldSBK",
+      "verifiedSource": "FIM WorldSBK Official (worldsbk.com)",
+      "publicationState": {
+        "previewPublished": false,
+        "resultStatus": "pending",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
+      }
+    },
+    {
+      "id": "2027-07-16-motogp-rd-czechia-brno",
+      "scope": "world",
+      "category": "motogp",
+      "series": "2027 FIM MotoGP 世界選手権 チェコGP（ブルノ）",
+      "startDate": "2027-07-16",
+      "endDate": "2027-07-18",
+      "circuit": {
+        "ja": "ブルノ・サーキット（チェコ共和国・アウトモトドローム・ブルノ・全長5,403m）",
+        "ca": "Automotodrom Brno (República Txeca · 5.403m)",
+        "en": "Automotodrom Brno (Czechia · 5,403m)"
+      },
+      "eventName": {
+        "ja": "2027 FIM MotoGP チェコGP（ブルノ）",
+        "ca": "2027 FIM MotoGP Gran Premi de la República Txeca (Brno)",
+        "en": "2027 MotoGP Czech Republic Grand Prix (Brno)"
+      },
+      "scheduleWindow": {
+        "ja": "2027年7月16日(金)〜7月18日(日) スプリント＆決勝",
+        "ca": "16-18 de juliol de 2027 a Brno",
+        "en": "July 16–18, 2027 at Automotodrom Brno"
+      },
+      "classes": "MotoGP / Moto2 / Moto3",
+      "officialWebUrl": "https://www.motogp.com/en/calendar",
+      "circuitWebUrl": "https://www.automotodrombrno.cz/",
+      "snsHandle": "@MotoGP",
+      "snsUrl": "https://x.com/MotoGP",
+      "verifiedSource": "FIM MotoGP 公式 (motogp.com)",
+      "publicationState": {
+        "previewPublished": false,
+        "resultStatus": "pending",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
+      }
+    },
+    {
+      "id": "2027-07-31-mfj-rd4-motegi-superbike",
+      "scope": "japan",
+      "category": "all-japan",
+      "series": "2027 MFJ 全日本ロードレース選手権 第4戦 スーパーバイクレース in もてぎ",
+      "startDate": "2027-07-31",
+      "endDate": "2027-08-01",
+      "circuit": {
+        "ja": "モビリティリゾートもてぎ（栃木県芳賀郡茂木町・全長4,801m）",
+        "ca": "Mobility Resort Motegi (Tochigi · 4.801m)",
+        "en": "Mobility Resort Motegi (Tochigi · 4,801m)"
+      },
+      "eventName": {
+        "ja": "2027 MFJ全日本ロードレース選手権 第4戦 スーパーバイクレース in もてぎ（暫定）",
+        "ca": "MFJ All-Japan 2027 Rd.4 Superbike Race in Motegi",
+        "en": "2027 MFJ All-Japan Road Race Championship Rd.4 Superbike Race in Motegi"
+      },
+      "scheduleWindow": {
+        "ja": "2027年7月31日(土)〜8月1日(日) JSB1000 2レース制 / ST1000 2レース制 ＆ 全クラス開催",
+        "ca": "31 de juliol - 1 d'agost de 2027 (JSB1000 2 curses, ST1000 2 curses, ST600, J-GP3, JP-SPORT)",
+        "en": "July 31 – August 1, 2027 (JSB1000 double race, ST1000 double race, ST600, J-GP3, JP-SPORT)"
+      },
+      "classes": "JSB1000 (2レース) / ST1000 (2レース) / ST600 / J-GP3 / JP-SPORT",
+      "officialWebUrl": "https://www.jrr.jp/calendar/",
+      "circuitWebUrl": "https://www.mr-motegi.jp/",
+      "snsHandle": "@jrr_official / @motegi_official",
+      "snsUrl": "https://x.com/jrr_official",
+      "verifiedSource": "MFJ公式暫定カレンダー (mfj.or.jp) ＆ JRR公式 (jrr.jp)",
+      "publicationState": {
+        "previewPublished": false,
+        "resultStatus": "pending",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
+      }
+    },
+    {
+      "id": "2027-08-13-motogp-rd-great-britain-silverstone",
+      "scope": "world",
+      "category": "motogp",
+      "series": "2027 FIM MotoGP 世界選手権 イギリスGP（シルバーストン）",
+      "startDate": "2027-08-13",
+      "endDate": "2027-08-15",
+      "circuit": {
+        "ja": "シルバーストン・サーキット（イギリス・全長5,900m）",
+        "ca": "Circuit de Silverstone (Regne Unit · 5.900m)",
+        "en": "Silverstone Circuit (United Kingdom · 5,900m)"
+      },
+      "eventName": {
+        "ja": "2027 FIM MotoGP イギリスGP（シルバーストン）",
+        "ca": "2027 FIM MotoGP Gran Premi de la Gran Bretanya (Silverstone)",
+        "en": "2027 MotoGP British Grand Prix (Silverstone)"
+      },
+      "scheduleWindow": {
+        "ja": "2027年8月13日(金)〜8月15日(日) スプリント＆決勝",
+        "ca": "13-15 d'agost de 2027 a Silverstone",
+        "en": "August 13–15, 2027 at Silverstone Circuit"
+      },
+      "classes": "MotoGP / Moto2 / Moto3",
+      "officialWebUrl": "https://www.motogp.com/en/calendar",
+      "circuitWebUrl": "https://www.silverstone.co.uk/",
+      "snsHandle": "@MotoGP",
+      "snsUrl": "https://x.com/MotoGP",
+      "verifiedSource": "FIM MotoGP 公式 (motogp.com)",
+      "publicationState": {
+        "previewPublished": false,
+        "resultStatus": "pending",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
+      }
+    },
+    {
+      "id": "2027-08-27-motogp-rd-austria-red-bull-ring",
+      "scope": "world",
+      "category": "motogp",
+      "series": "2027 FIM MotoGP 世界選手権 オーストリアGP（レッドブル・リンク）",
+      "startDate": "2027-08-27",
+      "endDate": "2027-08-29",
+      "circuit": {
+        "ja": "レッドブル・リンク（オーストリア・シュピールベルク・全長4,348m）",
+        "ca": "Red Bull Ring (Spielberg, Àustria · 4.348m)",
+        "en": "Red Bull Ring (Spielberg, Austria · 4,348m)"
+      },
+      "eventName": {
+        "ja": "2027 FIM MotoGP オーストリアGP（レッドブル・リンク）",
+        "ca": "2027 FIM MotoGP Gran Premi d'Àustria (Red Bull Ring)",
+        "en": "2027 MotoGP Austrian Grand Prix (Red Bull Ring)"
+      },
+      "scheduleWindow": {
+        "ja": "2027年8月27日(金)〜8月29日(日) スプリント＆決勝",
+        "ca": "27-29 d'agost de 2027 al Red Bull Ring",
+        "en": "August 27–29, 2027 at Red Bull Ring"
+      },
+      "classes": "MotoGP / Moto2 / Moto3",
+      "officialWebUrl": "https://www.motogp.com/en/calendar",
+      "circuitWebUrl": "https://www.redbullring.com/",
+      "snsHandle": "@MotoGP",
+      "snsUrl": "https://x.com/MotoGP",
+      "verifiedSource": "FIM MotoGP 公式 (motogp.com)",
+      "publicationState": {
+        "previewPublished": false,
+        "resultStatus": "pending",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
+      }
+    },
+    {
+      "id": "2027-09-03-worldsbk-magny-cours-french-round",
+      "scope": "world",
+      "category": "sbk",
+      "series": "2027 FIM WorldSBK スーパーバイク世界選手権 第9戦",
+      "startDate": "2027-09-03",
+      "endDate": "2027-09-05",
+      "circuit": {
+        "ja": "シルキュイ・ド・ヌヴェール・マニクール（フランス・全長4,411m）",
+        "ca": "Circuit de Nevers Magny-Cours (França · 4.411m)",
+        "en": "Circuit de Nevers Magny-Cours (France · 4,411m)"
+      },
+      "eventName": {
+        "ja": "2027 FIM WorldSBK 第9戦 フランス大会（マニクール）",
+        "ca": "FIM WorldSBK 2027 Rd.9 French Round (Magny-Cours)",
+        "en": "2027 FIM WorldSBK Rd.9 French Round (Magny-Cours)"
+      },
+      "scheduleWindow": {
+        "ja": "2027年9月3日(金)〜9月5日(日) Race 1 / Superpole Race / Race 2",
+        "ca": "3-5 de setembre de 2027 (Race 1, Superpole Race i Race 2)",
+        "en": "September 3–5, 2027 (Race 1, Superpole Race & Race 2)"
+      },
+      "classes": "WorldSBK / WorldSSP / WorldSSP300",
+      "officialWebUrl": "https://www.worldsbk.com/en/calendar",
+      "circuitWebUrl": "https://www.worldsbk.com/",
+      "snsHandle": "@WorldSBK",
+      "snsUrl": "https://x.com/WorldSBK",
+      "verifiedSource": "FIM WorldSBK Official (worldsbk.com)",
+      "publicationState": {
+        "previewPublished": false,
+        "resultStatus": "pending",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
+      }
+    },
+    {
+      "id": "2027-09-04-mfj-rd5-autopolis-kyushu",
+      "scope": "japan",
+      "category": "kyushu",
+      "series": "2027 MFJ 全日本ロードレース選手権 第5戦 スーパーバイクレース in 九州",
+      "startDate": "2027-09-04",
+      "endDate": "2027-09-05",
+      "circuit": {
+        "ja": "オートポリス（大分県日田市上津江町・全長4,674m）",
+        "ca": "Circuit Internacional Autopolis (Hita, Oita · 4.674m)",
+        "en": "Autopolis International Racing Course (Hita, Oita · 4,674m)"
+      },
+      "eventName": {
+        "ja": "2027 MFJ全日本ロードレース選手権 第5戦 スーパーバイクレース in 九州（暫定）",
+        "ca": "MFJ All-Japan 2027 Rd.5 Superbike Race in Kyushu (Autopolis)",
+        "en": "2027 MFJ All-Japan Road Race Championship Rd.5 Superbike Race in Kyushu"
+      },
+      "scheduleWindow": {
+        "ja": "2027年9月4日(土)〜9月5日(日) JSB1000 2レース制 ＆ 全クラス開催",
+        "ca": "4-5 de setembre de 2027 (JSB1000 2 curses, ST1000, ST600, J-GP3, JP-SPORT a Autopolis)",
+        "en": "September 4–5, 2027 (JSB1000 double race, ST1000, ST600, J-GP3, JP-SPORT at Autopolis)"
+      },
+      "classes": "JSB1000 (2レース) / ST1000 / ST600 / J-GP3 / JP-SPORT",
+      "officialWebUrl": "https://autopolis.jp/ap/event/",
+      "circuitWebUrl": "https://autopolis.jp/",
+      "snsHandle": "@jrr_official / @autopolis2005",
+      "snsUrl": "https://x.com/autopolis2005",
+      "verifiedSource": "MFJ公式暫定カレンダー (mfj.or.jp) ＆ オートポリス公式 (autopolis.jp)",
+      "publicationState": {
+        "previewPublished": false,
+        "resultStatus": "pending",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
+      }
+    },
+    {
+      "id": "2027-09-10-motogp-rd-san-marino-misano",
+      "scope": "world",
+      "category": "motogp",
+      "series": "2027 FIM MotoGP 世界選手権 サンマリノ＆リミニ・リヴィエラGP（ミサノ）",
+      "startDate": "2027-09-10",
+      "endDate": "2027-09-12",
+      "circuit": {
+        "ja": "ミサノ・ワールド・サーキット・マルコ・シモンチェリ（イタリア・全長4,226m）",
+        "ca": "Misano World Circuit Marco Simoncelli (Itàlia · 4.226m)",
+        "en": "Misano World Circuit Marco Simoncelli (Italy · 4,226m)"
+      },
+      "eventName": {
+        "ja": "2027 FIM MotoGP サンマリノ＆リミニ・リヴィエラGP（ミサノ）",
+        "ca": "2027 FIM MotoGP Gran Premi de San Marino i de la Riviera de Rímini",
+        "en": "2027 MotoGP San Marino and Rimini Riviera Grand Prix"
+      },
+      "scheduleWindow": {
+        "ja": "2027年9月10日(金)〜9月12日(日) スプリント＆決勝",
+        "ca": "10-12 de setembre de 2027 a Misano",
+        "en": "September 10–12, 2027 at Misano World Circuit"
+      },
+      "classes": "MotoGP / Moto2 / Moto3",
+      "officialWebUrl": "https://www.motogp.com/en/calendar",
+      "circuitWebUrl": "https://www.misanocircuit.com/",
+      "snsHandle": "@MotoGP",
+      "snsUrl": "https://x.com/MotoGP",
+      "verifiedSource": "FIM MotoGP 公式 (motogp.com)",
+      "publicationState": {
+        "previewPublished": false,
+        "resultStatus": "pending",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
+      }
+    },
+    {
+      "id": "2027-09-17-motogp-rd-aragon-motorland",
+      "scope": "world",
+      "category": "motogp",
+      "series": "2027 FIM MotoGP 世界選手権 アラゴンGP（モーターランド・アラゴン）",
+      "startDate": "2027-09-17",
+      "endDate": "2027-09-19",
+      "circuit": {
+        "ja": "モーターランド・アラゴン（スペイン・アルカニス・全長5,077m）",
+        "ca": "MotorLand Aragón (Alcanyís, Espanya · 5.077m)",
+        "en": "MotorLand Aragón (Alcañiz, Spain · 5,077m)"
+      },
+      "eventName": {
+        "ja": "2027 FIM MotoGP アラゴンGP（モーターランド・アラゴン）",
+        "ca": "2027 FIM MotoGP Gran Premi d'Aragó (MotorLand Aragón)",
+        "en": "2027 MotoGP Aragon Grand Prix (MotorLand Aragón)"
+      },
+      "scheduleWindow": {
+        "ja": "2027年9月17日(金)〜9月19日(日) スプリント＆決勝",
+        "ca": "17-19 de setembre de 2027 a MotorLand Aragón",
+        "en": "September 17–19, 2027 at MotorLand Aragón"
+      },
+      "classes": "MotoGP / Moto2 / Moto3",
+      "officialWebUrl": "https://www.motogp.com/en/calendar",
+      "circuitWebUrl": "https://www.motorlandaragon.com/",
+      "snsHandle": "@MotoGP / @AragonMotorLand",
+      "snsUrl": "https://x.com/MotoGP",
+      "verifiedSource": "FIM MotoGP 公式 (motogp.com)",
+      "publicationState": {
+        "previewPublished": false,
+        "resultStatus": "pending",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
+      }
+    },
+    {
+      "id": "2027-09-24-worldsbk-cremona-italian-round",
+      "scope": "world",
+      "category": "sbk",
+      "series": "2027 FIM WorldSBK スーパーバイク世界選手権 第10戦",
+      "startDate": "2027-09-24",
+      "endDate": "2027-09-26",
+      "circuit": {
+        "ja": "クレモナ・サーキット（イタリア・サン・マルティーノ・デル・ラーゴ・全長3,768m）",
+        "ca": "Cremona Circuit (Itàlia · 3.768m)",
+        "en": "Cremona Circuit (Italy · 3,768m)"
+      },
+      "eventName": {
+        "ja": "2027 FIM WorldSBK 第10戦 イタリア大会（クレモナ）",
+        "ca": "FIM WorldSBK 2027 Rd.10 Italian Round (Cremona Circuit)",
+        "en": "2027 FIM WorldSBK Rd.10 Italian Round (Cremona Circuit)"
+      },
+      "scheduleWindow": {
+        "ja": "2027年9月24日(金)〜9月26日(日) Race 1 / Superpole Race / Race 2",
+        "ca": "24-26 de setembre de 2027 (Race 1, Superpole Race i Race 2)",
+        "en": "September 24–26, 2027 (Race 1, Superpole Race & Race 2)"
+      },
+      "classes": "WorldSBK / WorldSSP / WorldSSP300",
+      "officialWebUrl": "https://www.worldsbk.com/en/calendar",
+      "circuitWebUrl": "https://www.worldsbk.com/",
+      "snsHandle": "@WorldSBK",
+      "snsUrl": "https://x.com/WorldSBK",
+      "verifiedSource": "FIM WorldSBK Official (worldsbk.com)",
+      "publicationState": {
+        "previewPublished": false,
+        "resultStatus": "pending",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
+      }
+    },
+    {
+      "id": "2027-09-25-mfj-rd6-okayama-superbike",
+      "scope": "japan",
+      "category": "all-japan",
+      "series": "2027 MFJ 全日本ロードレース選手権 第6戦 スーパーバイクレース in 岡山",
+      "startDate": "2027-09-25",
+      "endDate": "2027-09-26",
+      "circuit": {
+        "ja": "岡山国際サーキット（岡山県美作市・全長3,703m）",
+        "ca": "Circuit Internacional d'Okayama (Mimasaka, Okayama · 3.703m)",
+        "en": "Okayama International Circuit (Mimasaka, Okayama · 3,703m)"
+      },
+      "eventName": {
+        "ja": "2027 MFJ全日本ロードレース選手権 第6戦 スーパーバイクレース in 岡山（暫定）",
+        "ca": "MFJ All-Japan 2027 Rd.6 Superbike Race in Okayama",
+        "en": "2027 MFJ All-Japan Road Race Championship Rd.6 Superbike Race in Okayama"
+      },
+      "scheduleWindow": {
+        "ja": "2027年9月25日(土)〜9月26日(日) 全クラス開催（JSB1000 / ST1000 / ST600 / J-GP3 / JP-SPORT）",
+        "ca": "25-26 de setembre de 2027 (JSB1000, ST1000, ST600, J-GP3, JP-SPORT a Okayama)",
+        "en": "September 25–26, 2027 (JSB1000, ST1000, ST600, J-GP3, JP-SPORT at Okayama)"
+      },
+      "classes": "JSB1000 / ST1000 / ST600 / J-GP3 / JP-SPORT",
+      "officialWebUrl": "https://www.jrr.jp/calendar/",
+      "circuitWebUrl": "https://www.okayama-international-circuit.jp/",
+      "snsHandle": "@jrr_official",
+      "snsUrl": "https://x.com/jrr_official",
+      "verifiedSource": "MFJ公式暫定カレンダー (mfj.or.jp) ＆ JRR公式 (jrr.jp)",
+      "publicationState": {
+        "previewPublished": false,
+        "resultStatus": "pending",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
+      }
+    },
+    {
+      "id": "2027-10-15-motogp-rd-japan-motegi",
+      "scope": "world",
+      "category": "motogp",
+      "series": "2027 FIM MotoGP 世界選手権 第18戦 日本GP（モビリティリゾートもてぎ）",
+      "startDate": "2027-10-15",
+      "endDate": "2027-10-17",
+      "circuit": {
+        "ja": "モビリティリゾートもてぎ（栃木県芳賀郡茂木町・全長4,801m）",
+        "ca": "Mobility Resort Motegi (Tochigi, Japó · 4.801m)",
+        "en": "Mobility Resort Motegi (Tochigi, Japan · 4,801m)"
+      },
+      "eventName": {
+        "ja": "2027 FIM MotoGP 第18戦 日本GP（モビリティリゾートもてぎ）",
+        "ca": "2027 FIM MotoGP Rd.18 Gran Premi del Japó (Mobility Resort Motegi)",
+        "en": "2027 MotoGP Rd.18 Japanese Grand Prix (Mobility Resort Motegi)"
+      },
+      "scheduleWindow": {
+        "ja": "2027年10月15日(金)〜10月17日(日) スプリント＆決勝（新規定850ccマシン日本初上陸）",
+        "ca": "15-17 d'octubre de 2027 a Mobility Resort Motegi",
+        "en": "October 15–17, 2027 at Mobility Resort Motegi (First 850cc Japanese GP)"
+      },
+      "classes": "MotoGP / Moto2 / Moto3",
+      "officialWebUrl": "https://www.motogp.com/en/calendar",
+      "circuitWebUrl": "https://www.mr-motegi.jp/motogp/",
+      "snsHandle": "@MotoGP / @motegi_official",
+      "snsUrl": "https://x.com/MotoGP",
+      "verifiedSource": "FIM MotoGP 公式 (motogp.com) ＆ モビリティリゾートもてぎ公式",
+      "publicationState": {
+        "previewPublished": false,
+        "resultStatus": "pending",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
+      }
+    },
+    {
+      "id": "2027-10-15-worldsbk-estoril-round",
+      "scope": "world",
+      "category": "sbk",
+      "series": "2027 FIM WorldSBK スーパーバイク世界選手権 第11戦",
+      "startDate": "2027-10-15",
+      "endDate": "2027-10-17",
+      "circuit": {
+        "ja": "シルキュイト・ド・エストリル（ポルトガル・カシュカイシュ・全長4,182m）",
+        "ca": "Circuito do Estoril (Portugal · 4.182m)",
+        "en": "Circuito do Estoril (Portugal · 4,182m)"
+      },
+      "eventName": {
+        "ja": "2027 FIM WorldSBK 第11戦 エストリル大会（ポルトガル）",
+        "ca": "FIM WorldSBK 2027 Rd.11 Estoril Round (Circuito do Estoril)",
+        "en": "2027 FIM WorldSBK Rd.11 Estoril Round (Circuito do Estoril)"
+      },
+      "scheduleWindow": {
+        "ja": "2027年10月15日(金)〜10月17日(日) Race 1 / Superpole Race / Race 2",
+        "ca": "15-17 d'octubre de 2027 (Race 1, Superpole Race i Race 2)",
+        "en": "October 15–17, 2027 (Race 1, Superpole Race & Race 2)"
+      },
+      "classes": "WorldSBK / WorldSSP / WorldSSP300",
+      "officialWebUrl": "https://www.worldsbk.com/en/calendar",
+      "circuitWebUrl": "https://www.worldsbk.com/",
+      "snsHandle": "@WorldSBK",
+      "snsUrl": "https://x.com/WorldSBK",
+      "verifiedSource": "FIM WorldSBK Official (worldsbk.com)",
+      "publicationState": {
+        "previewPublished": false,
+        "resultStatus": "pending",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
+      }
+    },
+    {
+      "id": "2027-10-29-worldsbk-shanghai-chinese-round",
+      "scope": "world",
+      "category": "sbk",
+      "series": "2027 FIM WorldSBK スーパーバイク世界選手権 第12戦（最終戦）",
+      "startDate": "2027-10-29",
+      "endDate": "2027-10-31",
+      "circuit": {
+        "ja": "上海インターナショナル・サーキット（中国・上海・全長5,451m）",
+        "ca": "Shanghai International Circuit (Xangai, Xina · 5.451 m)",
+        "en": "Shanghai International Circuit (Shanghai, China · 5,451m)"
+      },
+      "eventName": {
+        "ja": "2027 FIM WorldSBK 第12戦 中国大会（上海インターナショナル・サーキット）",
+        "ca": "FIM WorldSBK 2027 Rd.12 Chinese Round (Shanghai International Circuit)",
+        "en": "2027 FIM WorldSBK Rd.12 Chinese Round (Shanghai International Circuit)"
+      },
+      "scheduleWindow": {
+        "ja": "2027年10月29日(金)〜10月31日(日) Race 1 / Superpole Race / Race 2（シーズンフィナーレ）",
+        "ca": "29-31 d'octubre de 2027 (Gran Final de temporada a Xangai)",
+        "en": "October 29–31, 2027 (Season finale at Shanghai International Circuit)"
+      },
+      "classes": "WorldSBK / WorldSSP / WorldSSP300",
+      "officialWebUrl": "https://www.worldsbk.com/en/calendar",
+      "circuitWebUrl": "https://www.worldsbk.com/",
+      "snsHandle": "@WorldSBK",
+      "snsUrl": "https://x.com/WorldSBK",
+      "verifiedSource": "FIM WorldSBK Official (worldsbk.com)",
+      "publicationState": {
+        "previewPublished": false,
+        "resultStatus": "pending",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
+      }
+    },
+    {
+      "id": "2027-10-30-mfj-rd7-suzuka-mfj-gp-finale",
+      "scope": "japan",
+      "category": "all-japan",
+      "series": "2027 MFJ 全日本ロードレース選手権 第7戦（最終戦）第59回 MFJグランプリ スーパーバイクレース in 鈴鹿",
+      "startDate": "2027-10-30",
+      "endDate": "2027-10-31",
+      "circuit": {
+        "ja": "鈴鹿サーキット（三重県鈴鹿市・全長5,821m）",
+        "ca": "Circuit de Suzuka (Mie · 5.821m)",
+        "en": "Suzuka Circuit (Mie · 5,821m)"
+      },
+      "eventName": {
+        "ja": "2027 MFJ全日本ロードレース選手権 第7戦（最終戦）第59回 MFJグランプリ スーパーバイクレース in 鈴鹿（暫定）",
+        "ca": "MFJ All-Japan 2027 Rd.7 (Final) 59è MFJ Grand Prix Superbike Race in Suzuka",
+        "en": "2027 MFJ All-Japan Rd.7 (Finale) 59th MFJ Grand Prix Superbike Race in Suzuka"
+      },
+      "scheduleWindow": {
+        "ja": "2027年10月30日(土)〜10月31日(日) JSB1000 2レース制 ＆ 全クラスシリーズ最終決戦",
+        "ca": "30-31 d'octubre de 2027 (Final del campionat del Japó a Suzuka)",
+        "en": "October 30–31, 2027 (All-Japan season finale 59th MFJ Grand Prix at Suzuka)"
+      },
+      "classes": "JSB1000 (2レース) / ST1000 / ST600 / J-GP3 / JP-SPORT",
+      "officialWebUrl": "https://www.jrr.jp/calendar/",
+      "circuitWebUrl": "https://www.suzukacircuit.jp/",
+      "snsHandle": "@jrr_official / @suzuka_event",
+      "snsUrl": "https://x.com/jrr_official",
+      "verifiedSource": "MFJ公式暫定カレンダー (mfj.or.jp) ＆ 鈴鹿サーキット公式 (suzukacircuit.jp)",
+      "publicationState": {
+        "previewPublished": false,
+        "resultStatus": "pending",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
+      }
+    },
+    {
+      "id": "2027-11-26-motogp-rd22-valencia-spain-finale",
+      "scope": "world",
+      "category": "motogp",
+      "series": "2027 FIM MotoGP 世界選手権 第22戦（シーズン最終戦）バレンシアGP",
+      "startDate": "2027-11-26",
+      "endDate": "2027-11-28",
+      "circuit": {
+        "ja": "サーキット・リカルド・トルモ（スペイン・バレンシア・チェステ / 全長4,005m）",
+        "ca": "Circuit Ricardo Tormo (Xest, País Valencià · 4.005 m)",
+        "en": "Circuit Ricardo Tormo (Cheste, Valencia, Spain · 4,005m)"
+      },
+      "eventName": {
+        "ja": "2027 FIM MotoGP 第22戦 グランプレミオ・モトゥル・デ・ラ・コムニタ・バレンシアーナ（グランドファイナル）",
+        "ca": "2027 Gran Premi Motul de la Comunitat Valenciana de MotoGP (Gran Final)",
+        "en": "2027 MotoGP Rd.22 Gran Premio Motul de la Comunitat Valenciana (Season Finale)"
+      },
+      "scheduleWindow": {
+        "ja": "2027年11月26日(金)〜11月28日(日) 開催（MotoGP 2027 850cc初年度シーズン閉幕）",
+        "ca": "26-28 de novembre de 2027 (Gran Final de la Temporada MotoGP 2027)",
+        "en": "November 26–28, 2027 (MotoGP 2027 Season Finale & FIM Awards)"
+      },
+      "classes": "MotoGP / Moto2 / Moto3",
+      "officialWebUrl": "https://www.motogp.com/en/calendar",
+      "circuitWebUrl": "https://www.circuitvalencia.com/",
+      "snsHandle": "@MotoGP / @CircuitValencia",
+      "snsUrl": "https://x.com/MotoGP",
+      "verifiedSource": "FIM MotoGP 公式カレンダー (motogp.com)",
+      "publicationState": {
+        "previewPublished": false,
+        "resultStatus": "pending",
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
       }
     }
   ]
