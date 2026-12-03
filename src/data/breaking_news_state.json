@@ -1,13 +1,36 @@
 {
   "version": "1.0",
-  "lastScoutedAt": "2026-12-01T07:41:59.410019+00:00",
+  "lastScoutedAt": "2026-12-03T13:23:09.523196+00:00",
   "dailyPublishedCount": {
     "2026-11-28": 1,
     "2026-11-29": 2,
     "2026-11-30": 1,
-    "2026-12-01": 1
+    "2026-12-01": 1,
+    "2026-12-03": 1
   },
   "events": [
+    {
+      "canonicalEventKey": "2026-12-01-quartararo-honda-debut-tops-valencia-850cc-test",
+      "eventType": "other",
+      "primaryEntities": [
+        "Fabio Quartararo",
+        "Honda HRC Castrol",
+        "Honda Racing Corporation",
+        "MotoGP"
+      ],
+      "headlineJa": "【MotoGP 850cc新時代】ファビオ・クアルタラロがホンダHRC電撃デビュー初日に最速トップタイム！新開発RC214Vとピレリタイヤで新生ホンダが圧巻の船出",
+      "headlineEn": "Fabio Quartararo Tops Valencia Test on Honda Debut as MotoGP 850cc Era Begins with RC214V",
+      "impactScore": 78,
+      "sensitivityLevel": "normal",
+      "status": "published",
+      "firstDetectedAt": "2026-12-03T13:09:28.724663+00:00",
+      "publishedAt": "2026-12-03",
+      "articleId": "2026-12-03-breaking-quartararo-honda-debut-tops-valencia-850cc-test",
+      "sourceUrls": [
+        "https://www.motogp.com/en/news/2026/12/01/valencia-test-end-of-day-report/1269553",
+        "https://honda.racing/motogp"
+      ]
+    },
     {
       "canonicalEventKey": "2026-11-30-pirelli-unveils-2027-motogp-diablo-gp-tyre-range",
       "eventType": "regulation_change",
