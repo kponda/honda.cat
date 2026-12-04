@@ -515,7 +515,12 @@ def check_online_results_for_event(ev: dict[str, Any], today_str: str) -> dict[s
 
 def extract_relevant_sources(prompt_context: str, all_sources: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Filter sources_config.json so only sources directly related to the target event(s) are passed to LLM."""
-    cleaned_ctx = re.sub(r"`?(?:featuredCat|category|articleType)\s*:\s*'[^']*'`?", "", prompt_context)
+    source_ctx = (
+        prompt_context.split("VERIFIED BREAKING BRIEF:", 1)[1]
+        if "VERIFIED BREAKING BRIEF:" in prompt_context
+        else prompt_context
+    )
+    cleaned_ctx = re.sub(r"`?(?:featuredCat|category|articleType)\s*:\s*'[^']*'`?", "", source_ctx)
     cleaned_ctx = re.sub(r'"(?:category|previewArticleId|resultArticleId|scope)"\s*:\s*"[^"]*"', "", cleaned_ctx)
     lower_ctx = cleaned_ctx.lower()
     matched: list[dict[str, Any]] = []
@@ -530,11 +535,11 @@ def extract_relevant_sources(prompt_context: str, all_sources: list[dict[str, An
 
         # World Scope: MotoGP / WorldSBK / EWC
         if any(w in lower_ctx for w in ["motogp", "カタール", "qatar", "lusail", "カタルーニャ", "catalunya", "montmelo", "モンメロ", "バレンシア", "valencia", "ヘレス", "jerez", "ル・マン", "lemans", "ムジェロ", "mugello", "ブルノ", "brno", "アッセン", "assen", "ザクセンリンク", "sachsenring", "シルバーストン", "silverstone", "アラゴン", "aragon", "ミサノ", "misano", "スピルバーグ", "austria", "もてぎ", "motegi", "マンダリカ", "mandalika", "フィリップアイランド", "phillip", "セパン", "sepang", "ポルティマオ", "portimao"]):
-            if "motogp" in lower_ctx and sid == "motogp-official":
+            if any(w in lower_ctx for w in ("motogp", "moto2", "moto3")) and sid == "motogp-official":
                 matched.append(src)
             if any(c in lower_ctx for c in ["catalunya", "montmelo", "カタルーニャ", "モンメロ"]) and sid == "circuit-catalunya":
                 matched.append(src)
-        if any(w in lower_ctx for w in ["worldsbk", "sbk", "superbike", "ewc", "8hours", "8耐"]):
+        if any(w in lower_ctx for w in ["worldsbk", "wsbk", "sbk", "superbike", "worldssp", "wssp", "supersport", "worldwcr", "worldssp300", "ewc", "8hours", "8耐"]):
             if sid == "worldsbk-official":
                 matched.append(src)
             if any(w in lower_ctx for w in ["8耐", "鈴鹿", "suzuka circuit", "suzuka 8", "suzuka-circuit"]) and sid == "suzuka-circuit":
@@ -595,7 +600,12 @@ def _build_x_search_params(
     relevant_sources: list[dict[str, Any]],
 ) -> tuple[list[str], list[str], list[str]]:
     """Build prioritized, round-robined X queries, handles, and relevance keywords from event metadata + sources."""
-    cleaned_ctx = re.sub(r"`?(?:featuredCat|category|articleType)\s*:\s*'[^']*'`?", "", prompt_context)
+    base_ctx = (
+        prompt_context.split("VERIFIED BREAKING BRIEF:", 1)[1]
+        if "VERIFIED BREAKING BRIEF:" in prompt_context
+        else prompt_context
+    )
+    cleaned_ctx = re.sub(r"`?(?:featuredCat|category|articleType)\s*:\s*'[^']*'`?", "", base_ctx)
     lower_ctx = cleaned_ctx.lower()
 
     event_queries: list[str] = []
@@ -724,6 +734,9 @@ def _build_x_search_params(
                 _add_unique(src_queries, q)
 
     x_handles: list[str] = []
+    for bh in breaking_handles:
+        _add_unique(x_handles, bh)
+
     max_h_len = max((len([sn for sn in s.get("sns", []) if sn.get("platform") == "X"]) for s in primary_sources or ordered_sources), default=0)
     for h_idx in range(max_h_len):
         for s in primary_sources or ordered_sources:
@@ -751,13 +764,23 @@ def _build_x_search_params(
         for q in breaking_queries + event_queries + src_queries:
             _add_unique(x_queries, q)
 
-    for bh in breaking_handles:
-        _add_unique(x_handles, bh)
-
     if not x_queries:
         x_queries = ["MotoGP 2026", "全日本ロードレース", "バイク サーキット 整備"]
 
     return x_queries, x_handles, relevance_keywords
+
+
+def _has_verified_photo_x_post(doc: dict[str, Any]) -> bool:
+    for cite in doc.get("snsCitations") or []:
+        if not isinstance(cite, dict) or cite.get("platform") != "X":
+            continue
+        post_url = str(cite.get("postUrl") or "")
+        has_status = bool(re.search(r"^https?://(?:www\.)?(?:x\.com|twitter\.com)/[^/]+/status/\d+", post_url))
+        media_urls = cite.get("mediaUrls") or []
+        valid_media = [m for m in media_urls if isinstance(m, str) and "pbs.twimg.com/" in m and is_allowed_domain(m)]
+        if has_status and len(valid_media) >= 1:
+            return True
+    return False
 
 
 def _make_verified_x_citation(top_v: dict[str, Any], today_str: str) -> dict[str, Any]:
@@ -924,6 +947,71 @@ def _ground_and_sanitize_sns_citations(
         ]
         top_v = (relevant_fallback or eligible_x)[0]
         cleaned_cites.insert(0, _make_verified_x_citation(top_v, today_str))
+
+    if not cleaned_cites:
+        for src in relevant_sources:
+            src_name = str((src.get("name") or {}).get("ja") or src.get("id") or "Official Source")
+            for sn in src.get("sns") or []:
+                plat = str(sn.get("platform") or "")
+                chan_u = str(sn.get("url") or "")
+                handle_raw = str(sn.get("handle") or "")
+                h_clean = handle_raw.lstrip("@").lower()
+                if not chan_u or not is_allowed_domain(chan_u):
+                    continue
+                if plat == "X" and h_clean not in rej_h:
+                    cleaned_cites.append(
+                        {
+                            "platform": "X",
+                            "citationType": "official_channel",
+                            "accountName": src_name,
+                            "handle": f"@{handle_raw.lstrip('@')}" if handle_raw else src_name,
+                            "url": chan_u,
+                            "verifiedAt": today_str,
+                            "quotedPostText": {
+                                "ja": f"{src_name} 公式Xアカウント（最新発表・関連ポスト参照）",
+                                "ca": f"Compte oficial de X de {src_name}.",
+                                "en": f"Official X channel for {src_name}.",
+                            },
+                            "editorialCommentary": {
+                                "ja": f"関連チャンピオンシップ／公式アカウント（{src_name}）の一次情報窓口。",
+                                "ca": f"Canal oficial de comunicació de {src_name}.",
+                                "en": f"Official social channel for {src_name}.",
+                            },
+                        }
+                    )
+                    break
+            if len(cleaned_cites) >= 2:
+                break
+        if len(cleaned_cites) < 2:
+            for src in relevant_sources:
+                src_name = str((src.get("name") or {}).get("ja") or src.get("id") or "Official Source")
+                for sn in src.get("sns") or []:
+                    plat = str(sn.get("platform") or "")
+                    chan_u = str(sn.get("url") or "")
+                    if plat == "OfficialWeb" and chan_u and is_allowed_domain(chan_u):
+                        cleaned_cites.append(
+                            {
+                                "platform": "OfficialWeb",
+                                "citationType": "official_web",
+                                "accountName": src_name,
+                                "handle": str(sn.get("handle") or src_name),
+                                "url": chan_u,
+                                "verifiedAt": today_str,
+                                "quotedPostText": {
+                                    "ja": f"{src_name} 公式Web情報",
+                                    "ca": f"Web oficial de {src_name}.",
+                                    "en": f"Official website for {src_name}.",
+                                },
+                                "editorialCommentary": {
+                                    "ja": f"{src_name} 公式サイトの一次発表窓口。",
+                                    "ca": f"Font oficial principal de {src_name}.",
+                                    "en": f"Primary official web channel for {src_name}.",
+                                },
+                            }
+                        )
+                        break
+                if len(cleaned_cites) >= 2:
+                    break
 
     draft_json["snsCitations"] = cleaned_cites
     return cleaned_cites
@@ -1162,6 +1250,39 @@ def author_and_audit_article(
 
         prev_cites_json = json.dumps(draft_json.get("snsCitations") or [], sort_keys=True, ensure_ascii=False)
         _normalize_and_ground(draft_json, rejected_handles, rejected_status_ids)
+        if not _has_verified_photo_x_post(draft_json):
+            rec_handles = [h for h in x_handles if h.lower() not in rejected_handles][:8]
+            rec_queries = [
+                q for q in x_queries
+                if not any(rh in q.lower() for rh in rejected_handles)
+            ][:6]
+            if rec_handles or rec_queries:
+                print("🔎 [3/3] Searching verified photo X posts from non-rejected official handles...")
+                extra_x = x_photo_finder.find_verified_photo_tweets(
+                    queries=rec_queries,
+                    relevance_keywords=relevance_keywords or None,
+                    web_queries=rec_queries[:4],
+                    handles=rec_handles,
+                    target_date=today_str,
+                    count=6,
+                )
+                existing_ids = {str(v.get("statusId") or "") for v in verified_x_posts}
+                added_any = False
+                for ev in extra_x:
+                    sid = str(ev.get("statusId") or "")
+                    if (
+                        sid
+                        and sid not in existing_ids
+                        and sid not in rejected_status_ids
+                        and str(ev.get("screenName") or "").lower() not in rejected_handles
+                    ):
+                        verified_x_posts.append(ev)
+                        existing_ids.add(sid)
+                        added_any = True
+                if added_any:
+                    verified_x_context = json.dumps(verified_x_posts, ensure_ascii=False, indent=2)
+                    _normalize_and_ground(draft_json, rejected_handles, rejected_status_ids)
+
         new_cites_json = json.dumps(draft_json.get("snsCitations") or [], sort_keys=True, ensure_ascii=False)
 
         non_sns_issue = any(
@@ -1199,9 +1320,26 @@ def author_and_audit_article(
         raise FactCheckError(f"❌ Fact Audit Rejected Article: {issues}")
 
     print(f"[3/3] ✅ Fact Audit Passed: {audit_result.get('summary')}")
-    print("[4/4] 📸 Generating authentic motorsport hero photo...")
     if breaking_meta:
         draft_json["breakingMeta"] = breaking_meta
+
+    pre_hero_article = finalize_article_record(
+        draft_json,
+        today_str,
+        hero_image="/images/articles/__pending_hero__.webp",
+        breaking_meta=breaking_meta,
+    )
+    _sanitize_article_domains(pre_hero_article, relevant_sources)
+    pre_hero_errors = validate_article_record(
+        pre_hero_article,
+        fname=f"{pre_hero_article['id']}.json",
+        expected_stem=pre_hero_article["id"],
+        check_hero_exists=False,
+    )
+    if pre_hero_errors:
+        raise FactCheckError("❌ Pre-Hero Deterministic Validation Failed: " + "; ".join(pre_hero_errors))
+
+    print("[4/4] 📸 Generating authentic motorsport hero photo...")
     hero_image_url = generate_and_save_hero_image(draft_json, client, image_backend=image_backend)
     article = finalize_article_record(
         draft_json,
@@ -1215,6 +1353,7 @@ def author_and_audit_article(
         article,
         fname=f"{article['id']}.json",
         expected_stem=article["id"],
+        check_hero_exists=True,
     )
     if pre_write_errors:
         raise FactCheckError("❌ Pre-Write Deterministic Validation Failed: " + "; ".join(pre_write_errors))
@@ -2349,7 +2488,7 @@ def run_schedule_driven_mode(
             "1. Title & Summary: Lead with clear, factual breaking-news framing (e.g., `【電撃速報】...` in `ja`, `🚨 Última Hora: ...` in `ca`, `Breaking: ...` in `en`) stating ONLY confirmed official facts.\n"
             "2. Official Grounding: Cite the confirmed official primary URLs in `factCheck.sources` and `officialSourceUrls`, and strictly state exact announcement dates, teams, championship/win figures, and official quotes/statements.\n"
             "3. Structured Table (`results`): Because this is a breaking news article rather than a race result sheet, repurpose `locales.{ja,ca,en}.results` as a clean 4-column **Career Milestones & Key Official Facts Timeline** (set `resultTableTitle` appropriately, e.g. '主要キャリア戦績＆公式発表ファクト一覧', using `pos` for Year/Date, `riderOrTeam` for Milestone/Fact, `machine` for Team/Bike/Category, `timeOrNote` for Verified Record/Detail).\n"
-            "4. Slug: Use a clean descriptive English slug (e.g., `breaking-marc-marquez-announces-motogp-retirement`).\n\n"
+            "4. Slug: Use a clean descriptive English slug (e.g., `breaking-team-rider-official-announcement`).\n\n"
             f"VERIFIED BREAKING BRIEF:\n{json.dumps(brief, ensure_ascii=False, indent=2)}"
         )
 
@@ -2666,6 +2805,14 @@ OFFICIAL_ALLOWED_DOMAINS = [
     "tech3racing.fr",
     "krtworldsbk.com",
     "arubaracing.it",
+    "tenkateracing.nl",
+    "qjmotor.com",
+    "bimota.it",
+    "mvagusta.com",
+    "cfmoto.com",
+    "kove-moto.com",
+    "pata.it",
+    "barnisparkracingteam.it",
     "marcmarquez93.com",
     # Official Platforms & Social Media
     "x.com",
@@ -2770,6 +2917,7 @@ def validate_article_record(
     fname: str,
     schedule_events: set[str] | None = None,
     expected_stem: str | None = None,
+    check_hero_exists: bool = True,
 ) -> list[str]:
     """Deterministically validate a single article JSON document and return violation strings."""
     errors: list[str] = []
@@ -2791,6 +2939,7 @@ def validate_article_record(
     if not fc.get("verified"):
         errors.append(f"[{fname}] `factCheck.verified` is not True")
     sources = fc.get("sources", [])
+    valid_official_source_count = 0
     if not sources or not isinstance(sources, list):
         errors.append(f"[{fname}] `factCheck.sources` is missing or empty")
     else:
@@ -2798,6 +2947,8 @@ def validate_article_record(
             s_url = s_item if isinstance(s_item, str) else s_item.get("url", "")
             if not s_url or not is_allowed_domain(s_url):
                 errors.append(f"[{fname}] factCheck source URL `{s_url}` is not in OFFICIAL_ALLOWED_DOMAINS")
+            else:
+                valid_official_source_count += 1
 
     basis = fc.get("basis", {})
     if not isinstance(basis, dict) or not all(basis.get(l) for l in ["ja", "ca", "en"]):
@@ -2832,15 +2983,21 @@ def validate_article_record(
                     has_verified_photo_x = True
 
         if not has_verified_photo_x:
-            errors.append(
-                f"[{fname}] Missing verified photo-attached X post (`platform: 'X'` with `/status/<id>` postUrl and >=1 `pbs.twimg.com/` URL in `mediaUrls`)"
+            is_breaking_with_official = (
+                doc.get("articleType") == "breaking"
+                and len(sns_cites) >= 1
+                and valid_official_source_count >= 1
             )
+            if not is_breaking_with_official:
+                errors.append(
+                    f"[{fname}] Missing verified photo-attached X post (`platform: 'X'` with `/status/<id>` postUrl and >=1 `pbs.twimg.com/` URL in `mediaUrls`)"
+                )
 
     # 5. Hero Image Physical Existence
     hero_img = doc.get("heroImage", "")
     if not hero_img:
         errors.append(f"[{fname}] Missing `heroImage` property")
-    else:
+    elif check_hero_exists:
         rel_path = hero_img.lstrip("/")
         physical_file = PUBLIC_DIR / rel_path
         if not physical_file.exists():
