@@ -18,6 +18,7 @@ from importlib import resources
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import signal
 import subprocess
@@ -41,6 +42,7 @@ import gc
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import time
 import traceback
@@ -434,6 +436,34 @@ def _stop_session_safely(
     _unassign_endpoint_adc(endpoint, env)
 
 
+_ANSI_ESCAPE_RE = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
+
+
+def _unassign_all_assignments_adc(env: dict[str, str]) -> int:
+    prev_gac = os.environ.get("GOOGLE_APPLICATION_CREDENTIALS")
+    count = 0
+    try:
+        if env.get("GOOGLE_APPLICATION_CREDENTIALS"):
+            os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = env["GOOGLE_APPLICATION_CREDENTIALS"]
+        from colab_cli.auth import AuthProvider, get_credentials
+        from colab_cli.client import Client, Prod
+
+        creds = get_credentials(provider=AuthProvider.ADC)
+        client = Client(Prod, creds)
+        for a in client.list_assignments():
+            print(f"🧹 Cleaning up active Colab assignment '{a.endpoint}'...")
+            client.unassign(a.endpoint)
+            count += 1
+    except Exception as exc:
+        print(f"⚠️ Cleanup-all Colab unassign failed: {exc}")
+    finally:
+        if prev_gac is None:
+            os.environ.pop("GOOGLE_APPLICATION_CREDENTIALS", None)
+        else:
+            os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = prev_gac
+    return count
+
+
 def _run_colab_cmd(
     colab_bin: str,
     args: list[str],
@@ -473,15 +503,16 @@ def _run_colab_cmd(
             if proc.stdout is not None:
                 for line in proc.stdout:
                     print(line, end="", flush=True)
+                    clean_line = _ANSI_ESCAPE_RE.sub("", line)
                     if not fatal_output_detected.is_set() and (
-                        "RuntimeError: Connection was lost." in line
-                        or "Kernel died before the code finished." in line
-                        or "Kernel restarting before the code finished." in line
+                        "Connection was lost." in clean_line
+                        or "Kernel died before the code finished." in clean_line
+                        or "Kernel restarting before the code finished." in clean_line
                     ):
                         # `jupyter_kernel_client` spawns a non-daemon WebSocket thread that can keep `colab`
-                        # hung indefinitely on ConnectionError before `runtime.stop()`. Reap if it stalls.
+                        # hung indefinitely on ConnectionError before `runtime.stop()`. Reap quickly if it stalls.
                         fatal_output_detected.set()
-                        grace_timer = threading.Timer(6.0, lambda: _kill_process_group(proc))
+                        grace_timer = threading.Timer(3.0, lambda: _kill_process_group(proc))
                         grace_timer.daemon = True
                         grace_timer.start()
             try:
@@ -557,7 +588,8 @@ def generate_hero_images_batch(
 
                 def _handle_termination(signum, _frame):
                     if session_created:
-                        _stop_session_safely(colab_bin, session_name, session_endpoint, env)
+                        # Fast API unassign first (<0.5s) so CI SIGTERM->SIGKILL does not leak the GPU VM.
+                        _unassign_endpoint_adc(session_endpoint, env)
                     raise SystemExit(128 + signum)
 
                 signal.signal(signal.SIGTERM, _handle_termination)
@@ -610,6 +642,7 @@ def generate_hero_images_batch(
                         env,
                         timeout=300,
                     )
+                    time.sleep(3)
 
                     print("🚀 Running Colab FLUX.2-klein-4B stages [encode -> generate] in isolated child processes...")
                     runner_code = (
@@ -783,11 +816,22 @@ def _cmd_check() -> int:
     return 0
 
 
+def _cmd_cleanup_all() -> int:
+    if not is_colab_configured():
+        print("ℹ️ Colab ADC credentials not configured; nothing to clean up.")
+        return 0
+    with _colab_adc_env() as (_colab_bin, env):
+        cleaned = _unassign_all_assignments_adc(env)
+        print(f"✅ Colab cleanup-all finished (unassigned {cleaned} active session(s)).")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Colab T4 FLUX.2-klein-4B hero image helper")
     parser.add_argument("--auth-url", action="store_true", help="Print OAuth consent URL for Colab ADC setup")
     parser.add_argument("--auth-exchange", type=str, default=None, help="Exchange OAuth authorization code and save ADC JSON")
     parser.add_argument("--check", action="store_true", help="Verify Colab ADC credentials and print Compute Unit balance")
+    parser.add_argument("--cleanup-all", action="store_true", help="Unassign all active Colab GPU sessions")
     args = parser.parse_args()
 
     if args.auth_url:
@@ -796,6 +840,8 @@ def main() -> int:
         return _cmd_auth_exchange(args.auth_exchange)
     if args.check:
         return _cmd_check()
+    if args.cleanup_all:
+        return _cmd_cleanup_all()
     parser.print_help()
     return 0
 

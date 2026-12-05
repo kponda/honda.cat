@@ -140,6 +140,12 @@ jobs:
             python3 scripts/generate_articles.py --mode "$TASK"
           fi
 
+      - name: Cleanup Any Leaked Colab GPUs
+        if: failure() || cancelled()
+        env:
+          COLAB_ADC_JSON: ${{ secrets.COLAB_ADC_JSON }}
+        run: python3 scripts/colab_image_generator.py --cleanup-all || true
+
       - name: Audit Schedule DB & Articles Integrity
         run: |
           python3 scripts/collect_schedules.py --dry-run
