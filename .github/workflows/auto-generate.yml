@@ -74,6 +74,7 @@ concurrency:
 jobs:
   run-scheduled-pipeline:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     outputs:
       has_changes: ${{ steps.commit_step.outputs.has_changes }}
     steps:
@@ -168,6 +169,7 @@ jobs:
     needs: run-scheduled-pipeline
     if: needs.run-scheduled-pipeline.outputs.has_changes == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout latest published code
         uses: actions/checkout@v7

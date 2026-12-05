@@ -19,9 +19,11 @@ import json
 import os
 from pathlib import Path
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 from typing import Iterator
 import uuid
@@ -334,11 +336,102 @@ def _colab_adc_env() -> Iterator[tuple[str, dict[str, str]]]:
     env["GOOGLE_APPLICATION_CREDENTIALS"] = str(adc_path)
     env.setdefault("COLAB_CLI_ASSIGN_RETRIES", "3")
     env.setdefault("COLAB_CLI_RETRY_BACKOFF", "5")
+    env.setdefault("COLAB_CLI_REQUEST_TIMEOUT", "60")
     try:
         yield colab_bin, env
     finally:
         if is_temp:
             adc_path.unlink(missing_ok=True)
+
+
+def _kill_process_group(proc: subprocess.Popen[str]) -> None:
+    """Forcefully terminate a child process and its process group to avoid non-daemon thread hangs."""
+    if proc.poll() is not None:
+        return
+    try:
+        pgid = os.getpgid(proc.pid)
+        os.killpg(pgid, signal.SIGTERM)
+    except Exception:
+        try:
+            proc.terminate()
+        except Exception:
+            return
+    try:
+        proc.wait(timeout=3)
+        return
+    except subprocess.TimeoutExpired:
+        pass
+    try:
+        pgid = os.getpgid(proc.pid)
+        os.killpg(pgid, signal.SIGKILL)
+    except Exception:
+        try:
+            proc.kill()
+        except Exception:
+            pass
+
+
+def _read_session_endpoint(session_name: str) -> str | None:
+    sessions_file = Path.home() / ".config" / "colab-cli" / "sessions.json"
+    if not sessions_file.is_file():
+        return None
+    try:
+        raw = json.loads(sessions_file.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    if isinstance(raw, dict):
+        sessions_map = raw.get("sessions", raw) if isinstance(raw.get("sessions"), dict) else raw
+        entry = sessions_map.get(session_name)
+        if isinstance(entry, dict) and entry.get("endpoint"):
+            return str(entry["endpoint"])
+    return None
+
+
+def _unassign_endpoint_adc(endpoint: str | None, env: dict[str, str]) -> None:
+    if not endpoint:
+        return
+    prev_gac = os.environ.get("GOOGLE_APPLICATION_CREDENTIALS")
+    try:
+        if env.get("GOOGLE_APPLICATION_CREDENTIALS"):
+            os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = env["GOOGLE_APPLICATION_CREDENTIALS"]
+        from colab_cli.auth import AuthProvider, get_credentials
+        from colab_cli.client import Client, Prod
+
+        creds = get_credentials(provider=AuthProvider.ADC)
+        client = Client(Prod, creds)
+        active = {a.endpoint for a in client.list_assignments()}
+        if endpoint in active:
+            print(f"🧹 Force-unassigning Colab endpoint '{endpoint}' via API...")
+            client.unassign(endpoint)
+    except Exception as exc:
+        print(f"⚠️ Fallback endpoint unassign failed for '{endpoint}': {exc}")
+    finally:
+        if prev_gac is None:
+            os.environ.pop("GOOGLE_APPLICATION_CREDENTIALS", None)
+        else:
+            os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = prev_gac
+
+
+def _stop_session_safely(
+    colab_bin: str,
+    session_name: str,
+    endpoint: str | None,
+    env: dict[str, str],
+) -> None:
+    print(f"🧹 Stopping Colab session '{session_name}'...")
+    try:
+        subprocess.run(
+            [colab_bin, "--auth=adc", "stop", "-s", session_name],
+            env=env,
+            text=True,
+            check=False,
+            timeout=45,
+        )
+    except subprocess.TimeoutExpired:
+        print(f"⚠️ Timed out running `colab stop` for '{session_name}'; forcing API unassign.")
+    except Exception as stop_err:
+        print(f"⚠️ Error while stopping Colab session '{session_name}': {stop_err}")
+    _unassign_endpoint_adc(endpoint, env)
 
 
 def _run_colab_cmd(
@@ -347,6 +440,7 @@ def _run_colab_cmd(
     env: dict[str, str],
     stream_output: bool = False,
     stdin_text: str | None = None,
+    timeout: int = 180,
 ) -> subprocess.CompletedProcess[str] | int:
     cmd = [colab_bin, "--auth=adc", *args]
     if stream_output:
@@ -358,16 +452,54 @@ def _run_colab_cmd(
             stderr=subprocess.STDOUT,
             text=True,
             bufsize=1,
+            start_new_session=True,
         )
-        if stdin_text is not None and proc.stdin is not None:
-            proc.stdin.write(stdin_text)
-            proc.stdin.close()
-        if proc.stdout is not None:
-            for line in proc.stdout:
-                print(line, end="", flush=True)
-        return proc.wait()
+        timed_out = threading.Event()
+        fatal_output_detected = threading.Event()
 
-    return subprocess.run(cmd, env=env, text=True, check=True)
+        def _on_wall_timeout() -> None:
+            timed_out.set()
+            _kill_process_group(proc)
+
+        wall_timer = threading.Timer(timeout, _on_wall_timeout)
+        wall_timer.daemon = True
+        wall_timer.start()
+        grace_timer: threading.Timer | None = None
+
+        try:
+            if stdin_text is not None and proc.stdin is not None:
+                proc.stdin.write(stdin_text)
+                proc.stdin.close()
+            if proc.stdout is not None:
+                for line in proc.stdout:
+                    print(line, end="", flush=True)
+                    if not fatal_output_detected.is_set() and (
+                        "RuntimeError: Connection was lost." in line
+                        or "Kernel died before the code finished." in line
+                        or "Kernel restarting before the code finished." in line
+                    ):
+                        # `jupyter_kernel_client` spawns a non-daemon WebSocket thread that can keep `colab`
+                        # hung indefinitely on ConnectionError before `runtime.stop()`. Reap if it stalls.
+                        fatal_output_detected.set()
+                        grace_timer = threading.Timer(6.0, lambda: _kill_process_group(proc))
+                        grace_timer.daemon = True
+                        grace_timer.start()
+            try:
+                rc = proc.wait(timeout=15)
+            except subprocess.TimeoutExpired:
+                _kill_process_group(proc)
+                rc = proc.wait(timeout=5)
+        finally:
+            wall_timer.cancel()
+            if grace_timer is not None:
+                grace_timer.cancel()
+            _kill_process_group(proc)
+
+        if timed_out.is_set():
+            raise TimeoutError(f"Colab command timed out after {timeout}s: {' '.join(args)}")
+        return rc
+
+    return subprocess.run(cmd, env=env, text=True, check=True, timeout=timeout)
 
 
 def generate_hero_images_batch(
@@ -416,24 +548,48 @@ def generate_hero_images_batch(
             for attempt in range(1, max_attempts + 1):
                 session_name = f"hero-flux2-{uuid.uuid4().hex[:8]}"
                 session_created = False
+                session_endpoint: str | None = None
                 retry_exc: Exception | None = None
                 generated.clear()
+
+                prev_sigterm = signal.getsignal(signal.SIGTERM)
+                prev_sigint = signal.getsignal(signal.SIGINT)
+
+                def _handle_termination(signum, _frame):
+                    if session_created:
+                        _stop_session_safely(colab_bin, session_name, session_endpoint, env)
+                    raise SystemExit(128 + signum)
+
+                signal.signal(signal.SIGTERM, _handle_termination)
+                signal.signal(signal.SIGINT, _handle_termination)
 
                 try:
                     print(
                         f"☁️ Provisioning Colab {target_gpu} session '{session_name}' "
                         f"for {len(jobs)} hero image(s) (attempt {attempt}/{max_attempts})..."
                     )
-                    _run_colab_cmd(colab_bin, ["new", "-s", session_name, "--gpu", target_gpu], env)
+                    _run_colab_cmd(colab_bin, ["new", "-s", session_name, "--gpu", target_gpu], env, timeout=120)
                     session_created = True
+                    session_endpoint = _read_session_endpoint(session_name)
 
                     for remote_name, local_ref in unique_refs.items():
-                        _run_colab_cmd(colab_bin, ["upload", "-s", session_name, str(local_ref), f"/content/{remote_name}"], env)
-                    _run_colab_cmd(colab_bin, ["upload", "-s", session_name, str(jobs_json_path), "/content/hero_jobs.json"], env)
+                        _run_colab_cmd(
+                            colab_bin,
+                            ["upload", "-s", session_name, str(local_ref), f"/content/{remote_name}"],
+                            env,
+                            timeout=120,
+                        )
+                    _run_colab_cmd(
+                        colab_bin,
+                        ["upload", "-s", session_name, str(jobs_json_path), "/content/hero_jobs.json"],
+                        env,
+                        timeout=120,
+                    )
                     _run_colab_cmd(
                         colab_bin,
                         ["upload", "-s", session_name, str(worker_path), "/content/remote_flux2_worker.py"],
                         env,
+                        timeout=120,
                     )
 
                     print("📦 Installing FLUX.2-klein-4B runtime dependencies on Colab...")
@@ -452,29 +608,32 @@ def generate_hero_images_batch(
                             "protobuf",
                         ],
                         env,
+                        timeout=300,
                     )
 
-                    for stage in ("encode", "generate"):
-                        print(f"🚀 Running Colab FLUX.2-klein-4B stage [{stage}]...")
-                        runner_code = (
-                            "import subprocess, sys\n"
-                            f"p = subprocess.Popen([sys.executable, '-u', '/content/remote_flux2_worker.py', '--stage', '{stage}'], "
-                            "stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)\n"
-                            "for line in p.stdout:\n"
-                            "    print(line, end='', flush=True)\n"
-                            "rc = p.wait()\n"
-                            "if rc != 0:\n"
-                            "    sys.exit(rc)\n"
-                        )
-                        rc = _run_colab_cmd(
-                            colab_bin,
-                            ["exec", "-s", session_name, "--timeout", "600"],
-                            env,
-                            stream_output=True,
-                            stdin_text=runner_code,
-                        )
-                        if rc != 0:
-                            raise RuntimeError(f"Colab remote stage '{stage}' exited with code {rc}")
+                    print("🚀 Running Colab FLUX.2-klein-4B stages [encode -> generate] in isolated child processes...")
+                    runner_code = (
+                        "import subprocess, sys\n"
+                        "for stage in ('encode', 'generate'):\n"
+                        "    print(f'▶ Starting remote worker stage [{stage}]...', flush=True)\n"
+                        "    p = subprocess.Popen([sys.executable, '-u', '/content/remote_flux2_worker.py', '--stage', stage], "
+                        "stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)\n"
+                        "    for line in p.stdout:\n"
+                        "        print(line, end='', flush=True)\n"
+                        "    rc = p.wait()\n"
+                        "    if rc != 0:\n"
+                        "        sys.exit(rc)\n"
+                    )
+                    rc = _run_colab_cmd(
+                        colab_bin,
+                        ["exec", "-s", session_name, "--timeout", "600"],
+                        env,
+                        stream_output=True,
+                        stdin_text=runner_code,
+                        timeout=900,
+                    )
+                    if rc != 0:
+                        raise RuntimeError(f"Colab remote stages exited with code {rc}")
 
                     remote_results_local = work_dir / "hero_results.json"
                     try:
@@ -482,6 +641,7 @@ def generate_hero_images_batch(
                             colab_bin,
                             ["download", "-s", session_name, "/content/hero_results.json", str(remote_results_local)],
                             env,
+                            timeout=120,
                         )
                         if remote_results_local.exists():
                             summary = json.loads(remote_results_local.read_text(encoding="utf-8"))
@@ -497,6 +657,7 @@ def generate_hero_images_batch(
                                 colab_bin,
                                 ["download", "-s", session_name, remote_out, str(job.output_webp_path)],
                                 env,
+                                timeout=120,
                             )
                             if job.output_webp_path.exists() and job.output_webp_path.stat().st_size > 1024:
                                 generated[job.slug] = job.output_webp_path
@@ -512,17 +673,10 @@ def generate_hero_images_batch(
                         raise
                     retry_exc = exc
                 finally:
+                    signal.signal(signal.SIGTERM, prev_sigterm)
+                    signal.signal(signal.SIGINT, prev_sigint)
                     if session_created:
-                        print(f"🧹 Stopping Colab session '{session_name}'...")
-                        try:
-                            subprocess.run(
-                                [colab_bin, "--auth=adc", "stop", "-s", session_name],
-                                env=env,
-                                text=True,
-                                check=False,
-                            )
-                        except Exception as stop_err:
-                            print(f"⚠️ Error while stopping Colab session '{session_name}': {stop_err}")
+                        _stop_session_safely(colab_bin, session_name, session_endpoint, env)
 
                 if retry_exc is not None:
                     print(

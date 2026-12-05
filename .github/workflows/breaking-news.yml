@@ -36,6 +36,7 @@ concurrency:
 jobs:
   scout-and-generate:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     outputs:
       has_new_article: ${{ steps.commit_step.outputs.has_new_article }}
     steps:
@@ -135,6 +136,7 @@ jobs:
     needs: scout-and-generate
     if: needs.scout-and-generate.outputs.has_new_article == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout latest published code
         uses: actions/checkout@v7
