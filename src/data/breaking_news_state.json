@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "lastScoutedAt": "2026-12-06T23:15:54.010228+00:00",
+  "lastScoutedAt": "2026-12-07T16:53:03.552674+00:00",
   "dailyPublishedCount": {
     "2026-11-28": 1,
     "2026-11-29": 2,
@@ -8,9 +8,34 @@
     "2026-12-01": 1,
     "2026-12-03": 1,
     "2026-12-05": 2,
-    "2026-12-06": 1
+    "2026-12-06": 1,
+    "2026-12-07": 1
   },
   "events": [
+    {
+      "canonicalEventKey": "2026-12-07-fim-worldsbk-2027-provisional-entry-list-revealed",
+      "eventType": "transfer",
+      "primaryEntities": [
+        "FIM",
+        "WorldSBK",
+        "Franco Morbidelli",
+        "Brad Binder",
+        "Jack Miller",
+        "Albert Arenas"
+      ],
+      "headlineJa": "【WorldSBK 2027】FIMが来季暫定エントリーリストを正式発表！ミラー、ビンダー、モルビデリらMotoGP勝者集結で22台のグリッド大再編",
+      "headlineEn": "FIM Reveals 2027 WorldSBK Provisional Entry List: MotoGP Winners Miller, Binder, and Morbidelli Fuel Massive Grid Shakeup",
+      "impactScore": 90,
+      "sensitivityLevel": "normal",
+      "status": "published",
+      "firstDetectedAt": "2026-12-07T16:40:24.584785+00:00",
+      "publishedAt": "2026-12-07",
+      "articleId": "2026-12-07-breaking-fim-worldsbk-2027-provisional-entry-list-revealed",
+      "sourceUrls": [
+        "https://www.worldsbk.com/en/news",
+        "https://www.fim-moto.com/en/news"
+      ]
+    },
     {
       "canonicalEventKey": "2026-12-01-ten-kate-racing-partners-qjmotor-worldssp-2027",
       "eventType": "factory_entry_exit",
