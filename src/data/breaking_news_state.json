@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "lastScoutedAt": "2026-12-08T05:42:10.914395+00:00",
+  "lastScoutedAt": "2026-12-08T22:23:13.224655+00:00",
   "dailyPublishedCount": {
     "2026-11-28": 1,
     "2026-11-29": 2,
@@ -10,9 +10,33 @@
     "2026-12-05": 2,
     "2026-12-06": 1,
     "2026-12-07": 1,
-    "2026-12-08": 1
+    "2026-12-08": 2
   },
   "events": [
+    {
+      "canonicalEventKey": "2026-12-08-jrr-mfj-2027-all-japan-suzuka-8hours-test-schedule",
+      "eventType": "circuit_major",
+      "primaryEntities": [
+        "MFJ",
+        "JRR",
+        "Suzuka Circuit",
+        "Mobility Resort Motegi",
+        "Sportsland SUGO",
+        "Autopolis"
+      ],
+      "headlineJa": "【全日本ロード・鈴鹿8耐】2027年公式公開テスト日程が決定！もてぎ・SUGO・AP・岡山および鈴鹿8耐テスト日程をMFJ・JRRが一斉発表",
+      "headlineEn": "MFJ and JRR Announce 2027 Official Test Schedule for All-Japan Road Race Championship and Suzuka 8 Hours Across Four Major Circuits",
+      "impactScore": 70,
+      "sensitivityLevel": "normal",
+      "status": "published",
+      "firstDetectedAt": "2026-12-08T22:13:46.609792+00:00",
+      "publishedAt": "2026-12-08",
+      "articleId": "2026-12-08-breaking-jrr-mfj-2027-all-japan-suzuka-8hours-test-schedule-anno",
+      "sourceUrls": [
+        "https://www.jrr.jp/news/",
+        "https://www.suzukacircuit.jp/motorsports_s/"
+      ]
+    },
     {
       "canonicalEventKey": "2026-12-07-fim-worldssp-2027-suzuki-return-sasaki-yamanaka",
       "eventType": "factory_entry_exit",
