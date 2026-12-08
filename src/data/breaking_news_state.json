@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "lastScoutedAt": "2026-12-07T16:53:03.552674+00:00",
+  "lastScoutedAt": "2026-12-08T05:42:10.914395+00:00",
   "dailyPublishedCount": {
     "2026-11-28": 1,
     "2026-11-29": 2,
@@ -9,9 +9,33 @@
     "2026-12-03": 1,
     "2026-12-05": 2,
     "2026-12-06": 1,
-    "2026-12-07": 1
+    "2026-12-07": 1,
+    "2026-12-08": 1
   },
   "events": [
+    {
+      "canonicalEventKey": "2026-12-07-fim-worldssp-2027-suzuki-return-sasaki-yamanaka",
+      "eventType": "factory_entry_exit",
+      "primaryEntities": [
+        "Suzuki",
+        "WorldSSP",
+        "Motozoo Racing",
+        "Ayumu Sasaki",
+        "Ryusei Yamanaka",
+        "FIM"
+      ],
+      "headlineJa": "【WorldSSP 2027】スズキが世界選手権グリッドへ電撃復帰！佐々木歩夢と山中琉聖のトライアンフ電撃参戦もFIM暫定リストで正式確定",
+      "headlineEn": "Suzuki Returns to WorldSSP for 2027 with Motozoo as Ayumu Sasaki and Ryusei Yamanaka Seal Switches to Triumph",
+      "impactScore": 82,
+      "sensitivityLevel": "normal",
+      "status": "published",
+      "firstDetectedAt": "2026-12-08T05:34:12.584448+00:00",
+      "publishedAt": "2026-12-08",
+      "articleId": "2026-12-08-breaking-worldssp-2027-suzuki-return-sasaki-yamanaka-triumph",
+      "sourceUrls": [
+        "https://www.worldsbk.com/en/news/2026/12/07/in-full-the-2027-worldssp-entry-list/"
+      ]
+    },
     {
       "canonicalEventKey": "2026-12-07-fim-worldsbk-2027-provisional-entry-list-revealed",
       "eventType": "transfer",
