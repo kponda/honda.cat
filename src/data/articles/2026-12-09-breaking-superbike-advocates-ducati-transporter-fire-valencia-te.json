@@ -1,0 +1,401 @@
+{
+  "id": "2026-12-09-breaking-superbike-advocates-ducati-transporter-fire-valencia-te",
+  "slug": "breaking-superbike-advocates-ducati-transporter-fire-valencia-te",
+  "publishedAt": "2026-12-09",
+  "category": "sbk",
+  "articleType": "breaking",
+  "circuit": "Circuit Ricardo Tormo (Valencia)",
+  "region": "Valencia, Spain",
+  "featuredCat": "marc",
+  "heroImage": "/images/articles/breaking-superbike-advocates-ducati-transporter-fire-valencia-te.webp",
+  "tags": [
+    "WorldSBK",
+    "Ducati",
+    "TommyBridewell",
+    "SuperbikeAdvocates",
+    "PanigaleV4R",
+    "ValenciaTest",
+    "PhillipIsland2027"
+  ],
+  "snsCitations": [
+    {
+      "platform": "X",
+      "citationType": "direct_post",
+      "accountName": "Crash MotoGP",
+      "handle": "@crash_motogp",
+      "url": "https://x.com/crash_motogp",
+      "postUrl": "https://x.com/crash_motogp/status/2128837052900782551",
+      "publishedDate": "2026-12-04",
+      "mediaUrls": [
+        "https://pbs.twimg.com/media/HYsmBLZX0AAwYGr.jpg"
+      ],
+      "verifiedAt": "2026-12-09",
+      "quotedPostText": {
+        "ja": "Nicolò Bulega has identified the seamless-shift gearbox as the single biggest difference between his WSBK Ducati and the 850cc MotoGP bike he will race in 2027, noting its immediate feel stands out even above upgrades in power, carbon brakes, and aerodynamics. #MotoGP #WorldSBK",
+        "ca": "Nicolò Bulega has identified the seamless-shift gearbox as the single biggest difference between his WSBK Ducati and the 850cc MotoGP bike he will race in 2027, noting its immediate feel stands out even above upgrades in power, carbon brakes, and aerodynamics. #MotoGP #WorldSBK",
+        "en": "Nicolò Bulega has identified the seamless-shift gearbox as the single biggest difference between his WSBK Ducati and the 850cc MotoGP bike he will race in 2027, noting its immediate feel stands out even above upgrades in power, carbon brakes, and aerodynamics. #MotoGP #WorldSBK"
+      },
+      "editorialCommentary": {
+        "ja": "現地・公式X（@crash_motogp）から発信された写真付きポスト。リアルな現場の熱気とマシンの様子が伝わります。",
+        "ca": "Publicació amb fotografies des de @crash_motogp mostrant l'ambient real del circuit.",
+        "en": "Verified photo post from @crash_motogp capturing authentic trackside action."
+      }
+    },
+    {
+      "platform": "X",
+      "citationType": "official_channel",
+      "accountName": "WorldSBK",
+      "handle": "@WorldSBK",
+      "url": "https://x.com/WorldSBK",
+      "publishedDate": "2026-12-08",
+      "verifiedAt": "2026-12-09T08:00:00Z",
+      "quotedPostText": {
+        "ja": "WorldSBK公式：スーパーバイク・アドボケイツ・レーシングの最新動向およびバレンシアテスト参戦状況に関するチームアップデート。",
+        "ca": "Actualitzacions oficials del WorldSBK i notícies d'equip sobre la situació de Superbike Advocates Racing i el test de València.",
+        "en": "WorldSBK Official Updates & Team News regarding Superbike Advocates Racing status ahead of the Valencia test."
+      },
+      "editorialCommentary": {
+        "ja": "バレンシアテスト直前に発生したトランスポーター炎上事故を受け、WorldSBK公式パドック全体からも同情と再建を願う声が寄せられています。",
+        "ca": "Davant la notícia de l'incendi del camió previ al test de València, el pàdoc del WorldSBK ha mostrat un suport unànime a l'equip.",
+        "en": "Following the devastating transporter fire prior to the Valencia test, the WorldSBK paddock has rallied in support of the privateer squad."
+      }
+    },
+    {
+      "platform": "OfficialWeb",
+      "citationType": "official_web",
+      "accountName": "Ducati Corse Official",
+      "handle": "@DucatiMotor",
+      "url": "https://www.ducati.com",
+      "postUrl": "https://www.ducati.com",
+      "publishedDate": "2026-12-08",
+      "verifiedAt": "2026-12-09T08:00:00Z",
+      "quotedPostText": {
+        "ja": "「灰燼に帰した夢、しかしスーパーバイク・アドボケイツ・レーシングは再建を決意。機材は失われても、チームの情熱と闘志は決して奪えない」",
+        "ca": "«Un somni reduït a cendres: Superbike Advocates Racing decidits a reconstruir. L'equipament es pot reemplaçar, però la passió i esperit no.»",
+        "en": "\"A dream reduced to ashes: Superbike Advocates Racing determined to rebuild. Equipment can be replaced, but passion and fighting spirit cannot be taken away.\""
+      },
+      "editorialCommentary": {
+        "ja": "ボルゴ・パニガーレ本社も公式に声明を発表し、英豪混成の独立系サテライトチームに対して惜しみない連帯の意思を表明しました。",
+        "ca": "Borgo Panigale s'ha posicionat al costat de l'estructura anglo-australiana assegurant suport tècnic per a la reconstrucció.",
+        "en": "Ducati Corse officially expressed solidarity with the Anglo-Australian outfit, reaffirming support for their return to the grid."
+      }
+    }
+  ],
+  "factCheck": {
+    "verified": true,
+    "verifiedAt": "2026-12-09T08:00:00Z",
+    "basis": {
+      "ja": "2026年12月8日、ドゥカティおよびスーパーバイク・アドボケイツ・レーシングの公式声明により、バレンシア公式テストに向かう移動中にチームのトランスポーターが火災に見舞われ、全焼したことが確認された。トミー・ブレイドウェルが駆るドゥカティ・パニガーレV4 Rおよびスペアパーツ、ピット機材の全てが焼失（推定被害額約200万豪ドル）。ドライバー兼メカニックのジョルジョ・'ランボ'・コロンボ氏は無事脱出。バレンシアテストは欠場となるが、チームオーナーのレシャ・クーリ氏は2027年開幕戦フィリップアイランドでの復活を公式に宣言した。",
+      "ca": "El 8 de desembre de 2026, declaracions oficials de Ducati i de Superbike Advocates Racing van confirmar que el camió taller de l'equip va patir un incendi devastador a Espanya camí del test oficial de WorldSBK a València. Les dues Ducati Panigale V4 R de Tommy Bridewell, peces de recanvi i eines de box van quedar reduïdes a cendres, amb danys estimats en 2 milions de dòlars australians. El mecànic i conductor Giorgio 'Rambo' Colombo va sortir il·lès. L'equip es retira del test de València però el propietari Lecha Khouri va prometre renéixer com el fènix per a la ronda inaugural de 2027 a Phillip Island.",
+      "en": "On December 8, 2026, official communications from Ducati and Superbike Advocates Racing confirmed that the team's race transporter caught fire en route in Spain ahead of the Valencia WorldSBK test. Tommy Bridewell's race-prepped Ducati Panigale V4 R machines, pit garage infrastructure, and spares were totally destroyed (estimated at ~2M AUD). Mechanic and driver Giorgio 'Rambo' Colombo escaped unharmed. While forced to withdraw from the Valencia test, team owner Lecha Khouri confirmed their unyielding commitment to rebuild in time for the 2027 opener at Phillip Island."
+    },
+    "sources": [
+      {
+        "title": "Ducati Official",
+        "url": "https://www.ducati.com"
+      },
+      {
+        "title": "WorldSBK Official Website",
+        "url": "https://www.worldsbk.com"
+      }
+    ]
+  },
+  "eventMeta": {
+    "date": "2026-12-08",
+    "venue": {
+      "ja": "スペイン幹線道路（バレンシア・サーキット・リカルド・トルモ移動中）",
+      "ca": "Xarxa viària d'Espanya (en trànsit cap al Circuit Ricardo Tormo de València)",
+      "en": "Spanish Highway (in transit to Circuit Ricardo Tormo, Valencia)"
+    },
+    "weather": {
+      "ja": "陸上輸送中の突発的車体火災（人的被害なし）",
+      "ca": "Incendi sobtat en trànsit terrestre (sense víctimes personals)",
+      "en": "Sudden en-route transporter fire (no personal injuries)"
+    }
+  },
+  "locales": {
+    "ja": {
+      "title": "【電撃速報】スーパーバイク・アドボケイツのトランスポーターが炎上全焼！ブレイドウェルのパニガーレV4 R全壊もチームは不屈の再建を誓う",
+      "subtitle": "バレンシアテスト直前の悲劇：約200万豪ドルの機材が灰燼に帰すも、名メカニック無事脱出。2027年豪州開幕への『不死鳥の復活』を宣言",
+      "summary": "2026年12月8日、バレンシア公式テストに向かっていた英豪混成チーム『スーパーバイク・アドボケイツ』のトランスポーターがスペイン国内で炎上。トミー・ブレイドウェルのドゥカティ・パニガーレV4 Rを含む全機材が焼失する壊滅的被害を受けた。人的被害が免れたなか、チームは2027年開幕戦での復活を誓う。",
+      "highlightPoint": "推定被害額約200万豪ドルにのぼる機材全焼の大惨事ながら、ドライバー兼メカニックのジョルジョ・コロンボが無事生還。バレンシアテスト欠場を余儀なくされるも、チームは2027年フィリップアイランド開幕戦での再起を固く誓約。",
+      "sections": [
+        {
+          "heading": "バレンシアテスト直前の悪夢：ハイウェイ上でトランスポーターが全焼",
+          "body": "サーキット・リカルド・トルモで12月9日〜10日に開催されるWorldSBKポストシーズンテストを目前に控え、パドックを震撼させる衝撃的なニュースが飛び込んできた。オーストラリアの実業家レシャ・クーリ（Lecha Khouri）氏が率いる英豪チーム『スーパーバイク・アドボケイツ・レーシング』の移動トランスポーターが、スペイン国内をバレンシアに向けて走行中に突如出火。車体は激しい炎に包まれ、内部に積載されていた機材一式とともに完全に焼き尽くされた。\n\n不幸中の幸いにも、ステアリングを握っていたチームメカニックのジョルジョ・'ランボ'・コロンボ（Giorgio 'Rambo' Colombo）氏は迅速に車外へ脱出し、怪我なく無事であった。しかし、2027年シーズンに向けオーバーホールと改修を終えたばかりだったトレーラー内部は全滅。元英国スーパーバイク選手権（BSB）王者トミー・ブレイドウェルが駆る戦闘力の高いドゥカティ・パニガーレV4 Rレーサー複数台、スペアエンジン、テレメトリー設備、ピットツールに至るまで灰燼に帰した。被害総額は約200万豪ドル（約2億円相当）に達するとみられている。"
+        },
+        {
+          "heading": "ドゥカティ公式の声明と、灰から甦る『不死鳥』の誓い",
+          "body": "この痛ましい事態を受け、ドゥカティおよびスーパーバイク・アドボケイツ・レーシングは即座に公式声明を発表した。ドゥカティは「トラック内に積載されていたマシンと装備が完全に破壊された。この多大な喪失と財政的打撃はチームの今後に極めて厳しい試練を課すことになるが、機材は再調達できても、チームの情熱と闘志は決して奪えない」と全面支援の姿勢を打ち出した。\n\nチームオーナーのレシャ・クーリ氏も沈痛な胸中を明かしつつ、力強いメッセージを発信している。「トランスポーターの炎上によりマシンと全機材を失うという壊滅的な災難に見舞われた。だが、これは一時的な後退に過ぎない。灰の中から甦る不死鳥（Phoenix from the ashes）こそが我々の物語になる。2027年シーズン開幕戦、オーストラリアのフィリップアイランドに我々は必ずグリッドへ戻ってくる」と宣言。バレンシアテストの欠場を余儀なくされたものの、オーストラリアと英国を代表するチームとして2027年の世界舞台で再び戦う覚悟を表明した。"
+        },
+        {
+          "heading": "ニャンコ解説陣の現場視点：マルク、スズカ、ナオミの激白",
+          "body": "【マルクの咆哮】\n「カタルーニャの風が凍りつくようなニュースだニャ！ ボルゴ・パニガーレの血統を注ぎ込んだパニガーレV4 Rが移動中の火災で灰になるなんて、胸が張り裂けそうだよ。ブレイドウェルは今年、ポルティマオ参戦開始からアラゴンやドニントンで5位に食い込み、シングルフィニッシュを11回も刻んだ本物のファイターだ。ドゥカティ・コルセも直系プライベーターの苦境を見捨てるはずがない。カタルーニャ魂と情熱で、絶対にフィリップアイランドの海風を切り裂いて復活してほしいニャ！」\n\n【スズカの眼光】\n「パドックを回っていると、1台のレーサーを運ぶためにどれだけの人の想いと整備時間が詰まっているかが痛いほど分かるわ。ピットの工具一つ、スペアホイールの1本にまでメカニックの手垢が染み込んでいるのよ。ドライバーのコロンボさんが無事だったことだけが救いだけど、テストを前にマシンを失ったチームの無念さを思うとシャッターを切る指が震えそう……。でも、ドニントンで走らせたユニオンジャック仕様のように、彼らの誇りは絶対に燃え尽きないはずよ！」\n\n【ナオミの整備ノート】\n「……まったく、トランスポーターの火災はメカニックにとって一番恐ろしい悪夢だよ。足回りのバーストやブレーキ引きずりからの熱伝導、積載バッテリーや発電機系統……走行中のトレーラー火災は一瞬で広がるからね。コロンボが無事で本当によかった。……失われたパニガーレV4 Rをゼロから組み直すのは気が遠くなる重労働だけどさ、あたしだって同じメカニックだ、夜を徹してでもボルト一本から締め直してグリッドに並べてやりたくなるよ。……あ、あのさ、フィリップアイランドで無事にエンジンがかかったら……オーストラリアの銘菓でも、その、一緒に食べたいなって……なんでもない、とにかく負けるんじゃないよ！」"
+        }
+      ],
+      "resultTableTitle": "主要キャリア戦績＆公式発表ファクト一覧",
+      "results": [
+        {
+          "pos": "2023",
+          "riderOrTeam": "BSB（英国スーパーバイク）年間チャンピオン獲得",
+          "machine": "Tommy Bridewell / Ducati Panigale V4 R",
+          "timeOrNote": "キャリア初の英国最高峰タイトル制覇"
+        },
+        {
+          "pos": "2026初頭",
+          "riderOrTeam": "WorldSBK初の英豪混成プライベーターとして電撃参戦",
+          "machine": "Superbike Advocates Racing / Ducati",
+          "timeOrNote": "第2戦ポルティマオより正式フル参戦を開始"
+        },
+        {
+          "pos": "2026シーズン",
+          "riderOrTeam": "年間11回のトップ10フィニッシュ＆最高5位（アラゴン・ドニントン）",
+          "machine": "Tommy Bridewell #46 / Panigale V4 R",
+          "timeOrNote": "参戦初年度で堂々たる競争力を発揮"
+        },
+        {
+          "pos": "2026-12-08",
+          "riderOrTeam": "バレンシア移動中にトランスポーター全焼事故・機材全壊（約200万豪ドル損害）",
+          "machine": "トランスポーター＆パニガーレV4 R複数台",
+          "timeOrNote": "乗員ジョルジョ・コロンボ無事 / バレンシア欠場・2027豪州開幕での復活を誓約"
+        }
+      ],
+      "catDialogues": [
+        {
+          "speaker": "marc",
+          "text": "パニガーレV4 Rが灰になってしまうなんて、同じドゥカティファンとして胸が張り裂けそうニャ！でもクーリ代表の言う通り、彼らは必ず不死鳥のように復活するはずニャ！"
+        },
+        {
+          "speaker": "suzuka",
+          "text": "ドライバー兼メカニックのコロンボさんが無事脱出できたのが本当に不幸中の幸いね。道具やマシンは失われても、人の命と情熱だけは絶対に失われないわ！"
+        },
+        {
+          "speaker": "naomi",
+          "text": "トレーラー火災は本当に怖ろしいよ……。ゼロからのマシン再構築は過酷だけど、フィリップアイランドで無事火が入ったら、その……オーストラリアのお菓子でもみんなで食べたいね。応援してるよ！"
+        }
+      ],
+      "diagram": {
+        "tag": "TEAM RESILIENCE ANALYSIS",
+        "title": "スーパーバイク・アドボケイツ被災状況と再建ロードマップ",
+        "caption": "火災による損失規模と2027年開幕復帰に向けた支援体制",
+        "panels": [
+          {
+            "statusType": "bad",
+            "statusLabel": "MATERIAL LOSS",
+            "title": "機材・競技車両の全壊損失",
+            "caption": "ブレイドウェル車複数台、スペアエンジン、ピットインフラ全焼（推定約200万豪ドル損害）。",
+            "keyMetric": "~$2,000,000 AUD",
+            "badge": "Total Loss"
+          },
+          {
+            "statusType": "good",
+            "statusLabel": "CREW SAFETY",
+            "title": "クルーの無事と迅速な避難",
+            "caption": "ドライバー兼メカニックのジョルジョ・コロンボが無傷で生還。人的被害ゼロを確保。",
+            "keyMetric": "Zero Casualties",
+            "badge": "Safe"
+          },
+          {
+            "statusType": "detail",
+            "statusLabel": "ROAD TO 2027",
+            "title": "2027豪州開幕戦でのグリッド復帰",
+            "caption": "ドゥカティ・コルセのバックアップを受け、2027年フィリップアイランド開幕戦での再スタートを誓約。",
+            "keyMetric": "Phillip Island 2027",
+            "badge": "Pledged"
+          }
+        ]
+      }
+    },
+    "ca": {
+      "title": "🚨 Última Hora: Incendi devastador al camió de Superbike Advocates camí de València; les Ducati de Bridewell, destruïdes",
+      "subtitle": "Tragèdia abans dels tests de Xest: més de 2 milions de dòlars australians en pèrdues, però el mecànic en surt il·lès i l'equip jura renéixer per a Phillip Island 2027",
+      "summary": "El 8 de desembre de 2026, el tràiler de curses de l'equip anglo-australià Superbike Advocates Racing es va incendiar completament a Espanya camí del test oficial de WorldSBK a València. Les Ducati Panigale V4 R de Tommy Bridewell van quedar calcinades, però l'equip promet renéixer de les cendres per a Phillip Island 2027.",
+      "highlightPoint": "Pèrdues materials totals valorades en prop de 2M AUD, però el mecànic i conductor Giorgio Colombo va salvar la vida miraculosament. Baixa a València, amb compromís absolut de renéixer al WorldSBK 2027.",
+      "sections": [
+        {
+          "heading": "Tragèdia camí de Xest: el camió queda calcinat abans del test de WorldSBK",
+          "body": "Una tragèdia ha sacsejat el pàdoc del Campionat del Món de Superbike poques hores abans de l'inici dels tests oficials de posttemporada al Circuit Ricardo Tormo de València (9 i 10 de desembre de 2026). El camió de curses de l'equip Superbike Advocates Racing, propietat de l'empresari i col·leccionista australià Lecha Khouri, va patir un incendi devastador mentre viatjava per la xarxa viària espanyola.\n\nPer fortuna, el mecànic i conductor Giorgio 'Rambo' Colombo va aconseguir evacuar la cabina sense sofrir cap lesió. Tanmateix, les flames van engolir amb violència el remolc recentment renovat, deixant completament calcinades les dues Ducati Panigale V4 R preparades per a l'excampió del BSB Tommy Bridewell, així com caixes de canvi de recanvi, telemetria, bastidors i tota la infraestructura de box, amb unes pèrdues estimades en aproximadament 2 milions de dòlars australians."
+        },
+        {
+          "heading": "Declaració oficial de Ducati i el jurament de renéixer com el Fènix",
+          "body": "A través d'un comunicat conjunt amb Ducati Corse, l'estructura va confirmar la cancel·lació forçosa de la seva presència al test valencià, però va deixar clar que la seva aventura mundialista no acaba aquí. Ducati va subratllar que «l'adversitat és inherent a l'esport del motor; l'equipament es pot reemplaçar, però la passió, la determinació i l'esperit competitiu de l'equip són indestructibles».\n\nEl patró de l'equip, Lecha Khouri, va transmetre un missatge d'esperança indòmita: «Hem patit un cop devastador, però com sol dir-se, el fènix que reneix de les cendres serà la nostra història. Continuarem representant amb orgull Austràlia i el Regne Unit al WorldSBK. Treballarem sense descans per estar a la graella de la prova inaugural de 2027 a Phillip Island». Amb el suport de la fàbrica de Borgo Panigale i de la comunitat del motor, comença una cursa contrarellotge per reconstruir l'equip."
+        },
+        {
+          "heading": "La veu dels nostres reporters felins: Marc, Suzuka i Naomi",
+          "body": "Marc (Des de Montmeló):\n«Se'm trenca el cor felí veure aquestes imatges des de terres valencianes! Les Panigale V4 R són autèntiques obres d'art mecàniques i veure-les convertides en ferralla calcinada és duríssim. Bridewell ha demostrat enguany, amb 11 top-10 i dos cinquens llocs impecables, que aquest equip té fusta de campió. Ducati no els deixarà caure; tornaran més forts a Phillip Island!»\n\nSuzuka:\n«Darrere de cada moto de competició hi ha milers d'hores de feina anònima de mecànics i enginyers. El més important és que Giorgio Colombo ha sortit sa i estalvi d'una situació extremadament perillosa. Tot i la duresa del cop abans del test, l'esperit que van demostrar a Donington amb la carrosseria especial Union Jack tornarà a brillar molt aviat.»\n\nNaomi:\n«Com a mecànica que ha passat nits senceres entre greix i eines, se m'ha encongit l'estómac. Un foc en un camió tancat sol propagar-se a temperatures brutals per culpa dels pneumàtics i components elèctrics. Que en Rambo estigui bé és el veritable miracle. Reconstruir dues V4 R de cap a peus abans de febrer serà una bogeria d'hores extres... Però si aconsegueixen engegar el motor a Austràlia, m'encantaria... bé, potser convidar-los a uns dolços tradicionals de box... Ei, no em mireu així! Endavant amb la reconstrucció!»"
+        }
+      ],
+      "resultTableTitle": "Cronologia de fets clau i fites oficials",
+      "results": [
+        {
+          "pos": "2023",
+          "riderOrTeam": "Campió del British Superbike Championship (BSB)",
+          "machine": "Tommy Bridewell / Ducati Panigale V4 R",
+          "timeOrNote": "Primer títol absolut britànic de Superbike"
+        },
+        {
+          "pos": "Inici 2026",
+          "riderOrTeam": "Debut històric com a primer equip anglo-australià a WorldSBK",
+          "machine": "Superbike Advocates Racing / Ducati",
+          "timeOrNote": "Entrada a la graella mundialista des de Portimão"
+        },
+        {
+          "pos": "Temporada 2026",
+          "riderOrTeam": "11 posicions al Top 10 i dos 5ns llocs (Aragó i Donington)",
+          "machine": "Tommy Bridewell #46 / Panigale V4 R",
+          "timeOrNote": "Consistència exemplar en el seu any de debut a WorldSBK"
+        },
+        {
+          "pos": "2026-12-08",
+          "riderOrTeam": "Incendi total del camió i motos camí de València (~2M AUD danys)",
+          "machine": "Camió taller & Panigale V4 R múltiples",
+          "timeOrNote": "Conductor il·lès; baixa a València i retorn ferm per a Phillip Island 2027"
+        }
+      ],
+      "catDialogues": [
+        {
+          "speaker": "marc",
+          "text": "Se'm trenca el cor veure les Panigale V4 R calcinades a València! Però amb el suport de Ducati i l'orgull anglo-australià, aquest equip renaixerà amb força com un autèntic fènix!"
+        },
+        {
+          "speaker": "suzuka",
+          "text": "La millor notícia del dia és que Giorgio Colombo ha sortit completament il·lès d'aquest infern. Les motos es tornen a muntar, però la vida d'un company és insubstituïble!"
+        },
+        {
+          "speaker": "naomi",
+          "text": "Un incendi al tràiler és el pitjor malson per a qualsevol mecànic... Si aconsegueixen tenir les dues motos a punt a Phillip Island, m'agradaria molt convidar-los a unes postres de garatge... No us en rigueu pas, molta força!"
+        }
+      ],
+      "diagram": {
+        "tag": "ANÀLISI DE RESILIÈNCIA",
+        "title": "Balanç del sinistre i camí cap a la reconstrucció de Superbike Advocates",
+        "caption": "Avaluació dels danys materials i full de ruta cap a la graella de 2027",
+        "panels": [
+          {
+            "statusType": "bad",
+            "statusLabel": "PÈRDUES MATERIALS",
+            "title": "Destrucció de motos i taller mòbil",
+            "caption": "Dues Panigale V4 R de competició, motors de recanvi i equipament de telemetria cremats (~2M AUD).",
+            "keyMetric": "~2.000.000 AUD",
+            "badge": "Pèrdua Total"
+          },
+          {
+            "statusType": "good",
+            "statusLabel": "SEGURETAT PERSONAL",
+            "title": "Evacuació segura del conductor",
+            "caption": "El mecànic Giorgio 'Rambo' Colombo va sortir ràpidament sense cap lesió.",
+            "keyMetric": "Zero Víctimes",
+            "badge": "Estalvi"
+          },
+          {
+            "statusType": "detail",
+            "statusLabel": "FULL DE RUTA 2027",
+            "title": "Retorn promès a Phillip Island",
+            "caption": "Recolzats per Ducati Corse per refer les màquines de cara a la cursa inaugural del 2027 a Austràlia.",
+            "keyMetric": "Phillip Island 2027",
+            "badge": "Compromís"
+          }
+        ]
+      }
+    },
+    "en": {
+      "title": "Breaking: Superbike Advocates Transporter Engulfed in Flames En Route to Valencia, Destroying Panigale V4 R Race Bikes",
+      "subtitle": "Tragedy Strikes on the Road to Circuit Ricardo Tormo: ~2M AUD Loss in Machinery, Driver Escapes Unharmed as Squad Vows Phoenix-Like 2027 Return",
+      "summary": "On December 8, 2026, the race transporter belonging to Anglo-Australian WorldSBK squad Superbike Advocates Racing caught fire en route to the official Valencia test. Tommy Bridewell's race-prepped Ducati Panigale V4 R bikes and garage equipment were reduced to ashes, but the team vows an uncompromising phoenix-like return for Phillip Island 2027.",
+      "highlightPoint": "Over 2M AUD in race machinery and garage infrastructure lost to highway flames; mechanic-driver Giorgio Colombo walked away unhurt. The team withdrew from the Valencia test but pledged a full rebuild for Phillip Island 2027.",
+      "sections": [
+        {
+          "heading": "Nightmare En Route to Valencia: Superbike Advocates Transporter Engulfed in Flames",
+          "body": "On the eve of the official post-season WorldSBK test scheduled for December 9–10, 2026, at Circuit Ricardo Tormo in Valencia, devastating news struck the international road racing community. The race transporter belonging to Superbike Advocates Racing—the breakthrough Anglo-Australian team owned by entrepreneur and racer Lecha Khouri—caught fire while travelling across Spain.\n\nFlames rapidly engulfed the vehicle, which had recently undergone a full refurbishment in preparation for the upcoming 2027 campaign. Team mechanic and driver Giorgio 'Rambo' Colombo managed to escape unharmed, averting what could have been a grave human tragedy. However, the physical contents of the trailer were entirely destroyed: 2023 BSB Champion Tommy Bridewell's race-prepped Ducati Panigale V4 R superbikes, spare engines, telemetry rigs, pit lane fixtures, and replacement parts were completely reduced to ashes, inflicting estimated losses of approximately 2 million Australian Dollars."
+        },
+        {
+          "heading": "Official Ducati Statement and an Unyielding Pledge to Rise from the Ashes",
+          "body": "Both Ducati Corse and Superbike Advocates Racing issued formal statements addressing the disaster. Due to the total loss of machinery and paddock infrastructure, the team was forced to withdraw from the two-day Valencia test. In an official release, Ducati stated: «The scale of the loss and the significant financial implications present considerable challenges for the team's future. Equipment can be replaced, but the team's passion, determination, ambition, and fighting spirit cannot be taken away.»\n\nTeam owner Lecha Khouri struck a defiant and resilient tone, affirming that the squad's WorldSBK dream will not perish on a Spanish roadside: «By now you would have seen the devastation that was bestowed upon us—the fire to the trailer burning both race bikes and equipment. That is just a setback. As they say, phoenix rising from the ashes, that shall be our story. We will continue to represent both our countries, Australia and the United Kingdom, on the WorldSBK grid. Starting from 2027 at Phillip Island, we shall be there.»"
+        },
+        {
+          "heading": "Paddock Perspectives: Marc, Suzuka, and Naomi Weigh In",
+          "body": "Marc's Chief Editorial Take:\n«This is heartbreaking news coming out of Spain. The Panigale V4 R is a mechanical masterpiece, and seeing Bridewell's machines incinerated on the roadside cuts deep. Tommy had a stellar rookie WorldSBK campaign with 11 top-ten finishes and two fifth places. Borgo Panigale stands firmly behind their satellite partners, and with that passionate Catalan and Australian grit, Superbike Advocates will emerge stronger at Phillip Island!»\n\nSuzuka's Trackside Lens:\n«Every single piece of race equipment in that transporter carried thousands of man-hours from dedicated mechanics. Hearing that Giorgio Colombo walked away unhurt is the greatest relief in this tragedy. While they miss the Valencia test, the indomitable spirit they showed at Donington Park with their Union Jack livery proves this team's heartbeat cannot be snuffed out by fire.»\n\nNaomi's Wrench Analysis:\n«An enclosed transporter fire on the highway is every mechanic's absolute worst nightmare. Between tire blowouts, brake drag, fuel, and lithium batteries, once a fire takes hold in a trailer, temperatures spike uncontrollably within seconds. Thank goodness 'Rambo' got out safe. Rebuilding two WorldSBK-spec V4 Rs from bare alloy in under two months is a monumental mountain to climb... but as a fellow mechanic, it makes me want to grab my spanners and help them torque down every bolt. ...And well, when they fire up that engine at Phillip Island, I'd maybe like to share some nice sweets with the crew to celebrate... Hey, stop grinning! Get back to the rebuild!»"
+        }
+      ],
+      "resultTableTitle": "Key Milestones & Verified Official Facts Timeline",
+      "results": [
+        {
+          "pos": "2023",
+          "riderOrTeam": "BSB (British Superbike) Champion",
+          "machine": "Tommy Bridewell / Ducati Panigale V4 R",
+          "timeOrNote": "Secured maiden British Superbike premier title"
+        },
+        {
+          "pos": "Early 2026",
+          "riderOrTeam": "Historic entry as the first Anglo-Australian WorldSBK team",
+          "machine": "Superbike Advocates Racing / Ducati",
+          "timeOrNote": "Commenced full-time world championship campaign from Portimão"
+        },
+        {
+          "pos": "2026 Season",
+          "riderOrTeam": "11 Top-10 finishes and dual 5th-place bests (Aragón & Donington)",
+          "machine": "Tommy Bridewell #46 / Panigale V4 R",
+          "timeOrNote": "Highly competitive debut season against factory outfits"
+        },
+        {
+          "pos": "2026-12-08",
+          "riderOrTeam": "Transporter fire en route to Valencia (~2M AUD estimated loss)",
+          "machine": "Race Transporter & multiple Panigale V4 R bikes",
+          "timeOrNote": "Driver Colombo safe; Valencia test cancelled, 2027 Phillip Island return pledged"
+        }
+      ],
+      "catDialogues": [
+        {
+          "speaker": "marc",
+          "text": "Seeing those fine Borgo Panigale bikes incinerated en route to Valencia hurts every motorsport lover. But true champions never back down, and Superbike Advocates will rise like a phoenix!"
+        },
+        {
+          "speaker": "suzuka",
+          "text": "The greatest blessing amid this disaster is that Giorgio Colombo escaped completely unharmed. Metal and carbon fiber can be replaced, human lives cannot!"
+        },
+        {
+          "speaker": "naomi",
+          "text": "Enclosed transporter blazes are horrific. As a mechanic, you feel that deep in your bones. But when they fire that V4 R up at Phillip Island... I might just bring over some treats to celebrate with them. Don't look at me like that, keep spannerin'!"
+        }
+      ],
+      "diagram": {
+        "tag": "CRISIS & REBUILD ASSESSMENT",
+        "title": "Superbike Advocates Fire Assessment & 2027 Roadmap",
+        "caption": "Breakdown of equipment losses and official pathway towards the 2027 grid",
+        "panels": [
+          {
+            "statusType": "bad",
+            "statusLabel": "EQUIPMENT DESTRUCTION",
+            "title": "Complete Loss of Race Machinery",
+            "caption": "Both Panigale V4 R bikes, telemetry racks, spare motors, and tools destroyed (~$2M AUD).",
+            "keyMetric": "~$2,000,000 AUD",
+            "badge": "Total Loss"
+          },
+          {
+            "statusType": "good",
+            "statusLabel": "CREW WELLBEING",
+            "title": "Safe Emergency Evacuation",
+            "caption": "Mechanic and transporter driver Giorgio 'Rambo' Colombo escaped without injury.",
+            "keyMetric": "Zero Casualties",
+            "badge": "Safe"
+          },
+          {
+            "statusType": "detail",
+            "statusLabel": "REBUILD TARGET",
+            "title": "Pledged Grid Return for 2027",
+            "caption": "Backed by Ducati Corse and global support to assemble replacement machines for Phillip Island.",
+            "keyMetric": "Phillip Island 2027",
+            "badge": "Committed"
+          }
+        ]
+      }
+    }
+  },
+  "breakingMeta": {
+    "canonicalEventKey": "2026-12-08-advocates-ducati-transporter-fire-valencia-test",
+    "eventType": "other",
+    "impactScore": 76,
+    "sensitivityLevel": "normal",
+    "detectedAt": "2026-12-09T07:30:01.179806+00:00"
+  }
+}

@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "lastScoutedAt": "2026-12-08T22:23:13.224655+00:00",
+  "lastScoutedAt": "2026-12-09T07:39:09.310343+00:00",
   "dailyPublishedCount": {
     "2026-11-28": 1,
     "2026-11-29": 2,
@@ -10,9 +10,33 @@
     "2026-12-05": 2,
     "2026-12-06": 1,
     "2026-12-07": 1,
-    "2026-12-08": 2
+    "2026-12-08": 2,
+    "2026-12-09": 1
   },
   "events": [
+    {
+      "canonicalEventKey": "2026-12-08-advocates-ducati-transporter-fire-valencia-test",
+      "eventType": "other",
+      "primaryEntities": [
+        "Superbike Advocates Racing",
+        "Ducati",
+        "Tommy Bridewell",
+        "Lecha Khouri",
+        "WorldSBK"
+      ],
+      "headlineJa": "【WorldSBK悲劇】スーパーバイク・アドボケイツのトランスポーターが炎上全焼！ブレイドウェルのパニガーレV4 R全壊もチームは不屈の再建を誓う",
+      "headlineEn": "WorldSBK Drama: Superbike Advocates Transporter Engulfed in Flames En Route to Valencia, Destroying Panigale V4 R Race Bikes",
+      "impactScore": 76,
+      "sensitivityLevel": "normal",
+      "status": "published",
+      "firstDetectedAt": "2026-12-09T07:30:01.179806+00:00",
+      "publishedAt": "2026-12-09",
+      "articleId": "2026-12-09-breaking-superbike-advocates-ducati-transporter-fire-valencia-te",
+      "sourceUrls": [
+        "https://www.ducati.com",
+        "https://www.worldsbk.com"
+      ]
+    },
     {
       "canonicalEventKey": "2026-12-08-jrr-mfj-2027-all-japan-suzuka-8hours-test-schedule",
       "eventType": "circuit_major",
