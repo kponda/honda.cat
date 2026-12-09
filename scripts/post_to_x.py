@@ -482,14 +482,14 @@ def build_fallback_tweet(article_data: dict[str, Any]) -> str:
     if not primary_tag.startswith("#"):
         primary_tag = f"#{primary_tag}"
     # Avoid duplicate tags
-    custom_tag = primary_tag if primary_tag not in ["#honda_cat", "#honda"] else "#モータースポーツ"
+    custom_tag = primary_tag if primary_tag.lower() not in ["#hondacat", "#honda_cat", "#honda"] else "#モータースポーツ"
 
     if is_breaking:
         if sensitivity == "tribute_respectful" and featured_cat == "marc":
             return (
                 f"🚨【電撃速報】マルク編集長ニャ🐾\n"
                 f"【{clean_title}】深い敬意と感謝を込めて、公式発表の事実と軌跡を速報記事にまとめたニャ🏁\n"
-                f"#honda_cat {custom_tag}\n"
+                f"#HondaCat {custom_tag}\n"
                 f"{url}"
             )
         rw_label = next((str(t).lstrip("#") for t in tags if "8耐" in str(t)), "現地速報")
@@ -498,21 +498,21 @@ def build_fallback_tweet(article_data: dict[str, Any]) -> str:
             return (
                 f"{prefix}マルク編集長ニャ！🐾\n"
                 f"【{clean_title}】公式発表が入ったニャ！今すぐ事実関係をチェックするニャ🏁\n"
-                f"#honda_cat {custom_tag}\n"
+                f"#HondaCat {custom_tag}\n"
                 f"{url}"
             )
         elif featured_cat == "suzuka":
             return (
                 f"{prefix}特派員スズカです！📸\n"
                 f"【{clean_title}】公式発表の速報をお届けします！詳細はこちらです🏁\n"
-                f"#honda_cat {custom_tag}\n"
+                f"#HondaCat {custom_tag}\n"
                 f"{url}"
             )
         else:
             return (
                 f"{prefix}現場のナオミよ🔧\n"
                 f"【{clean_title}】見逃せない公式発表よ、きっちり読んでおきなさいよね！\n"
-                f"#honda_cat {custom_tag}\n"
+                f"#HondaCat {custom_tag}\n"
                 f"{url}"
             )
 
@@ -520,21 +520,21 @@ def build_fallback_tweet(article_data: dict[str, Any]) -> str:
         body = (
             f"アミーゴ！マルク編集長ニャ！🐾\n"
             f"【{clean_title}】を公開したニャ！極限バトルとスーパーセーブの神髄を今すぐチェックするニャ🏁\n"
-            f"#honda_cat {custom_tag}\n"
+            f"#HondaCat {custom_tag}\n"
             f"{url}"
         )
     elif featured_cat == "suzuka":
         body = (
             f"パドック特派員スズカです！📸✨\n"
             f"【{clean_title}】をアップしました！現場の熱気と激しい走りをバッチリ激写＆レポートですよ🏁\n"
-            f"#honda_cat {custom_tag}\n"
+            f"#HondaCat {custom_tag}\n"
             f"{url}"
         )
     else:  # naomi
         body = (
             f"ったく…メカニックのナオミよ🔧\n"
             f"【{clean_title}】を書いたわ。タイム削る前にまずきっちり整備しなさいよね！…べ、別にあんたの心配じゃないわよ。\n"
-            f"#honda_cat {custom_tag}\n"
+            f"#HondaCat {custom_tag}\n"
             f"{url}"
         )
 
@@ -589,7 +589,7 @@ def build_gemini_tweet(article_data: dict[str, Any]) -> str | None:
         "1. 出力はツイート本文（プレーンテキスト）のみを出力してください。引用符やマークダウン装飾、挨拶の前置きは不要です。\n"
         "2. URLはシステム側で末尾に付加するため、**出力内にURLは含めないでください**。\n"
         "3. 本文＋ハッシュタグ全体で【全角80文字〜105文字以内】に必ず収めてください（厳格）。140文字制限を絶対に超過しないこと。\n"
-        "4. 末尾には #honda_cat と、もう1つ関連ハッシュタグを含めてください。\n"
+        "4. 末尾には #HondaCat と、もう1つ関連ハッシュタグを含めてください。\n"
         "5. 言語は日本語のみです。\n"
         f"{breaking_rule}"
     )
@@ -599,7 +599,7 @@ def build_gemini_tweet(article_data: dict[str, Any]) -> str | None:
         f"■ 記事タイトル: {title}\n"
         f"■ カテゴリ: {category}\n"
         f"■ 概要: {summary[:150]}\n"
-        f"■ 推奨タグ候補: #honda_cat {tag_str}\n"
+        f"■ 推奨タグ候補: #HondaCat {tag_str}\n"
     )
 
     try:
