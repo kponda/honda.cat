@@ -1,0 +1,103 @@
+name: "🐾 Scheduled Standalone X Posts"
+
+on:
+  schedule:
+    # Check hourly at :05; short-circuits at zero cost unless a pending post is due.
+    - cron: "5 * * * *"
+
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (preview due/target post without posting or writing state)"
+        required: false
+        default: false
+        type: boolean
+      post_id:
+        description: "Optional specific post ID from src/data/x_scheduled_posts.json"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: "honda-cat-x-scheduled"
+  cancel-in-progress: false
+
+jobs:
+  publish-scheduled-x:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Check Due Scheduled X Posts (Zero-Cost Guard)
+        id: check_due
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && { [ -n "${{ inputs.post_id }}" ] || [ "${{ inputs.dry_run }}" = "true" ]; }; then
+            echo "has_due=true" >> $GITHUB_OUTPUT
+            echo "🔧 Manual dispatch with target/dry_run: proceeding."
+            exit 0
+          fi
+          STATUS=$(python3 scripts/post_scheduled_x.py --check-due)
+          echo "$STATUS"
+          if [[ "$STATUS" == DUE=* ]]; then
+            echo "has_due=true" >> $GITHUB_OUTPUT
+          else
+            echo "has_due=false" >> $GITHUB_OUTPUT
+            echo "⏭️ No due scheduled X posts right now; skipping."
+          fi
+
+      - name: Set up Python 3.12
+        if: steps.check_due.outputs.has_due == 'true'
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        if: steps.check_due.outputs.has_due == 'true'
+        run: pip install -r scripts/requirements.txt
+
+      - name: Validate Scheduled X Queue
+        if: steps.check_due.outputs.has_due == 'true'
+        run: python3 scripts/post_scheduled_x.py --validate
+
+      - name: Publish Due Scheduled X Post(s)
+        if: steps.check_due.outputs.has_due == 'true'
+        env:
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+        run: |
+          ARGS=()
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            ARGS+=(--dry-run)
+          fi
+          if [ -n "${{ inputs.post_id }}" ]; then
+            ARGS+=(--id "${{ inputs.post_id }}")
+          fi
+          python3 scripts/post_scheduled_x.py "${ARGS[@]}"
+
+      - name: Commit & Push Updated Scheduled Posts State
+        if: steps.check_due.outputs.has_due == 'true' && inputs.dry_run != true
+        run: |
+          git config user.name "honda-cat-editorial-bot"
+          git config user.email "bot@honda.cat"
+          git add src/data/x_scheduled_posts.json
+          if git diff --staged --quiet; then
+            echo "🐾 No changes to x_scheduled_posts.json."
+          else
+            git commit -m "chore(x): mark scheduled post(s) as posted [skip ci]"
+            for i in 1 2 3; do
+              git push && break
+              echo "⚠️ Push conflict on attempt $i; rebasing onto latest origin/main..."
+              git pull --rebase origin main
+              sleep 2
+            done
+          fi

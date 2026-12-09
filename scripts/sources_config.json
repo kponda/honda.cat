@@ -26,7 +26,9 @@
       "matchDates": ["2026-12-12", "2026-12-13"],
       "matchKeywords": ["SuperドリームSunday", "8時間耐久", "8耐", "ドリームSunday"],
       "xHandles": ["HSR_KYUSHU", "J_TRIP_stand"],
+      "priorityHashtags": ["#HSR8耐"],
       "xSearchQueries": [
+        "#HSR8耐",
         "HSR8耐",
         "HSR九州 8時間耐久",
         "HSR九州 ミニバイク8時間耐久",

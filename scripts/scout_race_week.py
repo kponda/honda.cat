@@ -470,40 +470,46 @@ def collect_race_week_signals(
         except Exception as exc:
             print(f"   ⚠️ Event page fetch skipped for {page_url}: {exc}")
 
-    # 3. X timelines + Yahoo! Realtime Search
+    # 3. X timelines + Yahoo! Realtime Search (prioritizing #HSR8耐 and other priorityHashtags)
     active_from = dt.date.fromisoformat(str(spotlight["activeFrom"])[:10])
     cutoff_date = active_from - dt.timedelta(days=7)
+    priority_tags = [
+        str(h).lstrip("#").lower()
+        for h in (spotlight.get("priorityHashtags") or [spotlight.get("shortTagJa") or ""])
+        if str(h).strip()
+    ]
 
     candidate_ids: list[str] = []
     seen_cand_ids: set[str] = set()
+
+    def _push_candidate(sid_raw: Any) -> None:
+        sid = str(sid_raw or "").strip()
+        if sid and sid not in seen_tweets and sid not in seen_cand_ids:
+            seen_cand_ids.add(sid)
+            candidate_ids.append(sid)
+
+    for query in spotlight.get("xSearchQueries") or []:
+        is_priority_q = any(pt in query.lower() for pt in priority_tags)
+        max_hits = 25 if is_priority_q else 12
+        try:
+            hits_all = _search_yahoo_realtime_all(query, max_entries=max_hits)
+            hits_img = x_photo_finder._search_yahoo_realtime(query, max_entries=max_hits) if (is_priority_q or not hits_all) else []
+            for h in hits_all + hits_img:
+                _push_candidate(h.get("id") or h.get("status_id"))
+        except Exception as exc:
+            print(f"   ⚠️ Yahoo realtime skipped for `{query}`: {exc}")
 
     for handle in spotlight.get("xHandles") or []:
         try:
             timeline = x_photo_finder.fetch_syndication_timeline(handle)
             for tw in timeline[:8]:
-                sid = str(tw.get("id") or "").strip()
-                if sid and sid not in seen_tweets and sid not in seen_cand_ids:
-                    seen_cand_ids.add(sid)
-                    candidate_ids.append(sid)
+                _push_candidate(tw.get("id"))
         except Exception as exc:
             print(f"   ⚠️ X timeline skipped for @{handle}: {exc}")
 
-    for query in spotlight.get("xSearchQueries") or []:
-        try:
-            hits = _search_yahoo_realtime_all(query, max_entries=12)
-            if not hits:
-                hits = x_photo_finder._search_yahoo_realtime(query, max_entries=12)
-            for h in hits:
-                sid = str(h.get("id") or h.get("status_id") or "").strip()
-                if sid and sid not in seen_tweets and sid not in seen_cand_ids:
-                    seen_cand_ids.add(sid)
-                    candidate_ids.append(sid)
-        except Exception as exc:
-            print(f"   ⚠️ Yahoo realtime skipped for `{query}`: {exc}")
-
     verified_tweets: list[dict[str, Any]] = []
     inspected_tweet_ids: list[str] = []
-    for sid in candidate_ids[:24]:
+    for sid in candidate_ids[:36]:
         inspected_tweet_ids.append(sid)
         tw = verify_race_week_tweet(sid)
         if not tw:
@@ -516,10 +522,17 @@ def collect_race_week_signals(
             pass
         if not _is_tweet_relevant_to_spotlight(tw, spotlight):
             continue
+        raw_low = str(tw.get("rawText") or "").lower()
+        tw["matchesPriorityHashtag"] = any(pt in raw_low for pt in priority_tags)
         verified_tweets.append(tw)
 
     verified_tweets.sort(
-        key=lambda t: (1 if t.get("mediaUrls") else 0, t.get("publishedDate", ""), t.get("likesCount", 0)),
+        key=lambda t: (
+            1 if t.get("matchesPriorityHashtag") else 0,
+            1 if t.get("mediaUrls") else 0,
+            t.get("publishedDate", ""),
+            t.get("likesCount", 0),
+        ),
         reverse=True,
     )
 
@@ -587,11 +600,13 @@ def triage_race_week_update(
         else ""
     )
 
+    priority_hashtags_str = ", ".join(spotlight.get("priorityHashtags") or [f"#{spotlight.get('shortTagJa', 'HSR8耐')}"])
     prompt = (
         f"Today's date is {today_str} (JST). Current Race-Week Phase: `{phase}`.\n"
         f"Target Spotlight Event: {spotlight['titleJa']} ({spotlight['titleEn']})\n"
         f"Circuit: {spotlight['circuitJa']}\n"
-        f"Qualifying Date: {spotlight.get('qualifyingDate')} | Race Date: {spotlight.get('raceDate')}\n\n"
+        f"Qualifying Date: {spotlight.get('qualifyingDate')} | Race Date: {spotlight.get('raceDate')}\n"
+        f"Priority Monitored Hashtags: {priority_hashtags_str}\n\n"
         f"{hint_block}"
         "You are the Race-Week Live Desk Chief for `honda.cat`.\n"
         "Decide whether the newly collected official timing PDFs, official web changes, and/or real-time X posts warrant publishing a new race-week article right now.\n\n"
@@ -600,7 +615,7 @@ def triage_race_week_update(
         "   - `final_results_flash` + `featuredCat: 'suzuka'` if `final_overall` or `final_class` is present.\n"
         "   - `race_progress_flash` + `featuredCat: 'naomi'` if `interim_hourly` (1時間〜7時間経過) is present.\n"
         "   - `qualifying_flash` + `featuredCat: 'suzuka'` if `qualifying` or `practice` is present.\n"
-        "2. SNS / PRE-RACE / PADDOCK UPDATES (NO NEW PDFs): Set `shouldPublish: true` ONLY if the new X posts or official web updates contain genuinely new, concrete race-week news (e.g., team entry/machine prep announcements, sponsor booth info, weather/track conditions, live paddock reports, qualifying/race action) NOT already covered in `ALREADY PUBLISHED UPDATES`. Avoid trivial filler or duplicate angles. Pick `pre_race_buzz` or `paddock_sns_flash` and `featuredCat: 'naomi'` (or `'suzuka'` for circuit overview).\n"
+        f"2. SNS / PRE-RACE / PADDOCK UPDATES (NO NEW PDFs): Actively prioritize entrant, team, and paddock posts carrying {priority_hashtags_str} (`matchesPriorityHashtag: true`). Set `shouldPublish: true` ONLY if the new X posts or official web updates contain genuinely new, concrete race-week news (e.g., team entry/machine prep announcements, sponsor booth info, weather/track conditions, live paddock reports, qualifying/race action) NOT already covered in `ALREADY PUBLISHED UPDATES`. Avoid trivial filler or duplicate angles. Pick `pre_race_buzz` or `paddock_sns_flash` and `featuredCat: 'naomi'` (or `'suzuka'` for circuit overview).\n"
         "3. ZERO HALLUCINATION: Use ONLY facts confirmed in the PDF transcriptions, official pages, verified X posts, or Google Search official results. Cite exact `selectedTweetIds` from `VERIFIED NEW X POSTS`.\n"
         f"4. UNIQUE KEY: `updateKey` must be descriptive kebab-case (e.g. `{today_str}-hsr8h-qualifying-flash`) and NOT match any existing key in `ALREADY PUBLISHED UPDATES`.\n\n"
         f"ALREADY PUBLISHED UPDATES (STATE):\n{json.dumps(published_updates, ensure_ascii=False, indent=2)}\n\n"
