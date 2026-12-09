@@ -69,6 +69,16 @@ def _fetch_url_bytes(url: str, timeout: int = 12) -> tuple[str, str, bytes]:
     safe_query = urllib.parse.quote(urllib.parse.unquote(parsed.query), safe="=&/:@!$'()*+,;-._~?")
     safe_url = urllib.parse.urlunsplit((parsed.scheme, parsed.netloc, safe_path, safe_query, ""))
 
+    try:
+        import requests  # type: ignore
+
+        resp = requests.get(safe_url, headers={"User-Agent": USER_AGENT}, timeout=timeout)
+        resp.raise_for_status()
+        ctype = (resp.headers.get("Content-Type") or "").lower()
+        return resp.url, ctype, resp.content
+    except ImportError:
+        pass
+
     req = urllib.request.Request(safe_url, headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         final_u = resp.geturl()
@@ -419,6 +429,130 @@ def _parse_ms_event_blocks(
         summaries.append(f"■ 公式リザルト掲載イベント: {heading_text}\n" + "\n".join(link_lines))
 
     return summaries, pdf_items
+
+
+def classify_ms_event_session(label: str, url: str = "") -> str:
+    """Classify an ms-event.net PDF link into a race-week session type."""
+    low_lbl = (label or "").lower().strip()
+    fname = url.split("/")[-1].lower() if url else ""
+    combined = f"{low_lbl} {fname}"
+
+    if any(
+        skip in combined
+        for skip in [
+            "schedule",
+            "スケジュール",
+            "規則",
+            "プログラム",
+            "program",
+            "エントリー",
+            "entry",
+            "hason",
+            "装具",
+            "lapchart",
+            "laptimechart",
+        ]
+    ):
+        return "ignore"
+
+    if any(w in combined for w in ["決勝", "ファイナル", "_f.pdf", "final"]) or (
+        ("総合結果" in low_lbl or "総合正式" in low_lbl) and "予選" not in low_lbl
+    ):
+        if "クラス別" in low_lbl:
+            return "final_class"
+        return "final_overall"
+
+    if re.search(r"(?:^|[\s/・_])(?:\d+\s*時間(?:経過)?|途中経過)(?:$|[\s/・_])", low_lbl):
+        return "interim_hourly"
+
+    if any(q in combined for q in ["予選", "タイムアタック", "セミファイナル", "_q.pdf", "_g.pdf"]):
+        return "qualifying"
+
+    if any(p in low_lbl for p in ["フリー走行", "練習"]):
+        return "practice"
+
+    return "other"
+
+
+def fetch_ms_event_all_sessions(
+    result_url: str,
+    match_dates: list[str],
+    match_keywords: list[str],
+    timeout: int = 15,
+) -> list[dict[str, Any]]:
+    """Fetch all non-ignored session PDFs (practice, qualifying, hourly interim, finals) from ms-event.net."""
+    final_u, raw_html = _fetch_html(result_url, timeout=timeout)
+
+    date_vars = _build_date_variants(
+        match_dates[0] if match_dates else None,
+        match_dates[-1] if match_dates else None,
+    )
+    for ds in match_dates:
+        extra = _build_date_variants(ds, ds)
+        for k in date_vars:
+            date_vars[k] |= extra[k]
+
+    parts = re.split(
+        r'(<h1[^>]*class=[\"\'][^\"\']*sub_title[^\"\']*[\"\'][^>]*>.*?</h1>)',
+        raw_html,
+        flags=re.DOTALL | re.IGNORECASE,
+    )
+
+    sessions: list[dict[str, Any]] = []
+    seen_urls: set[str] = set()
+
+    for i in range(1, len(parts), 2):
+        h1_html = parts[i]
+        body_html = parts[i + 1] if i + 1 < len(parts) else ""
+        heading_text = _strip_html(h1_html, max_len=300)
+
+        date_hit = any(d in heading_text for d in date_vars["iso"] | date_vars["dot"] | date_vars["jp"])
+        kw_hit = any(k.lower() in heading_text.lower() for k in match_keywords) if match_keywords else False
+
+        if any(skip in heading_text for skip in ["クルマでEnjoy", "モトクロス", "エンデューロ", "スーパーモト"]) and not kw_hit:
+            continue
+
+        if date_vars["iso"]:
+            if not date_hit:
+                if not (kw_hit and any(y in heading_text for y in date_vars["years"])):
+                    continue
+                m_iso = re.search(r"20\d\d-\d\d-\d\d", heading_text)
+                if m_iso and m_iso.group(0) not in date_vars["iso"]:
+                    continue
+        elif not kw_hit:
+            continue
+
+        sec_chunks = re.split(r"(<h3[^>]*>.*?</h3>)", body_html, flags=re.DOTALL | re.IGNORECASE)
+        current_sec = "Result"
+        for ch in sec_chunks:
+            if ch.lower().startswith("<h3"):
+                current_sec = _strip_html(ch, max_len=100)
+                continue
+            links = re.findall(
+                r'<a[^>]+href=[\"\']([^\"\']+\.pdf[^\"\']*)[\"\'][^>]*>(.*?)</a>',
+                ch,
+                flags=re.DOTALL | re.IGNORECASE,
+            )
+            for href, ltxt in links:
+                full_u = urllib.parse.urljoin(final_u, html.unescape(href).strip())
+                if full_u in seen_urls:
+                    continue
+                lbl = _strip_html(ltxt, max_len=120) or full_u.split("/")[-1]
+                stype = classify_ms_event_session(lbl, full_u)
+                if stype == "ignore":
+                    continue
+                seen_urls.add(full_u)
+                sessions.append(
+                    {
+                        "blockHeading": heading_text,
+                        "section": current_sec,
+                        "label": lbl,
+                        "url": full_u,
+                        "sessionType": stype,
+                    }
+                )
+
+    return sessions
 
 
 def _parse_okayama_php_results(

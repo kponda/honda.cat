@@ -515,15 +515,20 @@ def check_online_results_for_event(ev: dict[str, Any], today_str: str) -> dict[s
 
 def extract_relevant_sources(prompt_context: str, all_sources: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Filter sources_config.json so only sources directly related to the target event(s) are passed to LLM."""
-    source_ctx = (
-        prompt_context.split("VERIFIED BREAKING BRIEF:", 1)[1]
-        if "VERIFIED BREAKING BRIEF:" in prompt_context
-        else prompt_context
-    )
+    if "VERIFIED BREAKING BRIEF:" in prompt_context:
+        source_ctx = prompt_context.split("VERIFIED BREAKING BRIEF:", 1)[1]
+    elif "VERIFIED RACE-WEEK BRIEF:" in prompt_context:
+        source_ctx = prompt_context.split("VERIFIED RACE-WEEK BRIEF:", 1)[1]
+    else:
+        source_ctx = prompt_context
     cleaned_ctx = re.sub(r"`?(?:featuredCat|category|articleType)\s*:\s*'[^']*'`?", "", source_ctx)
     cleaned_ctx = re.sub(r'"(?:category|previewArticleId|resultArticleId|scope)"\s*:\s*"[^"]*"', "", cleaned_ctx)
     lower_ctx = cleaned_ctx.lower()
     matched: list[dict[str, Any]] = []
+
+    is_hsr_only = "hsr" in lower_ctx and not any(
+        x in lower_ctx for x in ("鈴鹿", "suzuka", "ewc", "worldsbk", "wsbk", "superbike")
+    )
 
     for src in all_sources:
         sid = src.get("id", "").lower()
@@ -539,7 +544,7 @@ def extract_relevant_sources(prompt_context: str, all_sources: list[dict[str, An
                 matched.append(src)
             if any(c in lower_ctx for c in ["catalunya", "montmelo", "カタルーニャ", "モンメロ"]) and sid == "circuit-catalunya":
                 matched.append(src)
-        if any(w in lower_ctx for w in ["worldsbk", "wsbk", "sbk", "superbike", "worldssp", "wssp", "supersport", "worldwcr", "worldssp300", "ewc", "8hours", "8耐"]):
+        if not is_hsr_only and any(w in lower_ctx for w in ["worldsbk", "wsbk", "sbk", "superbike", "worldssp", "wssp", "supersport", "worldwcr", "worldssp300", "ewc", "8hours", "8耐"]):
             if sid == "worldsbk-official":
                 matched.append(src)
             if any(w in lower_ctx for w in ["8耐", "鈴鹿", "suzuka circuit", "suzuka 8", "suzuka-circuit"]) and sid == "suzuka-circuit":
@@ -600,11 +605,12 @@ def _build_x_search_params(
     relevant_sources: list[dict[str, Any]],
 ) -> tuple[list[str], list[str], list[str]]:
     """Build prioritized, round-robined X queries, handles, and relevance keywords from event metadata + sources."""
-    base_ctx = (
-        prompt_context.split("VERIFIED BREAKING BRIEF:", 1)[1]
-        if "VERIFIED BREAKING BRIEF:" in prompt_context
-        else prompt_context
-    )
+    if "VERIFIED BREAKING BRIEF:" in prompt_context:
+        base_ctx = prompt_context.split("VERIFIED BREAKING BRIEF:", 1)[1]
+    elif "VERIFIED RACE-WEEK BRIEF:" in prompt_context:
+        base_ctx = prompt_context.split("VERIFIED RACE-WEEK BRIEF:", 1)[1]
+    else:
+        base_ctx = prompt_context
     cleaned_ctx = re.sub(r"`?(?:featuredCat|category|articleType)\s*:\s*'[^']*'`?", "", base_ctx)
     lower_ctx = cleaned_ctx.lower()
 
@@ -2501,6 +2507,76 @@ def run_schedule_driven_mode(
         scout_breaking_news.mark_event_published(brief, article["id"], today_str)
         return 0
 
+    # 6.5 Race-Week High-Frequency Live Coverage Mode (`race_week`)
+    if mode == "race_week":
+        import scout_race_week  # noqa: E402
+
+        jst_today_str = (ref_date_override or scout_race_week.now_jst().date()).isoformat()
+        brief: dict[str, Any] | None = None
+        if brief_file:
+            brief_path = Path(brief_file)
+            if not brief_path.exists():
+                print(f"⏭️ [SKIP] Race-week brief file not found: {brief_path}")
+                return 0
+            brief = json.loads(brief_path.read_text(encoding="utf-8"))
+        else:
+            scout_res = scout_race_week.scout_once(
+                ref_date=ref_date_override or scout_race_week.now_jst().date(),
+                manual_hint=custom_topic,
+                dry_run=False,
+            )
+            brief = scout_res.get("selected")
+
+        if not brief:
+            print("⏭️ [SKIP] No new race-week update met the publish gate this run.")
+            return 0
+
+        update_type = str(brief.get("updateType") or "paddock_sns_flash")
+        breaking_meta = {
+            "canonicalEventKey": brief.get("updateKey", ""),
+            "eventType": f"race_week_{update_type}",
+            "impactScore": 85,
+            "sensitivityLevel": "normal",
+            "detectedAt": brief.get("detectedAt") or dt.datetime.now(dt.timezone.utc).isoformat(),
+        }
+
+        has_official_results = bool(brief.get("officialResultDossier"))
+        table_guidance = (
+            "3. Structured Table (`results`): Populate `locales.{ja,ca,en}.results` with the EXACT official classifications / provisional standings from `DIRECT OFFICIAL CIRCUIT RESULT PAGE DATA` (classes, bike numbers, rider/team names, machine models, lap counts, total times/gaps, best laps)."
+            if has_official_results
+            else "3. Structured Table (`results`): Because this is a live pre-race / paddock SNS dispatch prior to official timing sheet release, repurpose `locales.{ja,ca,en}.results` as a 4-column **Race-Week Key Schedule, Classes & Verified Paddock Highlights** table (using `pos`, `riderOrTeam`, `machine`, `timeOrNote`)."
+        )
+        official_results_section = (
+            f"\n\nDIRECT OFFICIAL CIRCUIT RESULT PAGE DATA:\n{brief['officialResultDossier']}"
+            if has_official_results
+            else ""
+        )
+        short_tag = str(brief.get("shortTagJa") or "HSR8耐")
+        sched_id = brief.get("scheduleEventId") or ""
+
+        prompt = (
+            f"Task: Create a Race-Week Live Update article (`articleType: 'breaking'`, "
+            f"`category: '{brief.get('category', 'kyushu')}'`, `featuredCat: '{brief.get('featuredCat', 'suzuka')}'`) "
+            "strictly grounded in the verified race-week brief below.\n\n"
+            "TONE MANDATE: Crisp, exciting, strictly factual live motorsport journalism in the assigned cat reporter's authentic voice.\n\n"
+            "RACE-WEEK AUTHORING REQUIREMENTS:\n"
+            f"1. Title & Summary: Lead with clear live-dispatch framing including `{short_tag}` (e.g., `【{short_tag} 速報】...` in `ja`, `🏁 {short_tag}: ...` in `ca`/`en`) stating ONLY confirmed official timing data and verified SNS/paddock facts.\n"
+            f"2. Schedule Link & Grounding: Set `scheduleEventIds` to `[\"{sched_id}\"]` (if non-empty), cite official URLs in `factCheck.sources`, and embed verified SNS dispatches from `verifiedSnsPosts` in `snsCitations`.\n"
+            f"{table_guidance}\n"
+            "4. Slug: Use a clean, unique descriptive English slug reflecting this specific update (e.g., `hsr-8h-2026-qualifying-flash`, `hsr-8h-2026-4h-progress`, `hsr-8h-2026-final-results-flash`, `hsr-8h-2026-pre-race-paddock-buzz`).\n\n"
+            f"VERIFIED RACE-WEEK BRIEF:\n{json.dumps(brief, ensure_ascii=False, indent=2)}"
+            f"{official_results_section}"
+        )
+
+        article = author_and_audit_article(
+            prompt,
+            jst_today_str,
+            image_backend=image_backend,
+            breaking_meta=breaking_meta,
+        )
+        scout_race_week.mark_update_published(brief, article["id"], jst_today_str)
+        return 0
+
     # 7. Manual Custom Dispatch (`workflow_dispatch`)
     prompt = custom_topic or "Create a strictly fact-verified motorsport or circuit maintenance article."
     author_and_audit_article(prompt, today_str, image_backend=image_backend)
@@ -2703,6 +2779,7 @@ OFFICIAL_ALLOWED_DOMAINS = [
     # Kyushu Circuits & Grassroots Endurance
     "autopolis.jp",
     "rms.co.jp",
+    "j-trip.co.jp",
     "tetsuuma.com",
     "brow-s.jp",
     "seesaa.net",
@@ -3105,6 +3182,7 @@ def main() -> int:
             "digest_wednesday",
             "maintenance",
             "breaking",
+            "race_week",
             "custom",
             "backfill",
         ],

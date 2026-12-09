@@ -473,6 +473,8 @@ def build_fallback_tweet(article_data: dict[str, Any]) -> str:
         clean_title = clean_title[:40] + "…"
 
     is_breaking = article_data.get("articleType") == "breaking"
+    event_type = str((article_data.get("breakingMeta") or {}).get("eventType") or "")
+    is_race_week = event_type.startswith("race_week_")
     sensitivity = (article_data.get("breakingMeta") or {}).get("sensitivityLevel", "normal")
 
     tags = article_data.get("tags", [])
@@ -490,7 +492,8 @@ def build_fallback_tweet(article_data: dict[str, Any]) -> str:
                 f"#honda_cat {custom_tag}\n"
                 f"{url}"
             )
-        prefix = "🚨【電撃速報】"
+        rw_label = next((str(t).lstrip("#") for t in tags if "8耐" in str(t)), "現地速報")
+        prefix = f"🏁【{rw_label} 速報】" if is_race_week else "🚨【電撃速報】"
         if featured_cat == "marc":
             return (
                 f"{prefix}マルク編集長ニャ！🐾\n"
@@ -560,13 +563,20 @@ def build_gemini_tweet(article_data: dict[str, Any]) -> str | None:
 
     breaking_rule = ""
     if article_type == "breaking":
-        breaking_rule = (
-            "6. この記事は【電撃速報（Breaking News）】です。冒頭に「🚨【電撃速報】」を付けて速報性を伝えてください。\n"
-        )
-        if sensitivity == "tribute_respectful":
-            breaking_rule += (
-                "7. 引退・勇退などの節目のニュースのため、キャラクターの口調は保ちつつも茶化さず、選手への深い敬意と感謝が伝わる真摯で落ち着いたトーンにしてください。\n"
+        event_type = str((article_data.get("breakingMeta") or {}).get("eventType") or "")
+        if event_type.startswith("race_week_"):
+            rw_label = next((str(t).lstrip("#") for t in tags if "8耐" in str(t)), "現地速報")
+            breaking_rule = (
+                f"6. この記事は【レースウィーク現地ライブ速報】です。冒頭に「🏁【{rw_label} 速報】」を付けてライブ感と速報性を伝えてください。\n"
             )
+        else:
+            breaking_rule = (
+                "6. この記事は【電撃速報（Breaking News）】です。冒頭に「🚨【電撃速報】」を付けて速報性を伝えてください。\n"
+            )
+            if sensitivity == "tribute_respectful":
+                breaking_rule += (
+                    "7. 引退・勇退などの節目のニュースのため、キャラクターの口調は保ちつつも茶化さず、選手への深い敬意と感謝が伝わる真摯で落ち着いたトーンにしてください。\n"
+                )
 
     system_instruction = (
         "あなたはモータースポーツ＆サーキット情報ポータル「HONDA.CAT」の記者キャラクターです。\n"

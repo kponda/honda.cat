@@ -3,6 +3,52 @@
   "description": "honda.cat Comprehensive Official Race Schedule, Result Page & SNS Source Registry (World MotoGP/SBK + Nationwide MFJ All-Japan & Regional Championships + Major Japanese Circuits + HSR Kyushu Mini-Bike Series)",
   "platformPriority": ["X", "YouTube", "OfficialWeb", "Facebook", "Instagram"],
   "offSeasonFocusMonths": [12, 1, 2],
+  "raceWeekSpotlights": [
+    {
+      "id": "2026-hsr-kyushu-8h-endurance",
+      "scheduleEventId": "2026-12-12-hsr-kyushu-super-dream-sunday-8h-endurance",
+      "titleJa": "2026 HSR九州 SuperドリームSunday 8時間耐久レース With J・TRIP",
+      "titleEn": "2026 HSR Kyushu Super Dream Sunday 8-Hour Minibike Endurance With J-TRIP",
+      "shortTagJa": "HSR8耐",
+      "activeFrom": "2026-12-10",
+      "activeUntil": "2026-12-14",
+      "qualifyingDate": "2026-12-12",
+      "raceDate": "2026-12-13",
+      "category": "kyushu",
+      "defaultCat": "suzuka",
+      "midRaceCat": "naomi",
+      "circuitJa": "HSR九州 サーキットコース（熊本県菊池郡大津町・全長2,350m・シケイン有）",
+      "resultPageUrl": "https://www1.ms-event.net/hsrweb/user/?search_list%5Bevent_info_data_sports_category%5D=&search_list%5Bcourse_id%5D=1&search_list%5Bevent_info_data_name%5D=&search_list%5Bevent_info_data_sports_year%5D=&search_list%5Bevent_info_data_date_start%5D=&search_list%5Bevent_info_data_date_end%5D=&a=event_info_data.event_info_data_list&search_flag=1&search_button=1&search_list%5Bsort%5D=&search_list%5Border_by%5D=ASC&event_info_data_id=",
+      "eventPageUrls": [
+        "https://www.rms.co.jp/kumamoto/hsr/event/2023/12/152/",
+        "https://www.rms.co.jp/kumamoto/hsr/event/"
+      ],
+      "matchDates": ["2026-12-12", "2026-12-13"],
+      "matchKeywords": ["SuperドリームSunday", "8時間耐久", "8耐", "ドリームSunday"],
+      "xHandles": ["HSR_KYUSHU", "J_TRIP_stand"],
+      "xSearchQueries": [
+        "HSR8耐",
+        "HSR九州 8時間耐久",
+        "HSR九州 ミニバイク8時間耐久",
+        "HSR 8時間耐久",
+        "SuperドリームSunday",
+        "HSR九州 ミニバイク"
+      ],
+      "hashtags": ["#HSR8耐", "#HSR九州", "#ミニバイク8耐", "#SuperドリームSunday"],
+      "maxArticlesPerDay": {
+        "pre_race": 2,
+        "qualifying_day": 4,
+        "race_day": 6,
+        "post_race": 2
+      },
+      "snsCooldownMinutes": {
+        "pre_race": 240,
+        "qualifying_day": 150,
+        "race_day": 120,
+        "post_race": 240
+      }
+    }
+  ],
   "breakingNewsSources": {
     "impactThreshold": 70,
     "maxArticlesPerRun": 1,
@@ -136,6 +182,7 @@
       "hasResultPage": true,
       "resultFormat": "ms_event_pdf",
       "resultUrls": [
+        "https://www1.ms-event.net/hsrweb/user/?search_list%5Bevent_info_data_sports_category%5D=&search_list%5Bcourse_id%5D=1&search_list%5Bevent_info_data_name%5D=&search_list%5Bevent_info_data_sports_year%5D=&search_list%5Bevent_info_data_date_start%5D=&search_list%5Bevent_info_data_date_end%5D=&a=event_info_data.event_info_data_list&search_flag=1&search_button=1&search_list%5Bsort%5D=&search_list%5Border_by%5D=ASC&event_info_data_id=",
         "https://www1.ms-event.net/hsrweb/user/?a=event_info_data.event_info_data_list"
       ]
     },
@@ -627,25 +674,29 @@
       ],
       "hasResultPage": true,
       "resultUrls": [
+        "https://www1.ms-event.net/hsrweb/user/?search_list%5Bevent_info_data_sports_category%5D=&search_list%5Bcourse_id%5D=1&search_list%5Bevent_info_data_name%5D=&search_list%5Bevent_info_data_sports_year%5D=&search_list%5Bevent_info_data_date_start%5D=&search_list%5Bevent_info_data_date_end%5D=&a=event_info_data.event_info_data_list&search_flag=1&search_button=1&search_list%5Bsort%5D=&search_list%5Border_by%5D=ASC&event_info_data_id=",
         "https://www1.ms-event.net/hsrweb/user/?a=event_info_data.event_info_data_list"
       ],
       "sns": [
         { "platform": "X", "handle": "@HSR_KYUSHU", "url": "https://x.com/HSR_KYUSHU" },
+        { "platform": "X", "handle": "@J_TRIP_stand", "url": "https://x.com/J_TRIP_stand" },
         { "platform": "X", "handle": "@tetsuma_with_b", "url": "https://x.com/tetsuma_with_b" },
         { "platform": "OfficialWeb", "handle": "HSR九州公式サイト (rms.co.jp)", "url": "https://www.rms.co.jp/kumamoto/hsr/" },
-        { "platform": "OfficialWeb", "handle": "HSR九州公式リザルト一覧 (ms-event.net)", "url": "https://www1.ms-event.net/hsrweb/user/?a=event_info_data.event_info_data_list" },
+        { "platform": "OfficialWeb", "handle": "HSR九州公式リザルト一覧 (ms-event.net)", "url": "https://www1.ms-event.net/hsrweb/user/?search_list%5Bevent_info_data_sports_category%5D=&search_list%5Bcourse_id%5D=1&search_list%5Bevent_info_data_name%5D=&search_list%5Bevent_info_data_sports_year%5D=&search_list%5Bevent_info_data_date_start%5D=&search_list%5Bevent_info_data_date_end%5D=&a=event_info_data.event_info_data_list&search_flag=1&search_button=1&search_list%5Bsort%5D=&search_list%5Border_by%5D=ASC&event_info_data_id=" },
         { "platform": "OfficialWeb", "handle": "鉄馬公式サイト (tetsuuma.com)", "url": "https://www.tetsuuma.com/" },
         { "platform": "Facebook", "handle": "HSR九州公式Facebook", "url": "https://www.facebook.com/hsrkyushu/" },
         { "platform": "Instagram", "handle": "@rainbowhsr1", "url": "https://www.instagram.com/rainbowhsr1/" }
       ],
       "searchQueries": [
+        "HSR8耐",
+        "HSR九州 8時間耐久",
         "HSR九州 ミニバイク 8耐",
         "HSR九州 ドリームSunday",
         "HSR九州 SAGA CUP",
         "HSR九州 鉄馬",
         "HSR九州 ドリームカップ"
       ],
-      "hashtags": ["#HSR九州", "#ミニバイク8耐", "#SuperドリームSunday", "#ドリームSunday", "#SAGACUP", "#鉄馬", "#ドリームカップ"]
+      "hashtags": ["#HSR8耐", "#HSR九州", "#ミニバイク8耐", "#SuperドリームSunday", "#ドリームSunday", "#SAGACUP", "#鉄馬", "#ドリームカップ"]
     },
     {
       "id": "brows-odai-endurance",
