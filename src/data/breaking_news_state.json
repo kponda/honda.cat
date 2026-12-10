@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "lastScoutedAt": "2026-12-09T07:39:09.310343+00:00",
+  "lastScoutedAt": "2026-12-10T01:26:20.093658+00:00",
   "dailyPublishedCount": {
     "2026-11-28": 1,
     "2026-11-29": 2,
@@ -11,9 +11,33 @@
     "2026-12-06": 1,
     "2026-12-07": 1,
     "2026-12-08": 2,
-    "2026-12-09": 1
+    "2026-12-09": 1,
+    "2026-12-10": 1
   },
   "events": [
+    {
+      "canonicalEventKey": "2026-12-09-barcelona-circuit-postpones-marc-marquez-title-celebration",
+      "eventType": "circuit_major",
+      "primaryEntities": [
+        "Marc Marquez",
+        "Circuit de Barcelona-Catalunya",
+        "We Are 93",
+        "MotoGP",
+        "Ducati Lenovo Team"
+      ],
+      "headlineJa": "【異例の事態】カタルーニャ・サーキットがマルク・マルケスの引退＆10冠祝賀イベントを急遽延期！定員1万人に対し5万人超が殺到、ファンの安全最優先で2027年GPへ持ち越し発表",
+      "headlineEn": "Circuit de Barcelona-Catalunya Postpones Marc Marquez's 10th Title Celebration to 2027 Due to Overwhelming 50,000 Fan Ticket Demand and Safety Concerns",
+      "impactScore": 90,
+      "sensitivityLevel": "tribute_respectful",
+      "status": "published",
+      "firstDetectedAt": "2026-12-10T01:18:19.293708+00:00",
+      "publishedAt": "2026-12-10",
+      "articleId": "2026-12-10-breaking-barcelona-circuit-postpones-marc-marquez-celebration-to",
+      "sourceUrls": [
+        "https://www.circuitcat.com/ca/actualitat/",
+        "https://www.motogp.com/en/news"
+      ]
+    },
     {
       "canonicalEventKey": "2026-12-08-advocates-ducati-transporter-fire-valencia-test",
       "eventType": "other",
