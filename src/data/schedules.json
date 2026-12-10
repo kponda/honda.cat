@@ -3187,9 +3187,10 @@
       "snsUrl": "https://x.com/WorldSBK",
       "verifiedSource": "FIM WorldSBK Official (worldsbk.com)",
       "publicationState": {
-        "previewPublished": false,
+        "previewPublished": true,
         "resultStatus": "pending",
-        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00",
+        "previewArticleId": "2026-12-10-preview-2026-12-09-worldsbk-valencia-test"
       }
     },
     {
