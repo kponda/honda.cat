@@ -1,5 +1,42 @@
 {
   "version": "1.0",
-  "lastScoutedAt": null,
-  "spotlights": {}
+  "lastScoutedAt": "2026-12-10T14:19:03.757697+00:00",
+  "spotlights": {
+    "2026-hsr-kyushu-8h-endurance": {
+      "seenResultPdfs": [],
+      "seenTweetIds": [
+        "2120186716187402568",
+        "2125483978044101045",
+        "2128494333284467046",
+        "2128746510234079719",
+        "2129121569037594687",
+        "2130217879694180474"
+      ],
+      "seenOfficialHashes": {
+        "https://www.rms.co.jp/kumamoto/hsr/event/2023/12/152/": "b47df3523d102e06",
+        "https://www.rms.co.jp/kumamoto/hsr/event/": "34ed26732b1f977b"
+      },
+      "dailyPublishedCount": {
+        "2026-12-10": 1
+      },
+      "lastPublishedAt": "2026-12-10T14:19:03.757697+00:00",
+      "publishedUpdates": [
+        {
+          "updateKey": "2026-12-10-hsr8h-pre-race-buzz",
+          "updateType": "pre_race_buzz",
+          "headlineJa": "HSR九州8耐直前情報：タイトルスポンサーJ-TRIP出展決定＆参戦ライダーたちの熱気高まる",
+          "articleId": "2026-12-10-hsr-8h-2026-pre-race-paddock-buzz",
+          "publishedDate": "2026-12-10",
+          "publishedAt": "2026-12-10T14:19:03.757697+00:00",
+          "pdfUrls": [],
+          "tweetIds": [
+            "2128746510234079719",
+            "2128494333284467046",
+            "2130217879694180474",
+            "2129121569037594687"
+          ]
+        }
+      ]
+    }
+  }
 }
