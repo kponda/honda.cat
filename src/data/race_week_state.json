@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "lastScoutedAt": "2026-12-10T14:19:03.757697+00:00",
+  "lastScoutedAt": "2026-12-11T11:39:33.709739+00:00",
   "spotlights": {
     "2026-hsr-kyushu-8h-endurance": {
       "seenResultPdfs": [],
@@ -10,17 +10,42 @@
         "2128494333284467046",
         "2128746510234079719",
         "2129121569037594687",
-        "2130217879694180474"
+        "2130217879694180474",
+        "2130867958239068536",
+        "2130920411240321145",
+        "2131005651677852098",
+        "2131031327013040233",
+        "2131207342465425456",
+        "2131266609658658902",
+        "2131271635579846977",
+        "2131284243795923446",
+        "2131321807668171215"
       ],
       "seenOfficialHashes": {
         "https://www.rms.co.jp/kumamoto/hsr/event/2023/12/152/": "b47df3523d102e06",
         "https://www.rms.co.jp/kumamoto/hsr/event/": "34ed26732b1f977b"
       },
       "dailyPublishedCount": {
-        "2026-12-10": 1
+        "2026-12-10": 1,
+        "2026-12-11": 1
       },
-      "lastPublishedAt": "2026-12-10T14:19:03.757697+00:00",
+      "lastPublishedAt": "2026-12-11T11:39:33.709739+00:00",
       "publishedUpdates": [
+        {
+          "updateKey": "2026-12-11-hsr8h-practice-paddock-flash",
+          "updateType": "paddock_sns_flash",
+          "headlineJa": "【HSR8耐】金曜特別練習がスタート！全81チーム集結、元MotoGP青木宣篤選手も走行開始＆8時間ソロ挑戦者も",
+          "articleId": "2026-12-11-hsr-8h-2026-friday-practice-paddock-buzz",
+          "publishedDate": "2026-12-11",
+          "publishedAt": "2026-12-11T11:39:33.709739+00:00",
+          "pdfUrls": [],
+          "tweetIds": [
+            "2131266609658658902",
+            "2131321807668171215",
+            "2130920411240321145",
+            "2131207342465425456"
+          ]
+        },
         {
           "updateKey": "2026-12-10-hsr8h-pre-race-buzz",
           "updateType": "pre_race_buzz",
