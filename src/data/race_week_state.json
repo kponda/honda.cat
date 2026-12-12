@@ -1,10 +1,20 @@
 {
   "version": "1.0",
-  "lastScoutedAt": "2026-12-12T05:52:51.514773+00:00",
+  "lastScoutedAt": "2026-12-12T22:08:08.251550+00:00",
   "spotlights": {
     "2026-hsr-kyushu-8h-endurance": {
-      "seenResultPdfs": [],
+      "seenResultPdfs": [
+        "https://www1.ms-event.net/hsrweb/upload/event_info_data_file_item/event_info_data_file_item_1797061718130.pdf"
+      ],
       "seenTweetIds": [
+        "1468802608446189568",
+        "1697484368590373068",
+        "1774996362821877843",
+        "1869544384141942877",
+        "1882319985877668255",
+        "1904817697109795273",
+        "1905797636361425064",
+        "1929731881052131531",
         "2120186716187402568",
         "2125483978044101045",
         "2128494333284467046",
@@ -26,7 +36,12 @@
         "2131505808806649905",
         "2131517692905730182",
         "2131541689324151024",
-        "2131594585361293715"
+        "2131594585361293715",
+        "2131628708653854912",
+        "2131695243426943279",
+        "2131709052640190686",
+        "2131731751626260816",
+        "2131746466649735268"
       ],
       "seenOfficialHashes": {
         "https://www.rms.co.jp/kumamoto/hsr/event/2023/12/152/": "b47df3523d102e06",
@@ -35,10 +50,26 @@
       "dailyPublishedCount": {
         "2026-12-10": 1,
         "2026-12-11": 1,
-        "2026-12-12": 1
+        "2026-12-12": 1,
+        "2026-12-13": 1
       },
-      "lastPublishedAt": "2026-12-12T05:52:51.514773+00:00",
+      "lastPublishedAt": "2026-12-12T22:08:08.251550+00:00",
       "publishedUpdates": [
+        {
+          "updateKey": "2026-12-13-hsr8h-qualifying-flash",
+          "updateType": "qualifying_flash",
+          "headlineJa": "【HSR8耐 予選速報】SNK RACING＆MF23が大激戦を制し総合ポールポジション獲得！ST125首位はTSR HONDA、豪華ライダー陣がグリッド確定",
+          "articleId": "2026-12-13-hsr-8h-2026-qualifying-flash",
+          "publishedDate": "2026-12-13",
+          "publishedAt": "2026-12-12T22:08:08.251550+00:00",
+          "pdfUrls": [
+            "https://www1.ms-event.net/hsrweb/upload/event_info_data_file_item/event_info_data_file_item_1797061718130.pdf"
+          ],
+          "tweetIds": [
+            "2131746466649735268",
+            "2131695243426943279"
+          ]
+        },
         {
           "updateKey": "2026-12-12-hsr8h-qualifying-day-morning-paddock",
           "updateType": "paddock_sns_flash",
