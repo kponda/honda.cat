@@ -1,10 +1,14 @@
 {
   "version": "1.0",
-  "lastScoutedAt": "2026-12-12T22:08:08.251550+00:00",
+  "lastScoutedAt": "2026-12-13T09:44:10.922832+00:00",
   "spotlights": {
     "2026-hsr-kyushu-8h-endurance": {
       "seenResultPdfs": [
-        "https://www1.ms-event.net/hsrweb/upload/event_info_data_file_item/event_info_data_file_item_1797061718130.pdf"
+        "https://www1.ms-event.net/hsrweb/upload/event_info_data_file_item/event_info_data_file_item_1797061718130.pdf",
+        "https://www1.ms-event.net/hsrweb/upload/event_info_data_file_item/event_info_data_file_item_1797145486789.pdf",
+        "https://www1.ms-event.net/hsrweb/upload/event_info_data_file_item/event_info_data_file_item_1797145486795.pdf",
+        "https://www1.ms-event.net/hsrweb/upload/event_info_data_file_item/event_info_data_file_item_1797151758822.pdf",
+        "https://www1.ms-event.net/hsrweb/upload/event_info_data_file_item/event_info_data_file_item_1797151758826.pdf"
       ],
       "seenTweetIds": [
         "1468802608446189568",
@@ -36,25 +40,58 @@
         "2131505808806649905",
         "2131517692905730182",
         "2131541689324151024",
+        "2131592827406590087",
         "2131594585361293715",
         "2131628708653854912",
         "2131695243426943279",
         "2131709052640190686",
         "2131731751626260816",
-        "2131746466649735268"
+        "2131746466649735268",
+        "2131865207979044913",
+        "2131874120375664655",
+        "2131879009323807015",
+        "2131879325460992400",
+        "2131881302836310077",
+        "2131891552247321014",
+        "2131899673741050280",
+        "2131899692967686231",
+        "2131962940450550154",
+        "2132021490724016167",
+        "2132037069983932747",
+        "2132039326460494129"
       ],
       "seenOfficialHashes": {
         "https://www.rms.co.jp/kumamoto/hsr/event/2023/12/152/": "b47df3523d102e06",
-        "https://www.rms.co.jp/kumamoto/hsr/event/": "34ed26732b1f977b"
+        "https://www.rms.co.jp/kumamoto/hsr/event/": "d0c749000fde0362"
       },
       "dailyPublishedCount": {
         "2026-12-10": 1,
         "2026-12-11": 1,
         "2026-12-12": 1,
-        "2026-12-13": 1
+        "2026-12-13": 2
       },
-      "lastPublishedAt": "2026-12-12T22:08:08.251550+00:00",
+      "lastPublishedAt": "2026-12-13T09:44:10.922832+00:00",
       "publishedUpdates": [
+        {
+          "updateKey": "2026-12-13-hsr8h-final-results-flash",
+          "updateType": "final_results_flash",
+          "headlineJa": "【HSR8耐 決勝速報】SNK RACING＆MF23が298周を走破しポール・トゥ・ウィン完全勝利！ST125はTEC.2（鳥羽海渡／荻原羚大／山本剛大）がクラス制覇",
+          "articleId": "2026-12-13-hsr-8h-2026-final-results-flash",
+          "publishedDate": "2026-12-13",
+          "publishedAt": "2026-12-13T09:44:10.922832+00:00",
+          "pdfUrls": [
+            "https://www1.ms-event.net/hsrweb/upload/event_info_data_file_item/event_info_data_file_item_1797151758822.pdf",
+            "https://www1.ms-event.net/hsrweb/upload/event_info_data_file_item/event_info_data_file_item_1797151758826.pdf",
+            "https://www1.ms-event.net/hsrweb/upload/event_info_data_file_item/event_info_data_file_item_1797145486795.pdf",
+            "https://www1.ms-event.net/hsrweb/upload/event_info_data_file_item/event_info_data_file_item_1797145486789.pdf"
+          ],
+          "tweetIds": [
+            "2132021490724016167",
+            "2131879009323807015",
+            "2131865207979044913",
+            "2131962940450550154"
+          ]
+        },
         {
           "updateKey": "2026-12-13-hsr8h-qualifying-flash",
           "updateType": "qualifying_flash",
