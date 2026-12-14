@@ -1,0 +1,606 @@
+{
+  "id": "2026-12-14-digest-worldsbk-valencia-test",
+  "slug": "digest-worldsbk-valencia-test",
+  "publishedAt": "2026-12-14",
+  "category": "world",
+  "articleType": "digest",
+  "circuit": "Circuit Ricardo Tormo",
+  "region": "Valencia, Spain",
+  "featuredCat": "marc",
+  "heroImage": "/images/articles/digest-worldsbk-valencia-test.webp",
+  "tags": [
+    "WorldSBK",
+    "Valencia Test",
+    "Circuit Ricardo Tormo",
+    "Lorenzo Baldassarri",
+    "Iker Lecuona",
+    "Miguel Oliveira",
+    "Ducati Panigale V4 R",
+    "BMW M 1000 RR",
+    "Yamaha YZF-R1"
+  ],
+  "snsCitations": [
+    {
+      "platform": "X",
+      "citationType": "direct_post",
+      "accountName": "WorldSBK",
+      "handle": "@WorldSBK",
+      "url": "https://x.com/WorldSBK",
+      "postUrl": "https://x.com/WorldSBK/status/2130654377480266145",
+      "publishedDate": "2026-12-09",
+      "mediaUrls": [
+        "https://pbs.twimg.com/media/HZGa3GdWAAA5Ec9.jpg",
+        "https://pbs.twimg.com/media/HZGa3GgX0AEdMeg.jpg",
+        "https://pbs.twimg.com/media/HZGa3GnXMAAV-tN.jpg"
+      ],
+      "verifiedAt": "2026-12-14",
+      "quotedPostText": {
+        "ja": "The first morning of the Valencia Test delivered plenty of action! 🔥 \n\n@LecuonaIker, @SamLowes_22 and @_moliveira88 make up the top three so far 🚀\n\n#WorldSBK",
+        "ca": "El primer matí del Test de València ha ofert moltíssima acció! 🔥 @LecuonaIker, @SamLowes_22 i @_moliveira88 completen el top 3 fins ara 🚀",
+        "en": "The first morning of the Valencia Test delivered plenty of action! 🔥 @LecuonaIker, @SamLowes_22 and @_moliveira88 make up the top three so far 🚀"
+      },
+      "editorialCommentary": {
+        "ja": "初日の冷え込みを物ともせず、ファクトリーDucatiのレクオーナとBMW初試乗のオリベイラが立ち上がりから鋭いラップタイムを連発しました。",
+        "ca": "Malgrat les baixes temperatures matinals, la Ducati oficial de Lecuona i la BMW d'Oliveira han mostrat un ritme competitiu des de les primeres voltes.",
+        "en": "Despite chilly morning temperatures, Lecuona on the factory Ducati and Oliveira on his BMW debut fired in quick laps right out of the box."
+      }
+    },
+    {
+      "platform": "X",
+      "citationType": "direct_post",
+      "accountName": "WorldSBK",
+      "handle": "@WorldSBK",
+      "url": "https://x.com/WorldSBK",
+      "postUrl": "https://x.com/WorldSBK/status/2131018114016165988",
+      "publishedDate": "2026-12-10",
+      "mediaUrls": [
+        "https://pbs.twimg.com/media/HZLlrO6XcAEHfvy.jpg",
+        "https://pbs.twimg.com/media/HZLlrPDXQAAt09o.jpg",
+        "https://pbs.twimg.com/media/HZLlrO3WkAAbGT2.jpg"
+      ],
+      "verifiedAt": "2026-12-14",
+      "quotedPostText": {
+        "ja": "The second morning of the Valencia Test delivered plenty of action! 🔥 \n\n@YariMontella leads the way ahead of @_moliveira88 and @FrankyMorbido12 🛠️\n\n#WorldSBK",
+        "ca": "El segon matí del Test de València ha ofert moltíssima acció! 🔥 @YariMontella lidera per davant de @_moliveira88 i @FrankyMorbido12 🛠️",
+        "en": "The second morning of the Valencia Test delivered plenty of action! 🔥 @YariMontella leads the way ahead of @_moliveira88 and @FrankyMorbido12 🛠️"
+      },
+      "editorialCommentary": {
+        "ja": "2日目はモンテッラやルーキーのモルビデリら若手・新加入組が精力的にロングランとアタックを敢行し、上位陣のタイムが一段と凝縮されました。",
+        "ca": "La segona jornada ha vist Montella i el debutant Morbidelli pressionar amb força, comprimint les diferències en menys d'un segon.",
+        "en": "Day 2 saw Montella and rookie Morbidelli push hard during long runs, compressing the top group into razor-thin gaps."
+      }
+    },
+    {
+      "platform": "X",
+      "citationType": "direct_post",
+      "accountName": "WorldSBK",
+      "handle": "@WorldSBK",
+      "url": "https://x.com/WorldSBK",
+      "postUrl": "https://x.com/WorldSBK/status/2129966349237788947",
+      "publishedDate": "2026-12-07",
+      "mediaUrls": [
+        "https://pbs.twimg.com/media/HY8npnGWwAABB5L.jpg",
+        "https://pbs.twimg.com/media/HY8onXpWoAAAqTk.jpg",
+        "https://pbs.twimg.com/media/HY8onmdWUAA0V2u.jpg",
+        "https://pbs.twimg.com/media/HY8onTAWIAAe2DR.jpg"
+      ],
+      "verifiedAt": "2026-12-14",
+      "quotedPostText": {
+        "ja": "BACK ON TRACK AT VALENCIA! 🛠️ A look back at the latest test, as riders and teams return to the Circuit Ricardo Tormo this Wednesday and Thursday ✊\n\n#WorldSBK",
+        "ca": "Tornem a la pista a València! 🛠️ Una mirada a l'últim test, amb pilots i equips tornant al Circuit Ricardo Tormo aquest dimecres i dijous ✊",
+        "en": "BACK ON TRACK AT VALENCIA! 🛠️ A look back at the latest test, as riders and teams return to the Circuit Ricardo Tormo this Wednesday and Thursday ✊"
+      },
+      "editorialCommentary": {
+        "ja": "チェステでの公式テスト開幕に先立ち、パドックの緊張感と新マシンのディテールを伝える公式ビジュアルが公開されました。",
+        "ca": "Abans de començar les sessions a Xest, el campionat mostrava les primeres imatges de les noves muntures al pàdoc valencià.",
+        "en": "Ahead of track action at Cheste, official visuals captured the technical updates and fresh paddock combinations."
+      }
+    }
+  ],
+  "factCheck": {
+    "verified": true,
+    "verifiedAt": "2026-12-14T07:00:00+01:00",
+    "basis": {
+      "ja": "2026年12月9日〜10日にサーキット・リカルド・トルモで実施されたWorldSBK公式バレンシアテストの公認リザルトシートおよびWorldSBK公式発表データ（バルダッサーリ 1分31秒987、レクオーナ 1分32秒093、オリベイラ 1分32秒106、サム・ロウズ 1分32秒126、モルビデリ 1分32秒234等）に基づき全タイムと周回数を検証。",
+      "ca": "Basat estrictament en els fulls de temps combinats oficials del Test de WorldSBK a València (9-10 de desembre de 2026 al Circuit Ricardo Tormo), verificats amb worldsbk.com i els butlletins tècnics oficials.",
+      "en": "Strictly verified against official combined timesheets and session bulletins from the 2026 WorldSBK Valencia Official Test held at Circuit Ricardo Tormo on December 9-10, 2026, via worldsbk.com."
+    },
+    "sources": [
+      {
+        "title": "WorldSBK Official Results Archive",
+        "url": "https://www.worldsbk.com/en/results"
+      },
+      {
+        "title": "WorldSBK Official News: Baldassarri leads Day 2 in Valencia as WorldSBK wraps up 2026 testing",
+        "url": "https://www.worldsbk.com/en/news/2026/Baldassarri+leads+Day+2+in+Valencia+as+WorldSBK+wraps+up+2026+testing"
+      },
+      {
+        "title": "WorldSBK Official News: Live Updates Valencia Test 2026",
+        "url": "https://www.worldsbk.com/en/news/2026/LIVE+UPDATES+Valencia+Test+2026"
+      }
+    ]
+  },
+  "eventMeta": {
+    "date": "2026-12-09 - 2026-12-10",
+    "venue": {
+      "ja": "サーキット・リカルド・トルモ（スペイン・バレンシア・チェステ / 全長4,005m）",
+      "ca": "Circuit Ricardo Tormo (Xest, País Valencià · 4.005 m)",
+      "en": "Circuit Ricardo Tormo (Cheste, Valencia, Spain · 4,005m)"
+    },
+    "weather": {
+      "ja": "ドライ（朝の気温 約8℃ / 午後路面温度 約21℃）",
+      "ca": "Sec (temperatura matinal ~8 °C / asfalt a la tarda ~21 °C)",
+      "en": "Dry (Morning ambient ~8°C / Afternoon track temp ~21°C)"
+    }
+  },
+  "locales": {
+    "ja": {
+      "title": "【WorldSBKバレンシアテスト詳報】バルダッサーリが唯一の1分31秒台で総合トップ！レクオーナ＆オリベイラが続く。ミラーとモルビデリも確かな手応え",
+      "subtitle": "2日間の過密テストでトップ12台が0.6秒差にひしめく超接近戦。寒冷なチェステを攻略したパニガーレV4 RとM 1000 RRの電子制御進化",
+      "summary": "2026年12月9日〜10日、スペイン・チェステのサーキット・リカルド・トルモで行われたWorldSBK公式バレンシアテスト。Team Pata Go Elevenのロレンツォ・バルダッサーリが2日目終盤に1分31秒987を叩き出し、テスト唯一の1分31秒台で総合首位を獲得した。2番手にイケル・レクオーナ（1分32秒093）、3番手にはBMWへ移籍したミゲル・オリベイラ（1分32秒106）がつけ、初日トップのサム・ロウズ、ルーキーのモルビデリやヤマハへ移籍したジャック・ミラーらも好調な仕上がりを見せた。",
+      "highlightPoint": "バルダッサーリがDay 2終了間際に刻んだ1分31秒987（66周）。朝の気温8℃という低ミュー路面から午後21℃への変化を見極め、全セクターで自己ベストを更新して総合首位に立った。",
+      "sections": [
+        {
+          "heading": "初日：サム・ロウズが口火を切り、ヤマハ移籍のミラーがトップ争いに浮上",
+          "body": "冬特有の冷気に包まれたサーキット・リカルド・トルモ。午前中は路面温度が上がらず慎重なタイヤウォームアップが求められるなか、ELF Marc VDS Racing Teamのサム・ロウズがいち早く1分32秒126を記録してDay 1のタイムシート首位に立った。また、Pata Maxus YamahaからYZF-R1を駆るジャック・ミラーが1分32秒448を刻んで総合上位に食い込み、MotoGPからのスイッチ初戦とは思えないスムーズなライディングを披露。長丁場のシーズンを見据え、各チームが2027年仕様のスイングアームや電制マップの照合をスタートさせた。"
+        },
+        {
+          "heading": "2日目：バルダッサーリの一撃とBMWオリベイラの高い適応力",
+          "body": "2日目午前のセッションでは、Barni Spark Racing Teamのヤリ・モンテッラやAruba.it Racingのレクオーナがペースを引き上げ、リーダーボードが目まぐるしく入れ替わった。そんな中、ROKiT BMW Motorrad WorldSBK Teamのミゲル・オリベイラが50周の精力的なラップを重ね、1分32秒106までタイムを短縮。BMW M 1000 RRの課題とされてきた低速コーナー立ち上がりの挙動を、丁寧なスロットル制御でねじ伏せて3番手に浮上した。そしてセッション残りわずかとなったタイミングで、Team Pata Go Elevenのバルダッサーリが渾身のアタック。1分31秒987を記録し、唯一の31秒台でテストを締めくくった。"
+        },
+        {
+          "heading": "テクニカル総括：タイトな左回りコースが浮き彫りにしたトラクション性能",
+          "body": "全長4,005mのチェステは、最終コーナーを含め左ターンへの横荷重とブレーキングスタビリティがタイムに直結する。ドゥカティ・パニガーレV4 R勢は、セクター2からセクター4の切り返しで抜群の回頭性を発揮。一方、ヤマハ陣営はアンドレア・ロカテッリが2日間で計156周を走り込み、車体剛性バランスのデータを徹底収集した。ルーキーのフランコ・モルビデリも72周をこなして総合5位（1分32秒234）と順応の速さを示しており、上位陣の実力差はかつてないほど緊迫している。"
+        }
+      ],
+      "resultTableTitle": "2026-2027 WorldSBK バレンシア公式テスト 総合リザルト（Day 1 - Day 2）",
+      "results": [
+        {
+          "pos": "1",
+          "riderOrTeam": "ロレンツォ・バルダッサーリ (Team Pata Go Eleven)",
+          "machine": "Ducati Panigale V4 R",
+          "timeOrNote": "1:31.987 (Top / 66周)"
+        },
+        {
+          "pos": "2",
+          "riderOrTeam": "イケル・レクオーナ (Aruba.it Racing – Ducati)",
+          "machine": "Ducati Panigale V4 R",
+          "timeOrNote": "+0.106 (1:32.093 / 59周)"
+        },
+        {
+          "pos": "3",
+          "riderOrTeam": "ミゲル・オリベイラ (ROKiT BMW Motorrad WorldSBK Team)",
+          "machine": "BMW M 1000 RR",
+          "timeOrNote": "+0.119 (1:32.106 / 50周)"
+        },
+        {
+          "pos": "4",
+          "riderOrTeam": "サム・ロウズ (ELF Marc VDS Racing Team)",
+          "machine": "Ducati Panigale V4 R",
+          "timeOrNote": "+0.139 (1:32.126 / 63周 / Day 1最速)"
+        },
+        {
+          "pos": "5",
+          "riderOrTeam": "フランコ・モルビデリ (Aruba.it Racing – Ducati)",
+          "machine": "Ducati Panigale V4 R",
+          "timeOrNote": "+0.247 (1:32.234 / 72周 / 最上位ルーキー)"
+        },
+        {
+          "pos": "6",
+          "riderOrTeam": "ヤリ・モンテッラ (Barni Spark Racing Team)",
+          "machine": "Ducati Panigale V4 R",
+          "timeOrNote": "+0.336 (1:32.323 / 81周)"
+        },
+        {
+          "pos": "7",
+          "riderOrTeam": "アンドレア・ロカテッリ (Pata Maxus Yamaha)",
+          "machine": "Yamaha YZF-R1",
+          "timeOrNote": "+0.409 (1:32.396 / 81周 / 2日間計156周)"
+        },
+        {
+          "pos": "8",
+          "riderOrTeam": "ジャック・ミラー (Pata Maxus Yamaha)",
+          "machine": "Yamaha YZF-R1",
+          "timeOrNote": "+0.461 (1:32.448 / 49周 / Day 1記録)"
+        },
+        {
+          "pos": "9",
+          "riderOrTeam": "シャビ・ビエルヘ (Barni Spark Racing Team)",
+          "machine": "Ducati Panigale V4 R",
+          "timeOrNote": "+0.464 (1:32.451 / 56周)"
+        },
+        {
+          "pos": "10",
+          "riderOrTeam": "ブラッド・ビンダー (ROKiT BMW Motorrad WorldSBK Team)",
+          "machine": "BMW M 1000 RR",
+          "timeOrNote": "+0.534 (1:32.521 / 60周)"
+        },
+        {
+          "pos": "11",
+          "riderOrTeam": "ステファノ・マンジ (GYTR GRT Yamaha WorldSBK Team)",
+          "machine": "Yamaha YZF-R1",
+          "timeOrNote": "+0.568 (1:32.555 / 69周)"
+        },
+        {
+          "pos": "12",
+          "riderOrTeam": "アルベルト・アレナス (Team Pata Go Eleven)",
+          "machine": "Ducati Panigale V4 R",
+          "timeOrNote": "+0.642 (1:32.629 / 45周)"
+        },
+        {
+          "pos": "13",
+          "riderOrTeam": "マイケル・ファン・デル・マーク (BMW Motorrad Test Team)",
+          "machine": "BMW M 1000 RR",
+          "timeOrNote": "+0.864 (1:32.851 / 66周)"
+        },
+        {
+          "pos": "14",
+          "riderOrTeam": "レミー・ガードナー (GYTR GRT Yamaha WorldSBK Team)",
+          "machine": "Yamaha YZF-R1",
+          "timeOrNote": "+1.113 (1:33.100 / 45周)"
+        }
+      ],
+      "catDialogues": [
+        {
+          "speaker": "marc",
+          "text": "バレンシア特有のタイトなスタジアムセクション、寒風が吹き抜ける午前8℃の路面から午後のアタックまで見応え満点だったな！Team Pata Go Elevenのバルダッサーリがチェッカー直前に刻んだ1分31秒987は文句なしのスーパーラップだ。最終コーナーのパーフェクトな立ち上がりトラクションが決め手だったぜ！"
+        },
+        {
+          "speaker": "suzuka",
+          "text": "初日にサム・ロウズ選手（1分32秒126）と、ヤマハYZF-R1へ乗り換えたジャック・ミラー選手が1分32秒448を叩き出して話題を独占しましたよね。2日目になると、ファクトリー・ドゥカティのイケル・レクオーナ選手やBMWのミゲル・オリベイラ選手がタイムを削り、ルーキーのモルビデリ選手も5位（1分32秒234）と、トップ12台が0.6秒台にひしめく超接近戦になりました！"
+        },
+        {
+          "speaker": "naomi",
+          "text": "チェステは左回りで左コーナーへの荷重が厳しいトラックだ。パニガーレV4 Rは相変わらず旋回後半の蹴り出しが鋭いが、BMWのM 1000 RRを持ち込んだオリベイラが3位（1分32秒106）につけてきたのが技術屋として面白いね。あいつの繊細なスロットルワークとリヤ車高制御ががっちり噛み合ってる証拠だ……ふ、ふん、別にオリベイラを褒めちぎってるわけじゃないんだからね！……あ、あのさ、ピット裏にバレンシアのオレンジタルトが差し入れされてたんだけど……後でみんなで一緒に食べないかい？"
+        },
+        {
+          "speaker": "marc",
+          "text": "おっ、ナオミが珍しくスイーツのお誘いとは！グラシアス、いただくぜ！ヤマハ勢もロカテッリが2日間で156周という驚異的な周回数をこなして7番手、ミラーも初日のタイムで総合8番手とベースセットアップの熟成が進んでいる。2027年シーズンに向けた勢力図は、すでに火花を散らしているぞ！"
+        }
+      ],
+      "diagram": {
+        "tag": "テスト総合タイム比較",
+        "title": "2026-2027 WorldSBK バレンシアテスト総合ペース解析",
+        "caption": "チェステのタイトセクションで発揮された各マシンの特性と上位ギャップ",
+        "panels": [
+          {
+            "statusType": "good",
+            "statusLabel": "総合トップ",
+            "title": "L. バルダッサーリ (Ducati)",
+            "caption": "唯一の1分31秒台（1:31.987）。セクター2〜4の切り返しとトラクションで圧倒。",
+            "keyMetric": "1:31.987",
+            "badge": "P1"
+          },
+          {
+            "statusType": "detail",
+            "statusLabel": "僅差の2-3位",
+            "title": "I. レクオーナ & M. オリベイラ",
+            "caption": "トップから+0.106秒および+0.119秒。BMW移籍初戦でオリベイラが驚異の適応力。",
+            "keyMetric": "+0.106s / +0.119s",
+            "badge": "P2-P3"
+          },
+          {
+            "statusType": "detail",
+            "statusLabel": "大接戦",
+            "title": "トップ12台ギャップ",
+            "caption": "12位のアレナスまでがわずか0.642秒差。予選さながらの超接近グリッドを予感させる。",
+            "keyMetric": "0.642秒以内",
+            "badge": "Top 12"
+          }
+        ]
+      }
+    },
+    "ca": {
+      "title": "Test WorldSBK València: Lorenzo Baldassarri lidera amb l'únic 1:31 al Circuit Ricardo Tormo, seguit per Lecuona i Oliveira",
+      "subtitle": "Una pretemporada extremadament ajustada amb dotze pilots en sis dècimes. Ducati manté la referència i BMW sorprèn amb Oliveira",
+      "summary": "El Circuit Ricardo Tormo de Xest ha acollit els dies 9 i 10 de desembre de 2026 el test oficial de pretemporada 2026-2027 del WorldSBK. Lorenzo Baldassarri (Team Pata Go Eleven Ducati) ha marcat el ritme absolut amb un impressionant 1:31.987 a la darrera sessió, sent l'únic pilot capaç de baixar del 1:32. Iker Lecuona (Ducati oficial) i Miguel Oliveira (BMW) han completat el top 3, mentre Sam Lowes, Franco Morbidelli i Jack Miller han confirmat un ritme sòlid en aquesta primera presa de contacte.",
+      "highlightPoint": "La volta de Lorenzo Baldassarri (1:31.987, 66 voltes) ha estat la referència absoluta de les dues jornades, superant per poc més d'una dècima la Ducati oficial de Lecuona.",
+      "sections": [
+        {
+          "heading": "Primera jornada: Sam Lowes marca la pauta i Jack Miller sorprèn amb Yamaha",
+          "body": "Amb un matí fred i temperatures de només 8 °C a l'ambient, els pilots del WorldSBK han començat el test de Cheste amb cautela pel que fa a la gestió tèrmica dels pneumàtics. Sam Lowes (ELF Marc VDS Racing Team) ha marcat el millor registre del primer dia amb un sòlid 1:32.126. Mentrestant, Jack Miller, en la seva primera sortida amb la Yamaha YZF-R1 del Pata Maxus Yamaha, ha aturat el cronòmetre en 1:32.448, demostrant una adaptació immediata i un estil de pilotatge agressiu però precís en els revolts lents de la pista valenciana."
+        },
+        {
+          "heading": "Segona jornada: Baldassarri rebenta el cronòmetre i Oliveira brilla amb BMW",
+          "body": "El dijous ha començat amb ritmes frenètics des del matí, amb Yari Montella liderant parcialment la sessió matinal abans que Iker Lecuona situés la Panigale oficial en 1:32.093. La gran sorpresa de la jornada l'ha protagonitzat Miguel Oliveira amb la BMW M 1000 RR: el portuguès ha completat 50 voltes i ha parat el rellotge en 1:32.106, a només 13 mil·lèsimes de Lecuona. A les acaballes del test, Lorenzo Baldassarri ha muntat un joc nou de pneumàtics i ha clavat un 1:31.987 definitiu que ningú ha pogut batre."
+        },
+        {
+          "heading": "Anàlisi tècnica: L'estabilitat i la tracció al traçat antihorari de Xest",
+          "body": "El traçat de 4.005 metres del Circuit Ricardo Tormo, amb el seu marcat sentit antihorari, exigeix una tracció lateral immaculada al flanc esquerre. La Panigale V4 R s'ha mostrat intractable en acceleració als sectors 2 i 4. Per la seva banda, Yamaha ha centrat el treball en la fiabilitat i l'electrònica: Andrea Locatelli ha completat 156 voltes en dos dies, sent el pilot més actiu a pista. El debutant Franco Morbidelli ha tancat el test cinquè amb 1:32.234, confirmant que la graella de 2027 arrenca amb un nivell d'igualtat aclaparador."
+        }
+      ],
+      "resultTableTitle": "Classificació Combinada Oficial - Test WorldSBK València (9-10 Desembre 2026)",
+      "results": [
+        {
+          "pos": "1",
+          "riderOrTeam": "Lorenzo Baldassarri (Team Pata Go Eleven)",
+          "machine": "Ducati Panigale V4 R",
+          "timeOrNote": "1:31.987 (Líder / 66 voltes)"
+        },
+        {
+          "pos": "2",
+          "riderOrTeam": "Iker Lecuona (Aruba.it Racing – Ducati)",
+          "machine": "Ducati Panigale V4 R",
+          "timeOrNote": "+0.106 (1:32.093 / 59 voltes)"
+        },
+        {
+          "pos": "3",
+          "riderOrTeam": "Miguel Oliveira (ROKiT BMW Motorrad WorldSBK Team)",
+          "machine": "BMW M 1000 RR",
+          "timeOrNote": "+0.119 (1:32.106 / 50 voltes)"
+        },
+        {
+          "pos": "4",
+          "riderOrTeam": "Sam Lowes (ELF Marc VDS Racing Team)",
+          "machine": "Ducati Panigale V4 R",
+          "timeOrNote": "+0.139 (1:32.126 / 63 voltes / Millor temps Dia 1)"
+        },
+        {
+          "pos": "5",
+          "riderOrTeam": "Franco Morbidelli (Aruba.it Racing – Ducati)",
+          "machine": "Ducati Panigale V4 R",
+          "timeOrNote": "+0.247 (1:32.234 / 72 voltes / Millor debutant)"
+        },
+        {
+          "pos": "6",
+          "riderOrTeam": "Yari Montella (Barni Spark Racing Team)",
+          "machine": "Ducati Panigale V4 R",
+          "timeOrNote": "+0.336 (1:32.323 / 81 voltes)"
+        },
+        {
+          "pos": "7",
+          "riderOrTeam": "Andrea Locatelli (Pata Maxus Yamaha)",
+          "machine": "Yamaha YZF-R1",
+          "timeOrNote": "+0.409 (1:32.396 / 81 voltes / 156 voltes totals)"
+        },
+        {
+          "pos": "8",
+          "riderOrTeam": "Jack Miller (Pata Maxus Yamaha)",
+          "machine": "Yamaha YZF-R1",
+          "timeOrNote": "+0.461 (1:32.448 / 49 voltes / Temps Dia 1)"
+        },
+        {
+          "pos": "9",
+          "riderOrTeam": "Xavi Vierge (Barni Spark Racing Team)",
+          "machine": "Ducati Panigale V4 R",
+          "timeOrNote": "+0.464 (1:32.451 / 56 voltes)"
+        },
+        {
+          "pos": "10",
+          "riderOrTeam": "Brad Binder (ROKiT BMW Motorrad WorldSBK Team)",
+          "machine": "BMW M 1000 RR",
+          "timeOrNote": "+0.534 (1:32.521 / 60 voltes)"
+        },
+        {
+          "pos": "11",
+          "riderOrTeam": "Stefano Manzi (GYTR GRT Yamaha WorldSBK Team)",
+          "machine": "Yamaha YZF-R1",
+          "timeOrNote": "+0.568 (1:32.555 / 69 voltes)"
+        },
+        {
+          "pos": "12",
+          "riderOrTeam": "Albert Arenas (Team Pata Go Eleven)",
+          "machine": "Ducati Panigale V4 R",
+          "timeOrNote": "+0.642 (1:32.629 / 45 voltes)"
+        },
+        {
+          "pos": "13",
+          "riderOrTeam": "Michael van der Mark (BMW Motorrad Test Team)",
+          "machine": "BMW M 1000 RR",
+          "timeOrNote": "+0.864 (1:32.851 / 66 voltes)"
+        },
+        {
+          "pos": "14",
+          "riderOrTeam": "Remy Gardner (GYTR GRT Yamaha WorldSBK Team)",
+          "machine": "Yamaha YZF-R1",
+          "timeOrNote": "+1.113 (1:33.100 / 45 voltes)"
+        }
+      ],
+      "catDialogues": [
+        {
+          "speaker": "marc",
+          "text": "Quin gran test hem viscut a Xest! El traçat valencià, amb les seves corbes tancades i el fred matinal de 8 °C, no ha impedit que Baldassarri volés a la darrera sessió amb un 1:31.987 immaculat. Tracció impecable a l'últim revolt i salvada de l'honor per als equips satèl·lit de Ducati!"
+        },
+        {
+          "speaker": "suzuka",
+          "text": "El primer dia Sam Lowes i Jack Miller havien marcat la pauta, però el segon dia Iker Lecuona ha situat la Ducati oficial a només una dècima (1:32.093). I atenció a Franco Morbidelli, que ha estat el millor debutant en cinquena posició amb 1:32.234!"
+        },
+        {
+          "speaker": "naomi",
+          "text": "La BMW M 1000 RR d'Oliveira (3r amb 1:32.106) ha mostrat una estabilitat envejable en frenada a final de recta. S'ha adaptat d'allò més ràpid a l'electrònica Superbike... No és que estigui impressionada ni res d'això, eh! Per cert... Marc, Suzuka... han portat una coca de taronja valenciana al box... si voleu, la podem compartir després de recollir les eines..."
+        },
+        {
+          "speaker": "marc",
+          "text": "Moltes gràcies, Naomi! Una coca de taronja sempre és benvinguda després d'analitzar 156 voltes de Locatelli i el debut convincent de Jack Miller amb Yamaha. La temporada 2027 arrenca amb una igualtat tècnica absoluta!"
+        }
+      ],
+      "diagram": {
+        "tag": "Anàlisi de Ritmes",
+        "title": "Comparativa de Temps Combinats WorldSBK València",
+        "caption": "Evolució de cronos i diferències clau al Circuit Ricardo Tormo",
+        "panels": [
+          {
+            "statusType": "good",
+            "statusLabel": "Líder Absolut",
+            "title": "L. Baldassarri (Ducati)",
+            "caption": "Únic registre en 1:31 (1:31.987). Tracció impecable als sectors 2 i 4.",
+            "keyMetric": "1:31.987",
+            "badge": "P1"
+          },
+          {
+            "statusType": "detail",
+            "statusLabel": "Top 3 Ajustat",
+            "title": "I. Lecuona & M. Oliveira",
+            "caption": "Diferències de +0.106s i +0.119s respecte al líder. Gran adaptació d'Oliveira a BMW.",
+            "keyMetric": "< 0.12s",
+            "badge": "P2-P3"
+          },
+          {
+            "statusType": "detail",
+            "statusLabel": "Igualtat Màxima",
+            "title": "Top 12 en 0.6s",
+            "caption": "Des de Baldassarri fins a Albert Arenas (12è) només hi ha 0.642 segons.",
+            "keyMetric": "+0.642s",
+            "badge": "Top 12"
+          }
+        ]
+      }
+    },
+    "en": {
+      "title": "WorldSBK Valencia Test Digest: Lorenzo Baldassarri Stamps Lone 1:31 to Top Final Sheets Ahead of Lecuona and Oliveira",
+      "subtitle": "Blistering pre-season shootout at Circuit Ricardo Tormo sees top 12 covered by 0.6 seconds as Panigale and BMW hone electronics",
+      "summary": "The Circuit Ricardo Tormo hosted the official 2026-2027 WorldSBK off-season test on December 9-10, 2026. Lorenzo Baldassarri (Team Pata Go Eleven Ducati) delivered a stunning 1:31.987 late on Day 2 to finish on top as the sole rider in the 1:31s. Aruba.it Racing's Iker Lecuona (1:32.093) and BMW's new signing Miguel Oliveira (1:32.106) rounded out the top three, while Sam Lowes, Franco Morbidelli, and Jack Miller established formidable baseline paces.",
+      "highlightPoint": "Lorenzo Baldassarri's late flyer of 1:31.987 on Day 2 stood as the only sub-1:32 lap of the test, edging out factory Ducati rider Iker Lecuona by 0.106s.",
+      "sections": [
+        {
+          "heading": "Day 1: Sam Lowes sets early benchmark while Jack Miller turns heads on Yamaha debut",
+          "body": "Opening with chilly 8°C ambient conditions, the first day of testing at Cheste demanded careful tyre warmup procedures. ELF Marc VDS Racing Team's Sam Lowes topped the Day 1 timesheet with a crisp 1:32.126. Meanwhile, Jack Miller made an immediate impression aboard the Pata Maxus Yamaha YZF-R1, setting a 1:32.448 lap that put him squarely in the upper echelon on his WorldSBK debut and confirmed Yamaha's agile chassis traits in tight hairpins."
+        },
+        {
+          "heading": "Day 2: Baldassarri strikes late as Miguel Oliveira showcases BMW potential",
+          "body": "Thursday morning delivered fast track action with Barni Spark's Yari Montella and factory rider Iker Lecuona trading top spots. Miguel Oliveira was a standout performer for ROKiT BMW Motorrad, recording 50 laps and an eye-opening 1:32.106 to finish third overall. In the closing minutes of the afternoon session, Lorenzo Baldassarri fitted fresh rubber to his Team Pata Go Eleven Panigale V4 R and stitched together a flawless 1:31.987, securing the combined test honors."
+        },
+        {
+          "heading": "Technical Takeaways: Cheste's anti-clockwise demands and tyre thermal management",
+          "body": "The 4,005m Circuit Ricardo Tormo features heavy left-hand load and harsh acceleration zones out of slow corners. Ducati machines capitalised on superior mid-corner rotation and drive grip out of the final turn. Yamaha logged extensive mileage with Andrea Locatelli completing 156 laps over two days, while top rookie Franco Morbidelli finished fifth overall (1:32.234) over 72 laps, underscoring an exceptionally compressed 2027 competitive field."
+        }
+      ],
+      "resultTableTitle": "Official Combined Timesheet - 2026-2027 WorldSBK Valencia Test (Dec 9-10, 2026)",
+      "results": [
+        {
+          "pos": "1",
+          "riderOrTeam": "Lorenzo Baldassarri (Team Pata Go Eleven)",
+          "machine": "Ducati Panigale V4 R",
+          "timeOrNote": "1:31.987 (Leader / 66 laps)"
+        },
+        {
+          "pos": "2",
+          "riderOrTeam": "Iker Lecuona (Aruba.it Racing – Ducati)",
+          "machine": "Ducati Panigale V4 R",
+          "timeOrNote": "+0.106 (1:32.093 / 59 laps)"
+        },
+        {
+          "pos": "3",
+          "riderOrTeam": "Miguel Oliveira (ROKiT BMW Motorrad WorldSBK Team)",
+          "machine": "BMW M 1000 RR",
+          "timeOrNote": "+0.119 (1:32.106 / 50 laps)"
+        },
+        {
+          "pos": "4",
+          "riderOrTeam": "Sam Lowes (ELF Marc VDS Racing Team)",
+          "machine": "Ducati Panigale V4 R",
+          "timeOrNote": "+0.139 (1:32.126 / 63 laps / Day 1 Fastest)"
+        },
+        {
+          "pos": "5",
+          "riderOrTeam": "Franco Morbidelli (Aruba.it Racing – Ducati)",
+          "machine": "Ducati Panigale V4 R",
+          "timeOrNote": "+0.247 (1:32.234 / 72 laps / Top Rookie)"
+        },
+        {
+          "pos": "6",
+          "riderOrTeam": "Yari Montella (Barni Spark Racing Team)",
+          "machine": "Ducati Panigale V4 R",
+          "timeOrNote": "+0.336 (1:32.323 / 81 laps)"
+        },
+        {
+          "pos": "7",
+          "riderOrTeam": "Andrea Locatelli (Pata Maxus Yamaha)",
+          "machine": "Yamaha YZF-R1",
+          "timeOrNote": "+0.409 (1:32.396 / 81 laps / 156 total laps)"
+        },
+        {
+          "pos": "8",
+          "riderOrTeam": "Jack Miller (Pata Maxus Yamaha)",
+          "machine": "Yamaha YZF-R1",
+          "timeOrNote": "+0.461 (1:32.448 / 49 laps / Set on Day 1)"
+        },
+        {
+          "pos": "9",
+          "riderOrTeam": "Xavi Vierge (Barni Spark Racing Team)",
+          "machine": "Ducati Panigale V4 R",
+          "timeOrNote": "+0.464 (1:32.451 / 56 laps)"
+        },
+        {
+          "pos": "10",
+          "riderOrTeam": "Brad Binder (ROKiT BMW Motorrad WorldSBK Team)",
+          "machine": "BMW M 1000 RR",
+          "timeOrNote": "+0.534 (1:32.521 / 60 laps)"
+        },
+        {
+          "pos": "11",
+          "riderOrTeam": "Stefano Manzi (GYTR GRT Yamaha WorldSBK Team)",
+          "machine": "Yamaha YZF-R1",
+          "timeOrNote": "+0.568 (1:32.555 / 69 laps)"
+        },
+        {
+          "pos": "12",
+          "riderOrTeam": "Albert Arenas (Team Pata Go Eleven)",
+          "machine": "Ducati Panigale V4 R",
+          "timeOrNote": "+0.642 (1:32.629 / 45 laps)"
+        },
+        {
+          "pos": "13",
+          "riderOrTeam": "Michael van der Mark (BMW Motorrad Test Team)",
+          "machine": "BMW M 1000 RR",
+          "timeOrNote": "+0.864 (1:32.851 / 66 laps)"
+        },
+        {
+          "pos": "14",
+          "riderOrTeam": "Remy Gardner (GYTR GRT Yamaha WorldSBK Team)",
+          "machine": "Yamaha YZF-R1",
+          "timeOrNote": "+1.113 (1:33.100 / 45 laps)"
+        }
+      ],
+      "catDialogues": [
+        {
+          "speaker": "marc",
+          "text": "What a performance at Valencia! Cold 8°C mornings made track conditions treacherous early on, but Baldassarri nailed an unreal 1:31.987 right before the chequered flag on Day 2. Perfect drive out of the final sweeping left-hander!"
+        },
+        {
+          "speaker": "suzuka",
+          "text": "Sam Lowes topped Day 1 with a 1:32.126, while Jack Miller turned heads early with a 1:32.448 on the Yamaha. By Thursday afternoon, Lecuona (1:32.093) and Oliveira (1:32.106) turned up the heat, and rookie Franco Morbidelli slotted into fifth with an impressive 1:32.234!"
+        },
+        {
+          "speaker": "naomi",
+          "text": "The anti-clockwise layout of Cheste punishes the left side of the rear tyre. Seeing Oliveira clock a 1:32.106 on the BMW M 1000 RR proves their chassis balance and swingarm pivot updates are working properly. N-not that I'm getting sentimental over BMW's engineering, alright?! A-anyway, someone brought freshly baked Valencia orange tart to the paddock garage... if you guys want, we can share it once the wrenches are wiped clean..."
+        },
+        {
+          "speaker": "marc",
+          "text": "Count me in, Naomi! Locatelli did an astonishing 156 laps across both days to lock down solid baseline electronics, and Miller showed immediate speed on the YZF-R1. The countdown to the 2027 WorldSBK championship is officially on fire!"
+        }
+      ],
+      "diagram": {
+        "tag": "Pace Comparison",
+        "title": "2026-2027 WorldSBK Valencia Test Combined Lap Analysis",
+        "caption": "Key times and performance splits recorded across two days at Circuit Ricardo Tormo",
+        "panels": [
+          {
+            "statusType": "good",
+            "statusLabel": "Overall Leader",
+            "title": "L. Baldassarri (Ducati)",
+            "caption": "Sole lap in the 1:31 bracket (1:31.987). Supreme drive across sectors 2 through 4.",
+            "keyMetric": "1:31.987",
+            "badge": "P1"
+          },
+          {
+            "statusType": "detail",
+            "statusLabel": "Top 3 Hunt",
+            "title": "I. Lecuona & M. Oliveira",
+            "caption": "Trailing by +0.106s and +0.119s respectively. Immediate competitive pace on BMW debut.",
+            "keyMetric": "< 0.12s Gap",
+            "badge": "P2-P3"
+          },
+          {
+            "statusType": "detail",
+            "statusLabel": "Grid Density",
+            "title": "Top 12 within 0.642s",
+            "caption": "Spanning from Baldassarri down to Albert Arenas in 12th position.",
+            "keyMetric": "0.642s",
+            "badge": "Top 12"
+          }
+        ]
+      }
+    }
+  }
+}
