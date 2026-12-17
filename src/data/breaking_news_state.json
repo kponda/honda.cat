@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "lastScoutedAt": "2026-12-10T01:26:20.093658+00:00",
+  "lastScoutedAt": "2026-12-17T21:05:27.477319+00:00",
   "dailyPublishedCount": {
     "2026-11-28": 1,
     "2026-11-29": 2,
@@ -12,9 +12,35 @@
     "2026-12-07": 1,
     "2026-12-08": 2,
     "2026-12-09": 1,
-    "2026-12-10": 1
+    "2026-12-10": 1,
+    "2026-12-17": 1
   },
   "events": [
+    {
+      "canonicalEventKey": "2026-12-17-raul-fernandez-signs-factory-ducati-replacing-marc-marquez",
+      "eventType": "transfer",
+      "primaryEntities": [
+        "Raul Fernandez",
+        "Ducati Lenovo Team",
+        "Ducati Corse",
+        "Pedro Acosta",
+        "Trackhouse Racing",
+        "Marc Marquez",
+        "MotoGP"
+      ],
+      "headlineJa": "【MotoGP電撃決定】ラウル・フェルナンデスがドゥカティ・レノボへ電撃移籍！引退マルク・マルケスの後任としてペドロ・アコスタと新世代ファクトリー体制結成（2027-2028）",
+      "headlineEn": "Raul Fernandez Signs with Ducati Lenovo Team to Replace Marc Marquez Alongside Pedro Acosta for 2027-2028 MotoGP Seasons",
+      "impactScore": 94,
+      "sensitivityLevel": "normal",
+      "status": "published",
+      "firstDetectedAt": "2026-12-17T20:57:37.443561+00:00",
+      "publishedAt": "2026-12-17",
+      "articleId": "2026-12-17-breaking-raul-fernandez-ducati-lenovo-2027-2028-marquez-replacem",
+      "sourceUrls": [
+        "https://www.motogp.com/en/news/2026/12/17/raul-fernandez-to-be-pedro-acostas-teammate-at-the-ducati-lenovo-team-for-the-2027-and-2028-seasons/1270450",
+        "https://www.ducati.com/ww/en/racing/motogp/home"
+      ]
+    },
     {
       "canonicalEventKey": "2026-12-09-barcelona-circuit-postpones-marc-marquez-title-celebration",
       "eventType": "circuit_major",
