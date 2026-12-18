@@ -3294,10 +3294,11 @@
       "snsUrl": "https://x.com/HSR_KYUSHU",
       "verifiedSource": "HSR九州公式カレンダー (rms.co.jp/kumamoto/hsr/event/2025/12/745/)",
       "publicationState": {
-        "previewPublished": false,
+        "previewPublished": true,
         "resultStatus": "pending",
         "resultArticleId": null,
-        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00",
+        "previewArticleId": "2026-12-18-preview-2026-12-18-japan-weekend-endurance-hsr-akigase"
       }
     },
     {
@@ -3329,9 +3330,10 @@
       "snsUrl": "https://x.com/rentai_official",
       "verifiedSource": "Let's レン耐！公式 (rentai.takuma-gp.com)",
       "publicationState": {
-        "previewPublished": false,
+        "previewPublished": true,
         "resultStatus": "pending",
-        "lastCheckedAt": "2026-12-01T14:57:41+00:00"
+        "lastCheckedAt": "2026-12-01T14:57:41+00:00",
+        "previewArticleId": "2026-12-18-preview-2026-12-18-japan-weekend-endurance-hsr-akigase"
       }
     },
     {
