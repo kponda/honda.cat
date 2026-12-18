@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "lastScoutedAt": "2026-12-17T21:05:27.477319+00:00",
+  "lastScoutedAt": "2026-12-18T21:07:01.430990+00:00",
   "dailyPublishedCount": {
     "2026-11-28": 1,
     "2026-11-29": 2,
@@ -13,9 +13,34 @@
     "2026-12-08": 2,
     "2026-12-09": 1,
     "2026-12-10": 1,
-    "2026-12-17": 1
+    "2026-12-17": 1,
+    "2026-12-18": 1
   },
   "events": [
+    {
+      "canonicalEventKey": "2026-12-18-sdg-team-harc-pro-honda-2027-all-japan-lineup",
+      "eventType": "transfer",
+      "primaryEntities": [
+        "SDG Team HARC-PRO.Honda",
+        "Yuki Kunii",
+        "Amon Odaki",
+        "Teppei Nagoe",
+        "Aiki Iyoshi",
+        "Seiryu Ikegami",
+        "MFJ All-Japan Road Race Championship"
+      ],
+      "headlineJa": "【全日本ロード 2027体制発表】名門SDG Team HARC-PRO.Hondaが新布陣を発表！JSB國井勇輝の継続、引退の名越哲平に代わり小田喜阿門がST1000昇格、ST600には井吉亜衣稀と新星・池上聖竜が加入",
+      "headlineEn": "SDG Team HARC-PRO.Honda Unveils 2027 All-Japan Lineup: Yuki Kunii Retained in JSB1000, Amon Odaki Steps Up to ST1000, New Roster for ST600",
+      "impactScore": 82,
+      "sensitivityLevel": "normal",
+      "status": "published",
+      "firstDetectedAt": "2026-12-18T20:57:30.371397+00:00",
+      "publishedAt": "2026-12-18",
+      "articleId": "2026-12-18-breaking-sdg-team-harc-pro-honda-unveils-2027-all-japan-lineup",
+      "sourceUrls": [
+        "https://news.webike.net/motorcycle-sports/sdg-harc-pro-2027/"
+      ]
+    },
     {
       "canonicalEventKey": "2026-12-17-raul-fernandez-signs-factory-ducati-replacing-marc-marquez",
       "eventType": "transfer",
