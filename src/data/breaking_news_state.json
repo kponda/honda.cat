@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "lastScoutedAt": "2026-12-19T02:02:41.975806+00:00",
+  "lastScoutedAt": "2026-12-19T10:42:31.791499+00:00",
   "dailyPublishedCount": {
     "2026-11-28": 1,
     "2026-11-29": 2,
@@ -15,9 +15,34 @@
     "2026-12-10": 1,
     "2026-12-17": 1,
     "2026-12-18": 1,
-    "2026-12-19": 1
+    "2026-12-19": 2
   },
   "events": [
+    {
+      "canonicalEventKey": "2026-12-19-mfj-moto-awards-2026-mizuno-nakasuga-farewell-tribute",
+      "eventType": "retirement",
+      "primaryEntities": [
+        "MFJ",
+        "Katsuyuki Nakasuga",
+        "Ryo Mizuno",
+        "Takumi Takahashi",
+        "Mamoru Moriwaki",
+        "Hiroyuki Kawasaki",
+        "Tokyo Port City Takeshiba"
+      ],
+      "headlineJa": "【MFJ表彰式】『MFJ MOTO AWARDS 2026』開催！新王者・水野涼が誓いの登壇、現役引退の絶対王者・中須賀克行へ特別功労杯授与、モリワキ創業者・森脇護ら殿堂入り",
+      "headlineEn": "MFJ Moto Awards 2026: Ryo Mizuno Crowned JSB1000 Champion, Retiring Legend Katsuyuki Nakasuga Honored with Special Tribute Cup, Mamoru Moriwaki Inducted into Hall of Fame",
+      "impactScore": 90,
+      "sensitivityLevel": "tribute_respectful",
+      "status": "published",
+      "firstDetectedAt": "2026-12-19T10:29:36.589782+00:00",
+      "publishedAt": "2026-12-19",
+      "articleId": "2026-12-19-breaking-mfj-moto-awards-2026-mizuno-nakasuga-tribute",
+      "sourceUrls": [
+        "https://www.mfj.or.jp/2026/08/21/90852/",
+        "https://www.mfj.or.jp/2026/12/16/92110/"
+      ]
+    },
     {
       "canonicalEventKey": "2026-12-16-hrc-msi-racing-team-global-partnership-moto2-moto3",
       "eventType": "factory_entry_exit",
