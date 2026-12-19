@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "lastScoutedAt": "2026-12-18T21:07:01.430990+00:00",
+  "lastScoutedAt": "2026-12-19T02:02:41.975806+00:00",
   "dailyPublishedCount": {
     "2026-11-28": 1,
     "2026-11-29": 2,
@@ -14,9 +14,34 @@
     "2026-12-09": 1,
     "2026-12-10": 1,
     "2026-12-17": 1,
-    "2026-12-18": 1
+    "2026-12-18": 1,
+    "2026-12-19": 1
   },
   "events": [
+    {
+      "canonicalEventKey": "2026-12-16-hrc-msi-racing-team-global-partnership-moto2-moto3",
+      "eventType": "factory_entry_exit",
+      "primaryEntities": [
+        "Honda Racing Corporation",
+        "HRC",
+        "MSi Racing Team",
+        "MotoGP",
+        "Moto2",
+        "Moto3"
+      ],
+      "headlineJa": "【HRC電撃提携】ホンダ・レーシングが名門MSi Racingと2027年からの新パートナーシップ締結を発表！Moto4からMoto3・Moto2まで世界最高峰への若手育成網をグローバル展開へ",
+      "headlineEn": "HRC and MSi Racing Team Forge Global Partnership for 2027 to Develop Next-Generation Grand Prix Talent Across Moto4, Moto3 and Moto2",
+      "impactScore": 79,
+      "sensitivityLevel": "normal",
+      "status": "published",
+      "firstDetectedAt": "2026-12-19T01:54:34.422994+00:00",
+      "publishedAt": "2026-12-19",
+      "articleId": "2026-12-19-breaking-hrc-msi-racing-global-partnership-2027",
+      "sourceUrls": [
+        "https://honda.racing/motogp",
+        "https://honda.racing/ja"
+      ]
+    },
     {
       "canonicalEventKey": "2026-12-18-sdg-team-harc-pro-honda-2027-all-japan-lineup",
       "eventType": "transfer",
