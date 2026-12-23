@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "lastScoutedAt": "2026-12-19T10:42:31.791499+00:00",
+  "lastScoutedAt": "2026-12-23T12:09:07.702068+00:00",
   "dailyPublishedCount": {
     "2026-11-28": 1,
     "2026-11-29": 2,
@@ -15,9 +15,32 @@
     "2026-12-10": 1,
     "2026-12-17": 1,
     "2026-12-18": 1,
-    "2026-12-19": 2
+    "2026-12-19": 2,
+    "2026-12-23": 1
   },
   "events": [
+    {
+      "canonicalEventKey": "2026-12-22-alvaro-bautista-signs-strack-racing-ducati-motoamerica",
+      "eventType": "transfer",
+      "primaryEntities": [
+        "Alvaro Bautista",
+        "Strack Racing",
+        "Ducati",
+        "MotoAmerica",
+        "WorldSBK"
+      ],
+      "headlineJa": "【電撃移籍】2冠王者アルバロ・バウティスタが全米最高峰MotoAmericaへ電撃参戦！Strack Racingとドゥカティ・パニガーレV4 Rで2027年タイトル奪取へ",
+      "headlineEn": "Álvaro Bautista Joins Strack Racing and Ducati for 2027 MotoAmerica Superbike Championship",
+      "impactScore": 92,
+      "sensitivityLevel": "normal",
+      "status": "published",
+      "firstDetectedAt": "2026-12-23T12:00:15.533543+00:00",
+      "publishedAt": "2026-12-23",
+      "articleId": "2026-12-23-bautista-motoamerica-2027-strack-racing-ducati",
+      "sourceUrls": [
+        "https://www.worldsbk.com/en/news"
+      ]
+    },
     {
       "canonicalEventKey": "2026-12-19-mfj-moto-awards-2026-mizuno-nakasuga-farewell-tribute",
       "eventType": "retirement",
