@@ -119,7 +119,7 @@
   },
   "locales": {
     "ja": {
-      "title": "【ナオミのサーキット整備塾 #5】「カチッ」の後に追締めするな！トルク＝軸力ではない？フックスの法則・摩擦係数μの罠とトルクレンチの正しい取り扱い",
+      "title": "整備塾 #5　トルクレンチで追い締めを避ける理由",
       "subtitle": "トルクの90%は摩擦に消える！？乾式（ドライ）と給油（ウェット）で軸力が倍増する恐怖、プレセット型の中央レンジ活用とゼロ保管の鉄則",
       "summary": "整備塾第5回は、ピット作業の最重要計測工具『トルクレンチとボルト締結力学』。締め付けトルク（T）とボルトを伸ばす軸力（F）の決定的な違い、トルクの9割を食いつぶすネジ山摩擦係数μの罠、脱脂指定ボルトに油を塗るとネジがちぎれる理由、カチッの後の二度締め厳禁、そしてスプリングのへたりを防ぐ最低目盛保管ルールを黒猫ナオミが徹底指導します。",
       "highlightPoint": "トルクの約90%は摩擦熱に消費され軸力になるのは約10%！ドライ指定にオイルを塗ると軸力が2倍に跳ね上がりネジ山を破壊する！カチッと鳴った瞬間に力を抜き、保管時は必ず最低トルクに戻すのが鉄則！",
@@ -186,7 +186,7 @@
       ]
     },
     "ca": {
-      "title": "[Taller de Circuit de la Naomi #5] Mai Feu Doble Clic a la Dinamomètrica! Tensió Axial, Fricció μ i Manteniment de l'Eina",
+      "title": "Taller #5: Per què cal parar quan la clau dinamomètrica fa clic",
       "subtitle": "El 90% del parell es perd per fricció! El perill d'engreixar rosques seques, el rang central de mesura i la regla de tornar a zero",
       "summary": "Cinquè capítol del nostre taller de manteniment dedicat a l'eina reina del box: la clau dinamomètrica. Descobrim per què parell de collat no és el mateix que tensió axial de cargol (Llei de Hooke), com l'oli pot duplicar la força de tracció i arrencar una rosca d'alumini, per què està totalment prohibit collar dues vegades després del primer 'clic' i com guardar la clau al parell mínim per no destensar la molla interna.",
       "highlightPoint": "Aproximadament el 90% del parell aplicat es perd en vèncer la fricció; només el 10% crea tensió axial! Posar oli en un cargol dissenyat per anar sec duplica la tensió i rebenta la rosca. Afluixeu sempre la clau al mínim abans de guardar-la!",
@@ -253,7 +253,7 @@
       ]
     },
     "en": {
-      "title": "[Naomi's Track Garage Clinic #5] Never Double-Click a Torque Wrench! Torque vs. Clamp Force, Friction Traps & Calibration Care",
+      "title": "Workshop #5: Why to stop at the torque wrench click",
       "subtitle": "90% of torque is lost to friction! The hazard of oiling dry threads, utilizing the 30%–80% sweet spot, and the zero-storage law",
       "summary": "Clinic #5 dissects the most critical precision instrument in the paddock: the click-type torque wrench and fastener mechanics. Learn why rotational torque does not equal clamping force (Hooke's Law), how thread friction consumes 90% of wrench effort, why lubing dry-spec fasteners shears bolts in half, why double-clicking over-torques threads by 15%+, and why returning to minimum torque preserves factory calibration.",
       "highlightPoint": "Roughly 90% of wrench torque is consumed by friction, leaving only ~10% converted into clamping force! Oiling dry-spec bolts spikes tension by up to 200%, stripping aluminum castings. Stop pushing the instant it clicks, and always unwind to minimum torque for storage!",

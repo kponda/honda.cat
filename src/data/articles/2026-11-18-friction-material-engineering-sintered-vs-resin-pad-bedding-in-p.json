@@ -147,7 +147,7 @@
   },
   "locales": {
     "ja": {
-      "title": "【ナオミのサーキット整備塾 #7】ローターを噛み砕く制動力！ブレーキパッド摩擦材工学「シンタードメタル vs セミメタル/レジン」のμ-T特性と初期焼き入れ（ベッドイン）の極意",
+      "title": "整備塾 #7　ブレーキパッドの摩擦材と制動力",
       "subtitle": "高温600℃超の剪断破壊耐性・トランスファー被膜定着プロトコル・バックプレート熱反り限界0.15mm測定",
       "summary": "新品パッドを装着して直後に全開制動をかけると、ローターの熱歪みと即座のフェードを招く。金属焼結材（シンタード）と有機結合材（レジン）の根本的な材質相違、μ-T曲線のメカニズム、分子レベルで均一なトランスファー被膜を形成するベッドイン手順、バックプレートの熱反り許容限界（0.15mm）を九州のベテランメカニック猫・ナオミが徹底解説する。",
       "highlightPoint": "シンタードとレジンの熱分解挙動の違いを理解し、高温停止による局所焼き付き（パッドインプリント）を防ぎながら均一なトランスファー被膜を形成すること。",
@@ -243,7 +243,7 @@
       }
     },
     "ca": {
-      "title": "【Clínica de Taller de Circuit de la Naomi #7】Enginyeria de materials de fricció de pastilles de fre: metall sinteritzat vs. semimetall/resina, corbes μ-T i el protocol precís de rodatge tèrmic (bedding-in)",
+      "title": "Taller #7: Materials de les pastilles i potència de frenada",
       "subtitle": "Resistència a la cisallament a més de 600 °C, formació de la pel·lícula de transferència i tolerància de deformació de la placa de 0,15 mm",
       "summary": "Muntar pastilles noves i aplicar frenades a fons d'immediat provoca distorsió tèrmica al disc i pèrdua sobtada d'eficàcia (fade). La gata mecànica de Kyushu, la Naomi, desglossa les diferències microscòpiques entre compostos sinteritzats i de resina, la dinàmica de la corba μ-T, el procés de rodatge tèrmic per crear una pel·lícula de transferència homogènia i el límit de deformació de la placa de suport (0,15 mm).",
       "highlightPoint": "Comprendre la degradació per piròlisi de les resines enfront de l'estabilitat del sinteritzat a alta temperatura, i evitar marques puntuals (pad imprint) per bloqueig estàtic en calent.",
@@ -339,7 +339,7 @@
       }
     },
     "en": {
-      "title": "【Naomi's Track Garage Clinic #7】Brake Pad Friction Material Engineering: Sintered Metal vs. Semi-Metallic/Resin, μ-T Dynamics & the Art of High-Temperature Bedding-in",
+      "title": "Workshop #7: How brake pad materials affect stopping power",
       "subtitle": "600°C+ Shear Resistance, Transfer Layer Kinetics, and 0.15 mm Backplate Warpage Limits",
       "summary": "Threshold braking on brand-new pads triggers severe disc distortion and immediate flash fade. Kyushu veteran mechanic cat Naomi breaks down the fundamental tribological differences between sintered metal and resin composites, μ-T friction curves, proper thermal bedding-in protocols for transfer layer deposition, and the critical 0.15 mm backplate warpage ceiling.",
       "highlightPoint": "Understanding resin pyrolytic outgassing versus sintered shear stability, while eliminating pad imprint judder through strictly disciplined post-braking protocols.",

@@ -91,7 +91,7 @@
   },
   "locales": {
     "ja": {
-      "title": "【ナオミのサーキット整備塾 #3】タイムとグリップを支配する「温間空気圧」の熱力学！ゲイ＝リュサックの法則・ウォーマー80℃管理・エアゲージ校正",
+      "title": "整備塾 #3　タイヤの温間空気圧とグリップの関係",
       "subtitle": "冷間200kPaが走ると245kPaに化ける！？温度+10℃で+7〜10kPaの物理計算と水蒸気膨張の罠、ピット帰還即計測のルーティン",
       "summary": "整備塾第3回は、ラップタイムと転倒防止の鍵を握る『タイヤ空気圧の科学』。冷間と温間のギャップを生む熱力学（ゲイ＝リュサックの法則）、温度10℃あたり約7〜10kPa変化の計算式、タイヤウォーマーで芯まで温める45〜60分の時間管理、コンプレッサーの水分が招く内圧のブレ、そして高精度エアゲージの校正法を黒猫ナオミがレクチャーします。",
       "highlightPoint": "タイヤ内圧は空気温度が10℃上がると約7〜10kPa上昇する！ウォーマーは表面だけでなくホイールまで熱を行き渡らせる最低45分通電が必須。ピットイン直後5秒以内に測る『温間』こそが真の基準値！",
@@ -158,7 +158,7 @@
       ]
     },
     "ca": {
-      "title": "[Taller de Circuit de la Naomi #3] Termodinàmica de la Pressió en Calent: Llei de Gay-Lussac, Escalfadors a 80°C i Calibratge de Manòmetre",
+      "title": "Taller #3: Com afecta la pressió en calent a l’adherència",
       "subtitle": "De 2,00 bar en fred a 2,45 bar a pista?! Com +10°C augmenten fins a 0,10 bar, la trampa de la humitat i el ritual a pit-lane",
       "summary": "Tercer lliurament del nostre taller de manteniment dedicat a la pressió dels pneumàtics: el factor número u de tracció i seguretat. Expliquem la física dels gasos (Llei de Gay-Lussac), per què cada 10°C d'augment de temperatura incrementen entre 7 i 10 kPa la pressió, la necessitat de tenir els escalfadors endollats 45-60 minuts per escalfar la llanta i el protocol de mesura instantani en entrar a box.",
       "highlightPoint": "La pressió de l'aire augmenta de 7 a 10 kPa (0,07–0,10 bar) per cada 10°C de pujada tèrmica! Els escalfadors a 80°C necessiten un mínim de 45 minuts per escalfar l'aire interior. La pressió en calent mesurada en menys de 30 segons és l'única referència real!",
@@ -225,7 +225,7 @@
       ]
     },
     "en": {
-      "title": "[Naomi's Track Garage Clinic #3] Thermodynamics of Hot Tire Pressures: Gay-Lussac's Law, 80°C Warmers & Gauge Calibration",
+      "title": "Workshop #3: How hot tyre pressure affects grip",
       "subtitle": "How 180 kPa cold balloons to 235 kPa hot! The +7–10 kPa per 10°C formula, moisture steam pitfalls, and pit lane measurement rituals",
       "summary": "Clinic #3 dives into the physics governing tire grip and safety: hot pressure thermodynamics. Learn Gay-Lussac's constant-volume gas law, calculate the real ~7–10 kPa (1.0–1.4 psi) pressure rise per 10°C thermal jump, discover why tire warmers require 45–60 minutes of deep rim heat soak, eliminate compressor moisture traps, and master precision gauge calibration.",
       "highlightPoint": "Internal air pressure rises by roughly 7 to 10 kPa for every 10°C jump in internal temperature! Tire warmers set to 80°C need at least 45 minutes to soak heat into the alloy rim and core air. Measure within 30 seconds of entering pit lane!",
