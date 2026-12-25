@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { sections, formats } from '../../data/editorial';
 import Header from '../../components/Header.astro';
 import CatDialogueBox from '../../components/CatDialogueBox.astro';
 import SnsEmbedSection from '../../components/SnsEmbedSection.astro';
@@ -7,7 +9,7 @@ import MaintenanceDiagram from '../../components/MaintenanceDiagram.astro';
 import ChuruSupportCard from '../../components/ChuruSupportCard.astro';
 import Footer from '../../components/Footer.astro';
 import { getAllArticles, type ArticleData } from '../../data/articles';
-import { CAT_TEAM, UI_TEXT, type Lang } from '../../data/i18n';
+import { CAT_TEAM, type Lang } from '../../data/i18n';
 
 export function getStaticPaths() {
   const articles = getAllArticles();
@@ -24,9 +26,14 @@ interface Props {
 const { article } = Astro.props;
 const cat = CAT_TEAM[article.featuredCat] || CAT_TEAM.marc;
 const langs: Lang[] = ['ja', 'ca', 'en'];
-const catLabel = UI_TEXT.categories[article.category];
-const typeLabel = UI_TEXT.articleTypes[article.articleType];
-const isBreaking = article.articleType === 'breaking';
+const catLabel = sections[article.category];
+const typeLabel = formats[article.articleType];
+const related = getAllArticles()
+  .filter(item => item.slug !== article.slug && item.category === article.category)
+  .slice(0, 3);
+const toc = { ja: 'この記事の目次', en: 'Contents', ca: 'Índex' };
+const more = { ja: '関連記事', en: 'Read more', ca: 'Articles relacionats' };
+const talk = { ja: '猫の記者たちの座談会', en: 'Paddock talk', ca: 'Tertúlia del pàdoc' };
 const articleActiveNav = article.category === 'kyushu' ? 'kyushu' : 'home';
 ---
 
@@ -60,68 +67,37 @@ const articleActiveNav = article.category === 'kyushu' ? 'kyushu' : 'home';
           <span data-i18n="ca">{catLabel.ca}</span>
           <span data-i18n="en">{catLabel.en}</span>
         </a>
-        <span class="bc-sep">/</span>
-        <span class="bc-current" aria-current="page">
-          <span data-i18n="ja">{article.locales.ja.title}</span>
-          <span data-i18n="ca">{article.locales.ca.title}</span>
-          <span data-i18n="en">{article.locales.en.title}</span>
-        </span>
       </nav>
 
       {langs.map((lang) => {
         const content = article.locales[lang];
         return (
           <article class="article-detail" data-i18n={lang}>
-            <header class="detail-header">
-              <div class="detail-badges">
-                <a
-                  href={`/articles/category/${article.category}/`}
-                  class="badge cat-badge-link"
-                  style={`background: ${cat.badgeColor}; color: #fff;`}
-                  title={`${catLabel[lang]} の記事一覧を見る`}
-                >
-                  <span class="badge-icon">🏷️</span>
-                  <span>{catLabel[lang]}</span>
-                </a>
-                <span
-                  class={`badge ${isBreaking ? 'badge-breaking' : ''}`}
-                  style={isBreaking ? '' : 'background: rgba(255, 183, 3, 0.16); color: var(--accent-gold);'}
-                >
-                  {typeLabel[lang]}
-                </span>
-                <span class="badge" style="background: rgba(255, 255, 255, 0.08);">
-                  📅 {article.publishedAt}
-                </span>
-              </div>
-
-              <h1 class="detail-title">{content.title}</h1>
-              <p class="detail-subtitle">{content.subtitle}</p>
-
-              <div class="event-meta-bar">
-                <div class="meta-item">
-                  <strong>📍 Venue:</strong> {article.eventMeta.venue[lang]}
+            <div class="story-layout">
+            <div class="story">
+              <header>
+                <div class="labels">
+                  <b>{typeLabel[lang]}</b>
+                  <a href={`/articles/category/${article.category}/`}>{catLabel[lang]}</a>
                 </div>
-                <div class="meta-item">
-                  <strong>🌤️ Condition:</strong> {article.eventMeta.weather[lang]}
+                <h1>{content.title}</h1>
+                <div class="byline">
+                  <img width="42" height="42" src={cat.image} alt="" />
+                  <b>{cat.name[lang]}</b>
+                  <time datetime={article.publishedAt}>{article.publishedAt.replaceAll('-', '.')}</time>
                 </div>
-              </div>
-            </header>
-
-            <div class="detail-hero">
-              <img src={article.heroImage} alt={content.title} class="detail-hero-img" />
-            </div>
-
-            <div class={`highlight-banner ${isBreaking ? 'highlight-banner--breaking' : ''}`}>
-              <span class="hl-badge racing-font">
-                {isBreaking ? '🚨 BREAKING NEWS FLASH' : '⚡ PADDOCK SPOTLIGHT'}
-              </span>
-              <p>{content.highlightPoint}</p>
-            </div>
-
+              </header>
+              <img src={article.heroImage} alt={content.title} class="cover" />
+              <p class="lead">{content.summary}</p>
+              <details>
+                <summary>{lang === 'ja' ? '取材メモ' : lang === 'ca' ? 'Notes' : 'Reporter notes'}</summary>
+                <p>{content.highlightPoint}</p>
+                <p>{article.eventMeta.venue[lang]} · {article.eventMeta.weather[lang]}</p>
+              </details>
             <div class="detail-sections">
               {content.sections.map((sec, idx) => (
                 <>
-                  <section class="content-section">
+                  <section class="content-section" id={`${lang}-section-${idx}`}>
                     <h2>{sec.heading}</h2>
                     <p>{sec.body}</p>
                   </section>
@@ -162,20 +138,12 @@ const articleActiveNav = article.category === 'kyushu' ? 'kyushu' : 'home';
 
             <SnsEmbedSection citations={article.snsCitations} lang={lang} />
 
-            <CatDialogueBox dialogues={content.catDialogues} lang={lang} />
+            <div id={`${lang}-talk`}><CatDialogueBox dialogues={content.catDialogues} lang={lang} /></div>
 
             <ChuruSupportCard variant="card" />
 
             {article.tags && article.tags.length > 0 && (
               <div class="article-tags-section">
-                <div class="tags-header">
-                  <span class="tags-icon">🏷️</span>
-                  <span class="tags-title">
-                    {lang === 'ja' && 'この記事の関連タグ'}
-                    {lang === 'ca' && 'Etiquetes relacionades'}
-                    {lang === 'en' && 'Related Tags'}
-                  </span>
-                </div>
                 <div class="tags-cloud">
                   {article.tags.map((tag) => (
                     <a
@@ -206,6 +174,19 @@ const articleActiveNav = article.category === 'kyushu' ? 'kyushu' : 'home';
                 </ul>
               </aside>
             )}
+            </div>
+            <aside class="sidebar">
+              <nav class="toc" aria-label={toc[lang]}>
+                <h2 class="editorial-heading">INDEX <span>{toc[lang]}</span></h2>
+                {content.sections.map((sec, idx) => (
+                  <a href={`#${lang}-section-${idx}`}><em>{String(idx+1).padStart(2,'0')}</em>{sec.heading}</a>
+                ))}
+                <a href={`#${lang}-talk`}><em>{String(content.sections.length+1).padStart(2,'0')}</em>{talk[lang]}</a>
+              </nav>
+              {related.length > 0 && <h2 class="editorial-heading">RELATED <span>{more[lang]}</span></h2>}
+              {related.map(item => <ArticleCard article={item} variant="row" />)}
+            </aside>
+            </div>
           </article>
         );
       })}
@@ -216,169 +197,39 @@ const articleActiveNav = article.category === 'kyushu' ? 'kyushu' : 'home';
 </BaseLayout>
 
 <style>
-  .article-main {
-    padding: 2.5rem 0 4rem;
-  }
-
-  .article-container {
-    max-width: 900px;
-  }
-
-  .breadcrumb {
-    margin-bottom: 1.5rem;
-    font-size: 0.85rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-    color: var(--text-muted);
-  }
-
-  .breadcrumb a {
-    color: var(--accent-gold);
-    transition: color 0.15s ease;
-  }
-
-  .breadcrumb a:hover {
-    color: #fff;
-    text-decoration: underline;
-  }
-
-  .bc-sep {
-    color: var(--text-muted);
-    opacity: 0.6;
-  }
-
-  .bc-current {
-    color: var(--text-secondary);
-    max-width: 450px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .detail-header {
-    margin-bottom: 2rem;
-  }
-
-  .detail-badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 1rem;
-  }
-
-  .detail-title {
-    font-size: clamp(1.6rem, 3.2vw, 2.35rem);
-    font-weight: 900;
-    line-height: 1.35;
-    margin-bottom: 0.75rem;
-  }
-
-  .detail-subtitle {
-    font-size: 1.05rem;
-    color: var(--text-secondary);
-    margin-bottom: 1.25rem;
-  }
-
-  .event-meta-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.25rem;
-    background: var(--bg-secondary);
-    border: 1px solid var(--border-subtle);
-    padding: 0.85rem 1.15rem;
-    border-radius: 0.75rem;
-    font-size: 0.85rem;
-    color: var(--text-secondary);
-  }
-
-  .meta-item strong {
-    color: var(--accent-gold);
-  }
-
-  .detail-hero {
-    border-radius: 1rem;
-    overflow: hidden;
-    border: 1px solid var(--border-subtle);
-    margin-bottom: 1.75rem;
-    background: #10131a;
-  }
-
-  .detail-hero-img {
-    width: 100%;
-    height: 100%;
-    max-height: 410px;
-    object-fit: cover;
-    object-position: center;
-    display: block;
-  }
-
-  .detail-hero-caption {
-    padding: 0.6rem 1rem;
-    font-size: 0.76rem;
-    color: var(--text-muted);
-    background: rgba(0, 0, 0, 0.55);
-    border-top: 1px solid var(--border-subtle);
-  }
-
-  .highlight-banner {
-    background: linear-gradient(135deg, rgba(230, 57, 70, 0.16), rgba(255, 183, 3, 0.12));
-    border-left: 4px solid var(--accent-gold);
-    padding: 1.1rem 1.35rem;
-    border-radius: 0 0.75rem 0.75rem 0;
-    margin-bottom: 2.2rem;
-  }
-
-  .badge-breaking {
-    background: linear-gradient(135deg, #d90429, #ef233c);
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    font-weight: 800;
-  }
-
-  .highlight-banner--breaking {
-    background: linear-gradient(135deg, rgba(217, 4, 41, 0.24), rgba(230, 57, 70, 0.1));
-    border-left-color: #ef233c;
-  }
-
-  .highlight-banner--breaking .hl-badge {
-    color: #ff758f;
-  }
-
-  .hl-badge {
-    display: inline-block;
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: var(--accent-gold);
-    letter-spacing: 0.06em;
-    margin-bottom: 0.25rem;
-  }
-
-  .highlight-banner p {
-    font-weight: 700;
-    font-size: 0.98rem;
-  }
-
-  .detail-sections {
-    display: flex;
-    flex-direction: column;
-    gap: 1.85rem;
-  }
-
-  .content-section h2 {
-    font-size: 1.3rem;
-    font-weight: 800;
-    color: #fff;
-    margin-bottom: 0.65rem;
-    padding-left: 0.75rem;
-    border-left: 3px solid var(--accent-red);
-  }
-
-  .content-section p {
-    font-size: 0.98rem;
-    color: var(--text-secondary);
-    line-height: 1.8;
+  .article-main { padding:26px 0 58px }
+  .article-container { max-width:1190px }
+  .breadcrumb { display:flex; gap:14px; margin-bottom:26px; font-size:13px; color:var(--text-muted) }
+  .breadcrumb a:hover, .toc a:hover { color:var(--accent-red) }
+  .story-layout { display:grid; grid-template-columns:minmax(0,2.45fr) minmax(275px,1fr); gap:5%; overflow-wrap:anywhere }
+  .story { min-width:0 }
+  .labels, .byline { display:flex; align-items:center; gap:12px }
+  .labels { font:bold italic 17px Arial,sans-serif }
+  .labels b { font:bold 12px sans-serif; padding:5px 11px; background:#da1731; color:white }
+  h1 { font-size:clamp(26px,3vw,40px); margin:16px 0 18px; line-height:1.42; text-wrap:balance }
+  .byline { font-size:14px }
+  .byline img { border-radius:50%; object-fit:cover }
+  time { color:var(--text-muted); font:13px Arial; border-left:1px solid var(--border-subtle); padding-left:12px }
+  .cover { display:block; width:100%; border-radius:6px; margin:24px 0 28px }
+  .lead, .content-section, details { max-width:714px; margin-inline:auto }
+  .lead { font-weight:bold; font-size:18px; line-height:1.9 }
+  details { margin-top:18px; font-size:14px; color:var(--text-secondary) }
+  summary { cursor:pointer }
+  .content-section, .story > div[id] { scroll-margin-top:110px }
+  .content-section h2 { font-size:23px; line-height:1.55; margin:44px 0 20px }
+  .content-section h2::after { content:''; display:block; width:48px; height:4px; background:var(--accent-red); margin-top:14px }
+  .content-section p { font-size:17px; line-height:2.05; letter-spacing:.025em; white-space:pre-line }
+  .sidebar h2 { font-size:22px; padding-bottom:14px; border-bottom:2px solid }
+  .toc { margin-bottom:40px }
+  .toc a { display:flex; gap:14px; padding:15px 0; border-bottom:1px solid var(--border-subtle); font-weight:bold; font-size:14px }
+  .toc em { color:var(--accent-red); font:bold italic 16px/1.5 Arial }
+  @media(max-width:900px){
+    .story-layout { display:block }
+    .toc { display:none }
+    .sidebar { margin-top:42px }
+    .content-section h2 { font-size:20px }
+    .content-section p { font-size:16px }
+    .lead { font-size:17px }
   }
 
   .results-box {
@@ -393,7 +244,7 @@ const articleActiveNav = article.category === 'kyushu' ? 'kyushu' : 'home';
     font-size: 1.1rem;
     font-weight: 800;
     margin-bottom: 1rem;
-    color: var(--accent-gold);
+    color: var(--accent-red);
   }
 
   .table-scroll {
@@ -421,13 +272,13 @@ const articleActiveNav = article.category === 'kyushu' ? 'kyushu' : 'home';
 
   .pos-cell {
     font-weight: 700;
-    color: var(--accent-gold);
+    color: var(--accent-red);
     white-space: nowrap;
   }
 
   .team-cell {
     font-weight: 700;
-    color: #fff;
+    color: var(--text-primary);
   }
 
   .note-cell {
@@ -458,51 +309,12 @@ const articleActiveNav = article.category === 'kyushu' ? 'kyushu' : 'home';
   }
 
   .fact-sources a {
-    color: var(--accent-gold);
+    color: var(--accent-red);
     text-decoration: underline;
     text-underline-offset: 3px;
   }
 
-  .cat-badge-link {
-    text-decoration: none;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
-  }
-
-  .cat-badge-link:hover {
-    transform: translateY(-2px) scale(1.04);
-    filter: brightness(1.2);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-  }
-
-  .badge-icon {
-    font-size: 0.85em;
-  }
-
-  .article-tags-section {
-    margin: 2.25rem 0 1.5rem;
-    background: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-    border-radius: 0.85rem;
-    padding: 1.15rem 1.35rem;
-  }
-
-  .tags-header {
-    display: flex;
-    align-items: center;
-    gap: 0.45rem;
-    margin-bottom: 0.85rem;
-    font-size: 0.88rem;
-    font-weight: 700;
-    color: var(--accent-gold);
-  }
-
-  .tags-icon {
-    font-size: 1rem;
-  }
+  .article-tags-section { margin:32px 0 }
 
   .tags-cloud {
     display: flex;
@@ -524,7 +336,7 @@ const articleActiveNav = article.category === 'kyushu' ? 'kyushu' : 'home';
   }
 
   .tag-chip:hover {
-    color: var(--accent-gold);
+    color: var(--accent-red);
     border-color: rgba(255, 183, 3, 0.45);
     background: rgba(255, 183, 3, 0.12);
     transform: translateY(-2px);

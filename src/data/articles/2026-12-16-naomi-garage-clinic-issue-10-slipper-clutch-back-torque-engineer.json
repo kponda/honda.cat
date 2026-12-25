@@ -142,7 +142,7 @@
   },
   "locales": {
     "ja": {
-      "title": "【ナオミのサーキット整備塾 #10】急減速シフトダウンでリアが暴れるな！スリッパークラッチの斜めカム機構とバックトルク制御の工学",
+      "title": "整備塾 #10　スリッパークラッチが減速時の後輪を安定させる仕組み",
       "subtitle": "斜角カムの幾何学スラスト力からスタックハイト公差±0.05mmシム調律、JASO MA2指定油管理まで徹底解剖",
       "summary": "ストレートエンドの急減速でシフトダウンした瞬間、リアタイヤが激しくホッピングしてラインを外す——その原因は逆駆動トルク（バックトルク）によるタイヤ摩擦円の破綻だ。本稿では、斜角カムスロープ（30°〜45°）が軸方向スラスト力へ変換する半クラッチ発生の幾何学、ダイヤフラム／コイルスプリングによるイニシャル荷重調整、クラッチ総厚（スタックハイト）測定とJASO MA2規格オイル管理まで、徹底的に解剖する。",
       "highlightPoint": "逆駆動トルクを斜角カムで軸方向スラスト力へ逃がす力学方程式 F_axial = T_back / [R_cam * (tanθ + μ_cam)] と、スタックハイト測定公差±0.05mmのシム調整術を完全解説。",
@@ -248,7 +248,7 @@
       }
     },
     "ca": {
-      "title": "【Clínica de Garatge de la Naomi #10】Que la Roda Posterior No Salti en Reduccions Salvatges! Enginyeria de Càmeres Rampa i Control de Parell Invers a l'Embragatge Antiribot",
+      "title": "Taller #10: Com l’embragatge antirebot estabilitza la roda del darrere",
       "subtitle": "De la cinemàtica d'empenta axial a la tolerància de ±0,05 mm del paquet de discs i l'especificació d'oli JASO MA2",
       "summary": "Quan redueixes marxes a la frenada de final de recta, la roda posterior rebota violentament i perd la traçada: la causa és la saturació del cercle de fricció pel parell invers del fre motor. Aquest article analitza la cinemàtica de les rampes còniques (30°-45°) que converteixen el parell en empenta axial per generar un patinament controlat, el reglatge de precàrrega amb molles Belleville/espirals, el mesurament del gruix total del paquet i la gestió d'oli segons JASO MA2.",
       "highlightPoint": "Explicació exhaustiva de l'equació de força axial en rampa F_axial = T_back / [R_cam * (tanθ + μ_cam)] i el calat precís del gruix del paquet amb tolerància de ±0,05 mm.",
@@ -354,7 +354,7 @@
       }
     },
     "en": {
-      "title": "【Naomi's Track Garage Clinic #10】Tame the Rear Under Violent Downshifts! Slipper Clutch Ramp Cam Kinematics & Back-Torque Limiter Engineering",
+      "title": "Workshop #10: How a slipper clutch steadies the rear wheel",
       "subtitle": "From ramp-induced axial thrust dynamics to ±0.05 mm stack height shimming and JASO MA2 lubrication governance",
       "summary": "When hammering downshifts at the end of the straight, violent rear-wheel hop throws your corner entry off line—a direct failure caused by engine braking back-torque overwhelming the tire friction circle. This guide breaks down the kinematics of angled cam ramps (30°–45°) converting reverse torque into axial thrust for controlled slip, spring preload tuning with coil/Belleville springs, total clutch pack stack height measurement, and JASO MA2 oil management.",
       "highlightPoint": "Comprehensive breakdown of the ramp axial thrust equation F_axial = T_back / [R_cam * (tanθ + μ_cam)] and precision clutch stack height shimming within ±0.05 mm tolerance.",

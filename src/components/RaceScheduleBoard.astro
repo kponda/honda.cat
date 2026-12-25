@@ -935,7 +935,7 @@ const weekdays = [
   .cat-badge-endurance-fun {
     background: rgba(199, 125, 255, 0.15);
     border-color: rgba(199, 125, 255, 0.45);
-    color: #e0aaff;
+    color: var(--accent-naomi);
   }
 
   /* Monthly Calendars Grid */
@@ -1127,7 +1127,7 @@ const weekdays = [
   }
 
   :global(.cal-tip-inner) {
-    background: rgba(16, 18, 27, 0.98);
+    background: var(--bg-secondary);
     backdrop-filter: blur(14px);
     border: 1px solid rgba(255, 255, 255, 0.18);
     border-left: 4px solid var(--accent-gold);
@@ -1183,7 +1183,7 @@ const weekdays = [
   }
   :global(.cal-tip-cat-pill.cat-pill-endurance-fun) {
     background: rgba(199, 125, 255, 0.2);
-    color: #e0aaff;
+    color: var(--accent-naomi);
   }
 
   :global(.cal-tip-close) {
@@ -1202,7 +1202,7 @@ const weekdays = [
   }
 
   :global(.cal-tip-close:hover) {
-    color: #fff;
+    color: var(--text-primary);
     border-color: var(--accent-gold);
   }
 
@@ -1216,7 +1216,7 @@ const weekdays = [
     font-size: 0.94rem;
     font-weight: 900;
     line-height: 1.38;
-    color: #fff;
+    color: var(--text-primary);
     margin: 0;
   }
 
@@ -1251,8 +1251,8 @@ const weekdays = [
   }
 
   :global(.cal-tip-btn.primary) {
-    background: var(--accent-gold);
-    color: #111;
+    background: var(--text-primary);
+    color: var(--bg-primary);
   }
 
   :global(.cal-tip-btn.primary:hover) {
@@ -1261,7 +1261,7 @@ const weekdays = [
 
   :global(.cal-tip-btn.secondary) {
     background: rgba(255, 255, 255, 0.1);
-    color: #fff;
+    color: var(--text-primary);
     border: 1px solid rgba(255, 255, 255, 0.18);
   }
 
@@ -1277,7 +1277,7 @@ const weekdays = [
   }
 
   :global(.cal-tip-btn.ghost:hover) {
-    color: #fff;
+    color: var(--text-primary);
     border-color: rgba(255, 255, 255, 0.35);
   }
 
@@ -1410,7 +1410,7 @@ const weekdays = [
   .source-pill:hover {
     background: rgba(255, 183, 3, 0.24);
     border-color: var(--accent-gold);
-    color: #fff;
+    color: var(--text-primary);
   }
 
   .crawler-registry-details {
