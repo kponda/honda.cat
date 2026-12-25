@@ -288,16 +288,6 @@ const pageNumbers = Array.from({ length: totalPages }, (_, i) => i + 1);
   </section>
 </main>
 
-<script>
-  // Center active filter button in mobile horizontal scroll on page load
-  (function () {
-    const activeBtn = document.querySelector('.category-filters .filter-btn.active');
-    if (activeBtn) {
-      activeBtn.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'instant' });
-    }
-  })();
-</script>
-
 <Footer />
 
 
@@ -531,7 +521,7 @@ const pageNumbers = Array.from({ length: totalPages }, (_, i) => i + 1);
 
   .articles-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
     gap: 1.6rem;
   }
 
@@ -575,6 +565,8 @@ const pageNumbers = Array.from({ length: totalPages }, (_, i) => i + 1);
 
   .page-numbers {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     align-items: center;
     gap: 0.4rem;
   }
@@ -632,18 +624,18 @@ const pageNumbers = Array.from({ length: totalPages }, (_, i) => i + 1);
       line-height: 1.55;
     }
 
-    /* Compact horizontal scrolling metrics */
+    /* Wrap metrics within the mobile viewport */
     .archive-metrics {
       display: flex;
-      flex-wrap: nowrap;
+      flex-wrap: wrap;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
       gap: 0.45rem;
       padding-bottom: 0.25rem;
-      margin: 0 -1.25rem;
-      padding-left: 1.25rem;
-      padding-right: 1.25rem;
+      margin: 0;
+      padding-left: 0;
+      padding-right: 0;
     }
 
     .archive-metrics::-webkit-scrollbar {
@@ -656,7 +648,9 @@ const pageNumbers = Array.from({ length: totalPages }, (_, i) => i + 1);
       gap: 0.45rem;
       padding: 0.35rem 0.65rem;
       border-radius: 0.5rem;
-      white-space: nowrap;
+      white-space: normal;
+      max-width: 100%;
+      overflow-wrap: anywhere;
       flex-shrink: 0;
     }
 
@@ -677,15 +671,15 @@ const pageNumbers = Array.from({ length: totalPages }, (_, i) => i + 1);
       gap: 0.75rem;
     }
 
-    /* Mobile 1-row horizontal scrollable category filter chips */
+    /* Wrap category filters on mobile */
     .category-filters-wrapper {
-      margin: 0 -1.25rem;
-      padding: 0 1.25rem;
+      margin: 0;
+      padding: 0;
       position: relative;
     }
 
     .category-filters {
-      flex-wrap: nowrap;
+      flex-wrap: wrap;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
@@ -699,7 +693,9 @@ const pageNumbers = Array.from({ length: totalPages }, (_, i) => i + 1);
 
     .filter-btn {
       flex-shrink: 0;
-      white-space: nowrap;
+      white-space: normal;
+      max-width: 100%;
+      overflow-wrap: anywhere;
       padding: 0.45rem 0.85rem;
       font-size: 0.8rem;
     }

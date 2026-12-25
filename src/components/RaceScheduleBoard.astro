@@ -941,12 +941,12 @@ const weekdays = [
   /* Monthly Calendars Grid */
   .calendar-months-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
     gap: 1.25rem;
   }
 
   .calendar-months-grid.single-month-mode {
-    grid-template-columns: minmax(310px, 680px);
+    grid-template-columns: minmax(min(100%, 310px), 680px);
     justify-content: center;
   }
 
@@ -985,7 +985,7 @@ const weekdays = [
 
   .cal-weekdays-row {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
+    grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 0.25rem;
     margin-bottom: 0.35rem;
     text-align: center;
@@ -1008,7 +1008,7 @@ const weekdays = [
 
   .cal-days-grid {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
+    grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 0.28rem;
   }
 
@@ -1064,6 +1064,7 @@ const weekdays = [
 
   .cal-event-icon-btn {
     appearance: none;
+    max-width: 100%;
     width: 1.75rem;
     height: 1.75rem;
     border-radius: 0.45rem;
@@ -1295,7 +1296,7 @@ const weekdays = [
 
   .schedule-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
     gap: 1.25rem;
     margin-bottom: 1.75rem;
   }

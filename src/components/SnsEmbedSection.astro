@@ -305,7 +305,7 @@ function getYouTubeEmbedUrl(url?: string): string | null {
 
   .sns-cards-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
     gap: 1.4rem;
     align-items: stretch;
   }
