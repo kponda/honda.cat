@@ -106,7 +106,7 @@
   },
   "locales": {
     "ja": {
-      "title": "油膜切れはコンロッド破断のプロローグ！レーシングオイルの動粘度指数（VI）と高温高せん断粘度（HTHS@150℃）の真実",
+      "title": "整備塾 #9　油膜切れを防ぐレーシングオイルの粘度選び",
       "subtitle": "14,000rpmの極限で起きる分子せん断破壊、エステル極性吸着力、そしてクラッチ滑りを防ぐJASO MA2のトライボロジー",
       "summary": "サーキット走行で油圧がタレたり、抜いたオイルがシャバシャバになっていないだろうか？市販乗用車用の粘度表記（SAE 10W-40等）だけでオイルを選ぶと、14,000rpmの超高回転と130℃超の熱負荷ですべり軸受の油膜が破断し、コンロッドがブロックを突き破る大惨事を招く。本稿では動粘度指数（VI）、高温高せん断粘度（HTHS@150℃）、せん断安定性（SSI）、エステル極性吸着、湿式クラッチ摩擦特性（JASO MA2）、そしてMFJ/FIM適合のワイヤリングまで完全解説する。",
       "highlightPoint": "動粘度指数（VI）の数値だけに惑わされるな！14,000rpm・油温130℃超のレーシング環境でコンロッドメタルを守り切るのは、ASTM D4683規格に裏打ちされた高温高せん断粘度（HTHS@150℃ ≥ 3.5 mPa·s）とエステル分子の極性吸着力。そしてミッション保護とクラッチ滑りゼロを両立するJASO MA2認証こそが、サーキットを全開で走り抜くための絶対条件だ。",
@@ -210,7 +210,7 @@
       }
     },
     "ca": {
-      "title": "La pèrdua de pel·lícula d'oli és el preludi de la fractura de biela! La veritat sobre el VI i la viscositat HTHS a 150 °C en olis de competició",
+      "title": "Taller #9: Com triar la viscositat de l’oli per protegir el motor",
       "subtitle": "Cisallament molecular a 14.000 rpm, adsorció polar d'èsters sintètics i tribologia de fricció JASO MA2 per evitar el lliscament de l'embragatge",
       "summary": "Heu vist mai com cau la pressió d'oli als boxs o com l'oli usat sembla aigua sense viscositat? En un circuit, a més de 14.000 rpm i 130 °C, refiar-se només de la viscositat SAE nominal és un suïcidi mecànic: els coixinets de biela entren en lubricació límit i la biela forada el bloc. La Naomi desglossa amb rigor l'índex de viscositat cinemàtica (VI), la viscositat HTHS a 150 °C, l'estabilitat al cisallament (SSI), la polaritat dels èsters i la norma JASO T 903 MA2 per a embragatges humits.",
       "highlightPoint": "A 14.000 rpm i 130 °C, l'única garantia contra la destrucció de la biela és un oli amb un valor HTHS a 150 °C certificat (≥ 3,5 mPa·s), base d'èsters polaritzats i l'homologació de fricció JASO MA2 per protegir l'embragatge i la caixa de canvis.",
@@ -314,7 +314,7 @@
       }
     },
     "en": {
-      "title": "Oil Film Failure Is the Prologue to Conrod Snapping! The Truth About Racing Oil VI and HTHS Viscosity @150°C",
+      "title": "Workshop #9: Choosing racing oil viscosity to protect the oil film",
       "subtitle": "14,000 RPM molecular polymer shear, ester polar adsorption, and JASO MA2 clutch tribology explained",
       "summary": "Have you ever seen your engine oil pressure plummet in pit lane, or drained used oil that flowed like scorched water? On the racetrack at 14,000+ rpm and oil sump temps exceeding 130°C, relying solely on standard passenger-car SAE viscosity labels (like 10W-40) is an invitation to mechanical catastrophe. Crankpin journal bearings drop into boundary lubrication within milliseconds, snapping connecting rods right through the crankcase. Master mechanic Naomi breaks down kinematic Viscosity Index (VI), High Temperature High Shear viscosity (HTHS @150°C), polymer shear stability (SSI), ester molecular polarity, and motorcycle wet clutch tribology under JASO T 903:2016 / 2023 MA2.",
       "highlightPoint": "Do not be deceived by nominal viscosity figures alone. At 14,000 RPM and 130°C+ sump temperatures, crankpin bearings rely strictly on certified HTHS viscosity (@150°C ≥ 3.5 mPa·s) and ester polar adsorption. Combine this with genuine JASO MA2 friction certification and FIM-spec safety wiring to ensure zero clutch slippage and flawless reliability.",

@@ -117,7 +117,7 @@
   },
   "locales": {
     "ja": {
-      "title": "【ナオミのサーキット整備塾 #2】ブレーキタッチを死守せよ！JIS K 2233「ドライ沸点vsウェット沸点」の科学と吸湿メカニズム・確実なエア抜き技法",
+      "title": "整備塾 #2　ブレーキフルードの沸点とベーパーロック",
       "subtitle": "水分3.7%で沸点が75℃も急落！？透明なフルードに潜むベーパーロックの恐怖と、キャリパー奥の気泡を追い出すプロのブリーディング",
       "summary": "整備塾第2回のテーマは、サーキット走行で命に直結する『ブレーキフルードの科学とエア抜き』。JIS規格におけるドライ沸点（230℃以上）とウェット沸点（155℃以上）の決定的な違い、グリコール系の親水性と吸湿メカニズム、レーシングフルードの特性、そして気泡を1粒も残さないワンマンブリーダーの確実なエア抜き手順を黒猫ナオミが叩き込みます。",
       "highlightPoint": "DOT4フルードは水分を約3.7%吸湿するだけで沸点が230℃から155℃へと75℃も大暴落！色は透明でも半年に1回（レーシング用は走行毎）の全量交換・エア抜きが鉄則！",
@@ -184,7 +184,7 @@
       ]
     },
     "ca": {
-      "title": "[Taller de Circuit de la Naomi #2] Salveu el Tacte de Maneta: Ciència del Líquid de Frens JIS (Punt Sec vs Humit) i Purga Professional",
+      "title": "Taller #2: Ebullició del líquid de frens i bloqueig per vapor",
       "subtitle": "Un 3,7% d'humitat desploma el punt d'ebullició en 75°C! Com evitar el Vapor Lock i eliminar fins a l'última bombolla",
       "summary": "Segon lliurament del nostre taller de circuit dedicat a un element vital: la ciència del líquid de frens. Analitzem la norma JIS K 2233 / FMVSS 116, la brutal caiguda de 230°C a 155°C per absorció d'humitat, per què els líquids de competició de 320°C requereixen manteniment constant i el protocol correcte de purga per no emulsionar el circuit.",
       "highlightPoint": "Amb només un 3,7% d'aigua absorbida, el líquid DOT 4 perd 75°C de resistència tèrmica! Encara que el líquid sembli nou i transparent, la purga i substitució abans de rodar és innegociable!",
@@ -251,7 +251,7 @@
       ]
     },
     "en": {
-      "title": "[Naomi's Track Garage Clinic #2] Defend Your Brake Lever Feel! JIS K 2233 Dry vs. Wet Boiling Points, Moisture Physics & Pro Bleeding",
+      "title": "Workshop #2: Brake fluid boiling points and vapour lock",
       "subtitle": "A 3.7% moisture intake cuts boiling temp by 75°C! Unmasking the vapor lock threat hidden in clear fluid and banishing caliper bubbles",
       "summary": "Clinic #2 tackles the life-and-death topic of brake fluid science and bleed technique. Master the crucial difference between JIS DOT 4 dry (230°C+) and wet (155°C+) boiling thresholds, understand why hygroscopic glycol drinks ambient humidity, avoid racing fluid pitfalls, and learn the exact step-by-step bleeding rhythm that leaves zero spongy bubbles in your lines.",
       "highlightPoint": "Glycol DOT 4 fluid suffers an alarming 75°C drop in boiling point once it absorbs just 3.7% water! Clear fluid in the reservoir is no guarantee—bleeding fresh fluid before hard track sessions is mandatory!",

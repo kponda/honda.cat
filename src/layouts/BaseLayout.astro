@@ -32,6 +32,11 @@ const ogImageUrl = safeOgImage.startsWith('http')
 <!doctype html>
 <html lang={initialLang} data-lang={initialLang}>
   <head>
+    <script is:inline>
+      let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      try { theme = localStorage.getItem('honda.cat.theme') || theme; } catch {}
+      document.documentElement.dataset.theme = theme;
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
@@ -158,9 +163,56 @@ const ogImageUrl = safeOgImage.startsWith('http')
         min-height: 100vh;
         display: flex;
         flex-direction: column;
-        background-image:
-          radial-gradient(circle at 12% 8%, rgba(230, 57, 70, 0.12), transparent 35%),
-          radial-gradient(circle at 88% 18%, rgba(199, 125, 255, 0.1), transparent 35%);
+      }
+
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --bg-primary: #121417;
+        --text-primary: #f5f6f7;
+        --text-muted: #a5abb4;
+        --border-subtle: #35393f;
+        --accent-red: #ff5363;
+      }
+      :root[data-theme="light"] {
+        color-scheme: light;
+        --bg-primary: white;
+        --bg-secondary: #f5f6f8;
+        --bg-card: #f7f8fa;
+        --bg-card-hover: #eceff3;
+        --text-primary: #14161a;
+        --text-secondary: #414957;
+        --text-muted: #626972;
+        --border-subtle: #dedfe2;
+        --accent-red: #ce1732;
+        --accent-gold: #935000;
+        --accent-teal: #006859;
+        --accent-naomi: #7336a3;
+        --accent-pink: #b42c55;
+      }
+      .editorial-heading {
+        display:flex;
+        align-items:center;
+        gap:12px;
+        font:italic 900 26px/1.25 Arial,sans-serif;
+        letter-spacing:-1px;
+        white-space:nowrap;
+      }
+      .editorial-heading::before {
+        content:'';
+        width:7px;
+        height:24px;
+        margin-left:4px;
+        background:#e52038;
+        transform:skew(-16deg);
+      }
+      .editorial-heading span {
+        font:bold 13px sans-serif;
+        color:var(--text-muted);
+        letter-spacing:.04em;
+      }
+      @media(max-width:520px){
+        .editorial-heading {font-size:22px}
+        .container {padding-inline:15px}
       }
 
       /* Multi-language instant visibility system powered by html[data-lang] */

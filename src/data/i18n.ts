@@ -121,10 +121,10 @@ export const UI_TEXT = {
   },
   nav: {
     home: { ja: 'ホーム', ca: 'Inici', en: 'Home' },
-    articles: { ja: '記事一覧', ca: 'Arxiu de Cròniques', en: 'All Articles' },
-    schedule: { ja: '🗓️ 全国＆世界スケジュール', ca: '🗓️ Calendari Oficial', en: '🗓️ Official Schedule' },
-    kyushu: { ja: '九州サーキットガイド', ca: 'Circuits de Kyushu', en: 'Kyushu Circuits' },
-    cats: { ja: '猫編集部紹介', ca: 'Redacció Felina', en: 'Cat Editorial Team' },
+    articles: { ja: '記事一覧', ca: 'Cròniques', en: 'All Articles' },
+    schedule: { ja: 'レース日程', ca: 'Calendari', en: 'Schedule' },
+    kyushu: { ja: '九州レース', ca: 'Circuits de Kyushu', en: 'Kyushu Circuits' },
+    cats: { ja: '猫の記者たち', ca: 'Redacció Felina', en: 'Cat Team' },
     about: { ja: 'About (.cat理念・編集方針)', ca: 'Sobre nosaltres (.cat)', en: 'About & Mission' }
   },
   hero: {

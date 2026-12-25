@@ -310,7 +310,7 @@ const pageNumbers = Array.from({ length: totalPages }, (_, i) => i + 1);
   .archive-banner {
     padding: 2.5rem 0 3rem;
     border-bottom: 1px solid var(--border-subtle);
-    background: linear-gradient(180deg, rgba(21, 25, 34, 0.6) 0%, transparent 100%);
+    background: var(--bg-secondary);
   }
 
   .breadcrumb {
@@ -323,7 +323,7 @@ const pageNumbers = Array.from({ length: totalPages }, (_, i) => i + 1);
   }
 
   .breadcrumb a {
-    color: var(--accent-gold);
+    color: var(--text-primary);
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
@@ -332,7 +332,7 @@ const pageNumbers = Array.from({ length: totalPages }, (_, i) => i + 1);
   }
 
   .breadcrumb a:hover {
-    color: #fff;
+    color: var(--text-primary);
     text-decoration: underline;
   }
 
@@ -356,13 +356,13 @@ const pageNumbers = Array.from({ length: totalPages }, (_, i) => i + 1);
 
   .hero-badge {
     background: rgba(230, 57, 70, 0.16);
-    color: #ff758f;
+    color: var(--accent-red);
     border: 1px solid rgba(230, 57, 70, 0.35);
   }
 
   .count-badge {
     background: rgba(255, 183, 3, 0.15);
-    color: var(--accent-gold);
+    color: var(--text-primary);
     border: 1px solid rgba(255, 183, 3, 0.35);
   }
 
@@ -399,7 +399,7 @@ const pageNumbers = Array.from({ length: totalPages }, (_, i) => i + 1);
 
   .metric-pill strong {
     font-size: 0.72rem;
-    color: var(--accent-gold);
+    color: var(--text-primary);
     letter-spacing: 0.05em;
   }
 
@@ -436,12 +436,12 @@ const pageNumbers = Array.from({ length: totalPages }, (_, i) => i + 1);
   }
 
   .tag-indicator-val {
-    color: var(--accent-gold);
+    color: var(--text-primary);
     font-weight: 700;
   }
 
   .tag-reset-link {
-    color: #ff758f;
+    color: var(--accent-red);
     font-size: 0.78rem;
     text-decoration: none;
     margin-left: 0.35rem;
@@ -453,7 +453,7 @@ const pageNumbers = Array.from({ length: totalPages }, (_, i) => i + 1);
 
   .tag-reset-link:hover {
     background: rgba(230, 57, 70, 0.3);
-    color: #fff;
+    color: var(--text-primary);
   }
 
   .category-filters-wrapper {
@@ -484,15 +484,15 @@ const pageNumbers = Array.from({ length: totalPages }, (_, i) => i + 1);
   }
 
   .filter-btn:hover {
-    color: #fff;
+    color: var(--text-primary);
     border-color: rgba(255, 255, 255, 0.25);
     transform: translateY(-1px);
   }
 
   .filter-btn.active {
-    background: var(--accent-gold);
-    color: #0d0f14;
-    border-color: var(--accent-gold);
+    background: var(--text-primary);
+    color: var(--bg-primary);
+    border-color: var(--text-primary);
     box-shadow: 0 4px 12px rgba(255, 183, 3, 0.3);
   }
 
@@ -514,8 +514,8 @@ const pageNumbers = Array.from({ length: totalPages }, (_, i) => i + 1);
   .btn-back-all {
     display: inline-flex;
     align-items: center;
-    background: var(--accent-gold);
-    color: #0d0f14;
+    background: var(--text-primary);
+    color: var(--bg-primary);
     font-weight: 700;
     font-size: 0.88rem;
     padding: 0.55rem 1.25rem;
@@ -563,9 +563,9 @@ const pageNumbers = Array.from({ length: totalPages }, (_, i) => i + 1);
   }
 
   .page-btn:not(.disabled):hover {
-    background: var(--accent-gold);
-    color: #0d0f14;
-    border-color: var(--accent-gold);
+    background: var(--text-primary);
+    color: var(--bg-primary);
+    border-color: var(--text-primary);
   }
 
   .page-btn.disabled {
@@ -596,14 +596,14 @@ const pageNumbers = Array.from({ length: totalPages }, (_, i) => i + 1);
   }
 
   .page-num:hover:not(.active) {
-    color: #fff;
+    color: var(--text-primary);
     border-color: rgba(255, 255, 255, 0.35);
   }
 
   .page-num.active {
-    background: var(--accent-gold);
-    color: #0d0f14;
-    border-color: var(--accent-gold);
+    background: var(--text-primary);
+    color: var(--bg-primary);
+    border-color: var(--text-primary);
   }
 
   @media (max-width: 768px) {

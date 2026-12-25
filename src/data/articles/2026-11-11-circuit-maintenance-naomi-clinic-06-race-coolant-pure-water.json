@@ -114,7 +114,7 @@
   },
   "locales": {
     "ja": {
-      "title": "【ナオミのサーキット整備塾 #6】なぜサーキットはクーラント（LLC）禁止なのか？路面清掃の物理・純水＋消泡防錆剤の比熱と冷却効率",
+      "title": "整備塾 #6　サーキットで冷却水に純水を使う理由",
       "subtitle": "こぼれたLLCはオイル以上に滑る！？エチレングリコール追放の理由と、純水が水温を5℃下げる熱力学、そして冬の凍結破裂対策",
       "summary": "整備塾第6回のテーマは、車検で絶対に妥協が許されない『サーキット冷却水の真実』。なぜMFJ競技規則で市販車のロングライフクーラント（LLC）が厳禁とされているのか、エチレングリコールの路面摩擦係数低下のメカニズム、真水・純水（脱イオン水）が持つ圧倒的な比熱と冷却熱交換性能、そして晩秋〜冬期に絶対に忘れてはならない水抜き凍結対策を黒猫ナオミが徹底解説します。",
       "highlightPoint": "市販クーラント（エチレングリコール）は路面に撒かれると氷のように滑りコース復旧が不可能に！純水はLLCより比熱が約20%高く水温が下がる！ただし凍結温度0℃のため、晩秋〜冬期の保管時は水抜きまたはLLC戻しが鉄則！",
@@ -181,7 +181,7 @@
       ]
     },
     "ca": {
-      "title": "[Taller de Circuit de la Naomi #6] Per Què l'Anticongelant (LLC) Està Prohibit a Pista? Física de l'Asfalt, Calor Específica de l'Aigua Pura i Riscos d'Hivern",
+      "title": "Taller #6: Per què els circuits demanen aigua en lloc d’anticongelant",
       "subtitle": "Un refrigerant convencional rellisca més que l'oli! L'expulsió de l'etilenglicol, els 5°C menys de temperatura amb aigua pura i la purga d'hivern",
       "summary": "Sisè lliurament del nostre taller de manteniment dedicat a un requisit indispensable de verificació tècnica: el sistema de refrigeració. Expliquem per què els reglaments FIM i MFJ prohibeixen l'etilenglicol (LLC), com l'aigua pura i desionitzada rebaixa la temperatura del motor gràcies a la seva enorme calor específica (4,18 J/g·K) i com evitar que el bloc motor s'esquerdi per congelació a l'hivern.",
       "highlightPoint": "L'etilenglicol crea una pel·lícula inadmissiblement relliscosa que destrueix l'adherència de la pista! L'aigua pura té una calor específica un 20% superior al refrigerant comercial i baixa la temperatura del motor, però cal buidar-la a l'hivern per evitar trencaments a 0°C!",
@@ -248,7 +248,7 @@
       ]
     },
     "en": {
-      "title": "[Naomi's Track Garage Clinic #6] Why Ethylene Glycol Coolant (LLC) Is Banned on Track: Surface Physics, Pure Water Specific Heat & Winter Freeze Cracking",
+      "title": "Workshop #6: Why tracks require water instead of coolant",
       "subtitle": "Spilled coolant is slicker than engine oil! Why racing regulations ban glycol, the physics of pure water dropping temps by 5°C, and winter storage drainage",
       "summary": "Clinic #6 breaks down a non-negotiable tech inspection requirement: racetrack cooling systems. Learn why FIM and MFJ technical regulations strictly forbid glycol antifreeze (LLC), how pure demineralized water's massive specific heat capacity (4.184 J/g·K) cools engines 3°C–5°C better than 50/50 street mixes, why non-glycol wetting agents prevent pump cavitation, and how to prevent catastrophic 0°C winter engine block freeze-cracking.",
       "highlightPoint": "Ethylene glycol street coolant turns asphalt into an unrideable skid pan that triggers massive red-flag pileups! Pure water delivers ~20% higher thermal capacity than 50/50 LLC, dropping engine temps, but must be drained in winter to prevent 0°C expansion damage!",

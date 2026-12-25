@@ -94,6 +94,18 @@ SCENARIO SPECIFICATION:
 - Output ONLY the raw English prompt string (around 65-110 words) detailing spatial composition, cat pose, replaced props, background depth, camera lens, natural lighting, and subtle 35mm film grain. No quotes, no prefix, no Markdown.
 """
 
+TITLE_LIMITS = {"ja": 40, "ca": 80, "en": 80}
+
+
+def headline_errors(locales: dict[str, Any]) -> list[str]:
+    errors = []
+    for lang, limit in TITLE_LIMITS.items():
+        title = locales.get(lang, {}).get("title")
+        if not isinstance(title, str) or not title.strip() or len(title) > limit:
+            errors.append(f"Incorrect {lang} title: rewrite as a complete headline within {limit} characters")
+    return errors
+
+
 SYSTEM_INSTRUCTION = """You are the Strict Fact-Based Editorial Engine for `honda.cat`, an independent trilingual (Japanese `ja`, Catalan `ca`, English `en`) motorcycle racing & circuit maintenance portal run by three bipedal "Nameneko-style" (non-delinquent, authentic motorsport professional) cats:
 
 1. `marc` (Marc): Male orange tabby born in Montmeló, Catalonia. Editor-in-Chief covering MotoGP, WorldSBK, Catalan motorsport history, and telemetry-verified "super saves" (salvades).
@@ -1158,6 +1170,10 @@ def author_and_audit_article(
             "   - ZERO HALLUCINATION: Do NOT fabricate status IDs. Only use status URLs verified in the list below or verified online.\n"
             "   - NEVER cite unrelated accounts (e.g., citing MotoGP or Suzuka for a Kyushu local or grassroots race is strictly forbidden).\n"
             "4. In `catDialogues`, convey Naomi's (`naomi`) scruffy garage mechanic voice and her occasional shy, maidenly phrasing naturally through the text itself without any explicit mode labels.\n"
+            "5. Write one concise headline per locale, including spaces and punctuation. "
+            "Aim for 20–32 Japanese characters (maximum 40), 45–65 English and Catalan characters (maximum 80). "
+            "Lead with the main fact, omit date ranges, category prefixes and hype. Keep maintenance issue #N. "
+            "Move secondary facts to subtitle. Never truncate words.\n"
             f"{circuit_results_block}\n"
             f"VERIFIED PHOTO-ATTACHED X POSTS:\n{verified_x_context}\n\n"
             f"VERIFIED RESEARCH DOSSIER:\n{research_notes}"
@@ -1214,6 +1230,9 @@ def author_and_audit_article(
     )
 
     def _run_audit(candidate_doc: dict[str, Any]) -> dict[str, Any]:
+        errors = headline_errors(candidate_doc.get("locales", {}))
+        if errors:
+            return {"passed": False, "issues": errors}
         audit_interaction = client.interactions.create(
             model="gemini-3.8-flash",
             input=(
@@ -3082,6 +3101,7 @@ def validate_article_record(
 
     # 6. Trilingual Locales Completeness
     locales = doc.get("locales", {})
+    errors.extend(f"[{fname}] {issue}" for issue in headline_errors(locales))
     for lang in ["ja", "ca", "en"]:
         loc_data = locales.get(lang, {})
         if not loc_data:

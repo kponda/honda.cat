@@ -115,7 +115,7 @@
   },
   "locales": {
     "ja": {
-      "title": "【ナオミのサーキット整備塾 #4】チェーンの張りすぎは命取り！スイングアーム幾何学で解く「1G遊び量」の真実＆520コンバートのフリクションロス低減",
+      "title": "整備塾 #4　なぜチェーンに遊びが必要なのか",
       "subtitle": "ピボット・スプロケ・アクスルが並ぶ最長ポイントを計算せよ！サスストローク拘束と軸受粉砕を防ぐプロのテンション調整＆カシメ管理",
       "summary": "整備塾第4回は、コーナリングとトラクションの隠れた主役『ドライブチェーンの幾何学とメンテナンス』。ピボット・フロントスプロケ・リアアクスルの3点が同一直線上に並ぶ『最大張りポイント』の力学、遊びが足りないとハイサイドを引き起こすメカニズム、大排気量車で絶大な威力を発揮する520レーシングコンバート、そしてカシメピンのノギス測定管理を黒猫ナオミが叩き込みます。",
       "highlightPoint": "スイングアームが沈み、ピボット・スプロケ・アクスルが一直線に並ぶ瞬間にチェーン間距離は最大になる！スタンド上で遊びが30mm未満だとフルボトム時にチェーンが突っ張り、リアサスをロックしてハイサイドを誘発する！",
@@ -182,7 +182,7 @@
       ]
     },
     "ca": {
-      "title": "[Taller de Circuit de la Naomi #4] Una Cadena Massa Tensa és Mortal: Geometria de Basculant, Folgança en 1G i Conversió a Pas 520",
+      "title": "Taller #4: Per què cal deixar joc a la cadena",
       "subtitle": "Quan pinyó, pivot i eix s'alineen la cadena arriba al límit! Eviteu el bloqueig de la suspensió i el trencament del càrter amb calibratge mil·limètric",
       "summary": "Quart lliurament del nostre taller de mecànica de circuit centrat en la transmissió secundària. Desgranem la cinemàtica del basculant, el punt d'alineació crítica on la cadena s'estira al màxim, per què una cadena excessivament tensa provoca caigudes per high-side i rebenta el canvi de marxes, els avantatges del pas 520 de competició i el reblat amb peu de rei.",
       "highlightPoint": "Quan el basculant puja i el pinyó, el pivot i l'eix queden en línia recta, la distància és màxima! Si la folgança al cavallet és inferior a 25 mm, la suspensió es bloqueja en plena acceleració provocant un high-side instantani!",
@@ -249,7 +249,7 @@
       ]
     },
     "en": {
-      "title": "[Naomi's Track Garage Clinic #4] An Over-Tight Chain is Lethal! Swingarm Geometry, 1G Slack Physics & 520 Conversion Power",
+      "title": "Workshop #4: Why your drive chain needs slack",
       "subtitle": "Calculate the critical straight-line alignment point! Eliminating suspension binding, countershaft destruction & digital caliper master link riveting",
       "summary": "Clinic #4 tackles the critical link between drivetrain and chassis compliance: drive chain kinematics. Learn why the countershaft, swingarm pivot, and rear axle alignment point maximizes sprocket distance, why overtight chains cause vicious high-sides and shattered transmission bearings, how lightweight 520 race conversions free up 1.5–3 rear-wheel horsepower, and how to measure rivet flare with digital calipers.",
       "highlightPoint": "When the swingarm compresses so the front sprocket, pivot, and rear axle align in a straight line, chain span reaches its geometric maximum! Setting slack below 25mm on the paddock stand binds rear suspension under squat, triggering high-side crashes!",

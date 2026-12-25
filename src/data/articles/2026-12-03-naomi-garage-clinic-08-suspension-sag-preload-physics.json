@@ -120,7 +120,7 @@
   },
   "locales": {
     "ja": {
-      "title": "【ナオミのサーキット整備塾 #8】旋回姿勢の土台を作れ！サスペンション「1G/1G'サグ出し」の物理学",
+      "title": "整備塾 #8　サスペンションのサグ調整と旋回姿勢",
       "subtitle": "全ストローク量の25〜30%を沈ませる真意・リバウンドストローク（伸び代）の確保・前後ピッチングと動的トレール量変化",
       "summary": "減衰調整ダイヤルを回す前に必須となるサグ測定を完全解説。フックの法則によるプリロードの真実、0G/1G/1G'の厳密な測定プロトコル、ヒステリシス相殺、そして25〜30%のリバウンド代がもたらす旋回安定性の物理をメカニック視点で解き明かす。",
       "highlightPoint": "サグ出しは単なる硬さ調整ではなく「動的ジオメトリと伸び側路面追従代の確定」。全ストロークの25〜30%を沈ませてこそ、タイヤは凹凸路面を離さず追従し、トレール量は理想的な旋回フォースを生み出す。",
@@ -216,7 +216,7 @@
       }
     },
     "ca": {
-      "title": "【Clínica de Garatge de Naomi #8】Construeix la base de la tomba! Física del Sag 1G/1G' de suspensió",
+      "title": "Taller #8: Ajust de l’enfonsament de la suspensió i pas per revolt",
       "subtitle": "La raó d'enfonsar el 25-30% del recorregut, la cursa d'extensió (rebound) i la variació geomètrica de l'avanç (trail)",
       "summary": "Abans de tocar els hidràulics, cal mesurar el sag de suspensió. La mecànica Naomi dissecciona la llei de Hooke aplicada a la precàrrega, el protocol de mesura 0G/1G/1G' amb cancel·lació d'histèresi i la necessitat vital del 25-30% de cursa d'extensió.",
       "highlightPoint": "L'ajust del sag no modifica la rigidesa de la molla, sinó que fixa la posició dinàmica de treball del xassís i assegura el recorregut d'extensió indispensable per no perdre adherència.",
@@ -312,7 +312,7 @@
       }
     },
     "en": {
-      "title": "【Naomi's Garage Clinic #8】Mastering Cornering Attitude! The Physics of Suspension 1G/1G' Sag Setup",
+      "title": "Workshop #8: Suspension sag and cornering geometry",
       "subtitle": "Why settling 25-30% of total travel matters: ensuring rebound stroke, pitch balance, and dynamic steering trail changes",
       "summary": "Before twisting damping adjusters, accurate suspension sag measurement is mandatory. Chief mechanic Naomi explores Hooke's Law regarding preload, the rigorous 0G/1G/1G' measurement protocol with stiction hysteresis compensation, and why 25-30% extension droop prevents violent crashes.",
       "highlightPoint": "Setting sag is not about spring stiffness; it is about establishing correct dynamic chassis pitch and preserving crucial extension travel so tires never leave the pavement.",

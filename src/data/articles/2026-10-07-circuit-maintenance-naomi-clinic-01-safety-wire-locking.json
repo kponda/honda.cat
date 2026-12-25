@@ -117,7 +117,7 @@
   },
   "locales": {
     "ja": {
-      "title": "【ナオミのサーキット整備塾 #1】車検をパスする「安全ワイヤリング」の絶対力学！締まり方向テンション・SUS304線径・ピッグテール端末処理の極意",
+      "title": "整備塾 #1　ボルトの緩みを防ぐワイヤリング",
       "subtitle": "緩み促進ワイヤーは即失格！なぜ右ネジには時計回りテンションなのか？物理と工具の扱いで解くレース車検の超基本",
       "summary": "黒猫メカニック・ナオミが贈る週1回サーキットメンテナンス講座がスタート！記念すべき第1回のテーマは、車検で最も厳しく審査される『安全ワイヤリング（ロックワイヤー）』の完全マスター。なぜ締まる方向にテンションを掛けるのか、SUS304ステンレス線の適正線径、ツイスターのピッチ管理、そして怪我を防ぐピッグテール処理まで徹底解説します。",
       "highlightPoint": "ワイヤーは必ず右ネジが締まる『時計回り方向』へ45°〜60°の角度でテンションを掛ける！適正ピッチは1インチあたり6〜8ツイスト。先端は必ず5mm残して内側に丸め込むピッグテール処理が鉄則！",
@@ -184,7 +184,7 @@
       ]
     },
     "ca": {
-      "title": "[Taller de Circuit de la Naomi #1] La Física del «Wire-Locking»: Tensió d'Estrènyer, Acer SUS304 i Acabat Pigtail",
+      "title": "Taller #1: Com assegurar els cargols amb filferro",
       "subtitle": "Un filferro que afluixa és desqualificació immediata! Per què el sentit horari és sagrat a les verificacions de circuit",
       "summary": "Arrenquem la secció setmanal de manteniment de circuit amb la gata mecànica Naomi! En aquest primer lliurament dominarem el frenat de seguretat amb filferro (Safety Wire-Locking). Analitzem la mecànica de tracció en sentit horari, els diàmetres òptims d'acer SUS304 (0,6mm i 0,8mm), el pas de torsió ideal i com doblegar la punta final («pigtail») per evitar ferides als boxs.",
       "highlightPoint": "El filferro sempre ha d'estirar en el sentit d'estrènyer la rosca (sentit horari) amb un angle de 45° a 60°! El pas de torsió òptim és de 6 a 8 voltes per polzada i cal doblegar la punta cap a dins!",
@@ -251,7 +251,7 @@
       ]
     },
     "en": {
-      "title": "[Naomi's Track Garage Clinic #1] The Absolute Physics of Safety Wire-Locking: Clockwise Tension, SUS304 Diameters & Pigtail Safety",
+      "title": "Workshop #1: Safety wiring to keep bolts tight",
       "subtitle": "Loosening wire means instant DQ! Why positive clockwise pull is scrutineering law, explained through workshop mechanics",
       "summary": "Welcome to the first chapter of our weekly track maintenance clinic with black-cat mechanic Naomi! Issue #1 is dedicated to mastering safety wire-locking. Learn why positive clockwise tension prevents high-RPM bolt walk, how to select 0.6mm vs 0.8mm SUS304 wire, how to set a clean 6–8 twists-per-inch pitch, and why folding inward pigtails is the mark of a true pro.",
       "highlightPoint": "Always pull wire in the clockwise tightening direction at a 45°–60° vector! Target 6–8 twists per inch with a wire twister, and always fold the 5–8mm pigtail tip inward to prevent severe hand punctures!",
