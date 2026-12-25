@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ArticlesArchiveView from '../../../../components/ArticlesArchiveView.astro';
+import { getAllTags, getArticlesByTag, type ArticleData } from '../../../../data/articles';
+import { LANG_ROUTE_PARAMS, type Lang } from '../../../../data/i18n';
+
+export function getStaticPaths() {
+  const tags = getAllTags();
+  const paths = [];
+  for (const langEntry of LANG_ROUTE_PARAMS) {
+    for (const tag of tags) {
+      const articles = getArticlesByTag(tag);
+      paths.push({
+        params: { lang: langEntry.params.lang, tag },
+        props: {
+          lang: langEntry.props.lang,
+          tag,
+          articles
+        }
+      });
+    }
+  }
+  return paths;
+}
+
+interface Props {
+  lang: Lang;
+  tag: string;
+  articles: ArticleData[];
+}
+
+const { lang, tag, articles } = Astro.props;
+const totalCount = articles.length;
+const basePath = `/articles/tag/${encodeURIComponent(tag)}/`;
+
+const meta = {
+  ja: {
+    title: `#${tag} の関連記事一覧 | HONDA.CAT`,
+    description: `タグ「#${tag}」に関連する二輪レースレポート・プレビュー・サーキット整備解説記事の一覧です。`
+  },
+  ca: {
+    title: `Articles de #${tag} | HONDA.CAT`,
+    description: `Cròniques, prèvies i guies tècniques de motociclisme amb l'etiqueta «#${tag}».`
+  },
+  en: {
+    title: `#${tag} Articles | HONDA.CAT`,
+    description: `Motorcycle race reports, previews, and circuit maintenance guides tagged "#${tag}".`
+  }
+}[lang];
+---
+
+<BaseLayout
+  title={meta.title}
+  description={meta.description}
+  lang={lang}
+  basePath={basePath}
+>
+  <ArticlesArchiveView
+    articles={articles}
+    currentPage={1}
+    totalPages={1}
+    totalCount={totalCount}
+    pageSize={Math.max(totalCount, 12)}
+    activeTag={tag}
+    lang={lang}
+    basePath={basePath}
+  />
+</BaseLayout>

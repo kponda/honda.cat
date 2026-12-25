@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ArticlesArchiveView from '../../../../components/ArticlesArchiveView.astro';
+import { ALL_CATEGORIES, getArticlesByCategory, type ArticleCategory, type ArticleData } from '../../../../data/articles';
+import { LANG_ROUTE_PARAMS, UI_TEXT, type Lang } from '../../../../data/i18n';
+
+export function getStaticPaths() {
+  const categoriesToGenerate = [...ALL_CATEGORIES, 'world' as ArticleCategory];
+  const paths = [];
+  for (const langEntry of LANG_ROUTE_PARAMS) {
+    for (const category of categoriesToGenerate) {
+      const categoryArticles = getArticlesByCategory(category);
+      paths.push({
+        params: { lang: langEntry.params.lang, category },
+        props: {
+          lang: langEntry.props.lang,
+          category,
+          articles: categoryArticles
+        }
+      });
+    }
+  }
+  return paths;
+}
+
+interface Props {
+  lang: Lang;
+  category: ArticleCategory;
+  articles: ArticleData[];
+}
+
+const { lang, category, articles } = Astro.props;
+const catLabel = UI_TEXT.categories[category] || { ja: category, ca: category, en: category };
+const totalCount = articles.length;
+const basePath = `/articles/category/${category}/`;
+
+const meta = {
+  ja: {
+    title: `${catLabel.ja} の記事一覧 | HONDA.CAT`,
+    description: `${catLabel.ja} に関する公式レースレポート・予選ダイジェスト・技術解説記事一覧`
+  },
+  ca: {
+    title: `Articles de ${catLabel.ca} | HONDA.CAT`,
+    description: `Cròniques oficials, prèvies i anàlisi tècnica de ${catLabel.ca}`
+  },
+  en: {
+    title: `${catLabel.en} Articles | HONDA.CAT`,
+    description: `Official race reports, previews, and technical analysis for ${catLabel.en}`
+  }
+}[lang];
+---
+
+<BaseLayout
+  title={meta.title}
+  description={meta.description}
+  lang={lang}
+  basePath={basePath}
+>
+  <ArticlesArchiveView
+    articles={articles}
+    currentPage={1}
+    totalPages={1}
+    totalCount={totalCount}
+    pageSize={Math.max(totalCount, 12)}
+    activeCategory={category}
+    lang={lang}
+    basePath={basePath}
+  />
+</BaseLayout>

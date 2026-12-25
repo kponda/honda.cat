@@ -1,31 +1,38 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import ArticleCard from '../../components/ArticleCard.astro';
-import { sections, formats } from '../../data/editorial';
-import Header from '../../components/Header.astro';
-import CatDialogueBox from '../../components/CatDialogueBox.astro';
-import SnsEmbedSection from '../../components/SnsEmbedSection.astro';
-import MaintenanceDiagram from '../../components/MaintenanceDiagram.astro';
-import ChuruSupportCard from '../../components/ChuruSupportCard.astro';
-import Footer from '../../components/Footer.astro';
-import { getAllArticles, type ArticleData } from '../../data/articles';
-import { CAT_TEAM, type Lang } from '../../data/i18n';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ArticleCard from '../../../components/ArticleCard.astro';
+import { sections, formats } from '../../../data/editorial';
+import Header from '../../../components/Header.astro';
+import CatDialogueBox from '../../../components/CatDialogueBox.astro';
+import SnsEmbedSection from '../../../components/SnsEmbedSection.astro';
+import MaintenanceDiagram from '../../../components/MaintenanceDiagram.astro';
+import ChuruSupportCard from '../../../components/ChuruSupportCard.astro';
+import Footer from '../../../components/Footer.astro';
+import { getAllArticles, type ArticleData } from '../../../data/articles';
+import { CAT_TEAM, LANG_ROUTE_PARAMS, localizePath, type Lang } from '../../../data/i18n';
 
 export function getStaticPaths() {
   const articles = getAllArticles();
-  return articles.map((article) => ({
-    params: { slug: article.slug },
-    props: { article }
-  }));
+  const paths = [];
+  for (const langEntry of LANG_ROUTE_PARAMS) {
+    for (const article of articles) {
+      paths.push({
+        params: { lang: langEntry.params.lang, slug: article.slug },
+        props: { lang: langEntry.props.lang, article }
+      });
+    }
+  }
+  return paths;
 }
 
 interface Props {
+  lang: Lang;
   article: ArticleData;
 }
 
-const { article } = Astro.props;
+const { lang, article } = Astro.props;
+const content = article.locales[lang];
 const cat = CAT_TEAM[article.featuredCat] || CAT_TEAM.marc;
-const langs: Lang[] = ['ja', 'ca', 'en'];
 const catLabel = sections[article.category];
 const typeLabel = formats[article.articleType];
 const related = getAllArticles()
@@ -34,70 +41,63 @@ const related = getAllArticles()
 const toc = { ja: 'この記事の目次', en: 'Contents', ca: 'Índex' };
 const more = { ja: '関連記事', en: 'Read more', ca: 'Articles relacionats' };
 const talk = { ja: '猫の記者たちの座談会', en: 'Paddock talk', ca: 'Tertúlia del pàdoc' };
+const homeLabel = { ja: 'ホーム', ca: 'Inici', en: 'Home' };
+const articlesLabel = { ja: '記事一覧', ca: 'Cròniques', en: 'Articles' };
+const tagTitleLabel = {
+  ja: (tag: string) => `#${tag} の記事一覧を見る`,
+  ca: (tag: string) => `Veure articles amb #${tag}`,
+  en: (tag: string) => `View articles tagged #${tag}`
+};
 const articleActiveNav = article.category === 'kyushu' ? 'kyushu' : 'home';
+const basePath = `/articles/${article.slug}/`;
 ---
 
 <BaseLayout
-  title={`${article.locales.ja.title} | HONDA.CAT`}
-  description={article.locales.ja.summary}
-  initialLang="ja"
-  canonicalPath={`/articles/${article.slug}/`}
+  title={`${content.title} | HONDA.CAT`}
+  description={content.summary}
+  lang={lang}
+  basePath={basePath}
   image={article.heroImage}
   ogType="article"
 >
-  <Header activeNav={articleActiveNav} />
+  <Header activeNav={articleActiveNav} lang={lang} basePath={basePath} />
 
   <main class="article-main">
     <div class="container article-container">
       <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="/">
-          <span data-i18n="ja">ホーム</span>
-          <span data-i18n="ca">Inici</span>
-          <span data-i18n="en">Home</span>
-        </a>
+        <a href={localizePath('/', lang)}>{homeLabel[lang]}</a>
         <span class="bc-sep">/</span>
-        <a href="/articles/">
-          <span data-i18n="ja">記事一覧</span>
-          <span data-i18n="ca">Cròniques</span>
-          <span data-i18n="en">Articles</span>
-        </a>
+        <a href={localizePath('/articles/', lang)}>{articlesLabel[lang]}</a>
         <span class="bc-sep">/</span>
-        <a href={`/articles/category/${article.category}/`}>
-          <span data-i18n="ja">{catLabel.ja}</span>
-          <span data-i18n="ca">{catLabel.ca}</span>
-          <span data-i18n="en">{catLabel.en}</span>
-        </a>
+        <a href={localizePath(`/articles/category/${article.category}/`, lang)}>{catLabel[lang]}</a>
       </nav>
 
-      {langs.map((lang) => {
-        const content = article.locales[lang];
-        return (
-          <article class="article-detail" data-i18n={lang}>
-            <div class="story-layout">
-            <div class="story">
-              <header>
-                <div class="labels">
-                  <b>{typeLabel[lang]}</b>
-                  <a href={`/articles/category/${article.category}/`}>{catLabel[lang]}</a>
-                </div>
-                <h1>{content.title}</h1>
-                <div class="byline">
-                  <img width="42" height="42" src={cat.image} alt="" />
-                  <b>{cat.name[lang]}</b>
-                  <time datetime={article.publishedAt}>{article.publishedAt.replaceAll('-', '.')}</time>
-                </div>
-              </header>
-              <img src={article.heroImage} alt={content.title} class="cover" />
-              <p class="lead">{content.summary}</p>
-              <details>
-                <summary>{lang === 'ja' ? '取材メモ' : lang === 'ca' ? 'Notes' : 'Reporter notes'}</summary>
-                <p>{content.highlightPoint}</p>
-                <p>{article.eventMeta.venue[lang]} · {article.eventMeta.weather[lang]}</p>
-              </details>
+      <article class="article-detail">
+        <div class="story-layout">
+          <div class="story">
+            <header>
+              <div class="labels">
+                <b>{typeLabel[lang]}</b>
+                <a href={localizePath(`/articles/category/${article.category}/`, lang)}>{catLabel[lang]}</a>
+              </div>
+              <h1>{content.title}</h1>
+              <div class="byline">
+                <img width="42" height="42" src={cat.image} alt="" />
+                <b>{cat.name[lang]}</b>
+                <time datetime={article.publishedAt}>{article.publishedAt.replaceAll('-', '.')}</time>
+              </div>
+            </header>
+            <img src={article.heroImage} alt={content.title} class="cover" />
+            <p class="lead">{content.summary}</p>
+            <details>
+              <summary>{lang === 'ja' ? '取材メモ' : lang === 'ca' ? 'Notes' : 'Reporter notes'}</summary>
+              <p>{content.highlightPoint}</p>
+              <p>{article.eventMeta.venue[lang]} · {article.eventMeta.weather[lang]}</p>
+            </details>
             <div class="detail-sections">
               {content.sections.map((sec, idx) => (
                 <>
-                  <section class="content-section" id={`${lang}-section-${idx}`}>
+                  <section class="content-section" id={`section-${idx}`}>
                     <h2>{sec.heading}</h2>
                     <p>{sec.body}</p>
                   </section>
@@ -138,18 +138,18 @@ const articleActiveNav = article.category === 'kyushu' ? 'kyushu' : 'home';
 
             <SnsEmbedSection citations={article.snsCitations} lang={lang} />
 
-            <div id={`${lang}-talk`}><CatDialogueBox dialogues={content.catDialogues} lang={lang} /></div>
+            <div id="talk"><CatDialogueBox dialogues={content.catDialogues} lang={lang} /></div>
 
-            <ChuruSupportCard variant="card" />
+            <ChuruSupportCard variant="card" lang={lang} />
 
             {article.tags && article.tags.length > 0 && (
               <div class="article-tags-section">
                 <div class="tags-cloud">
                   {article.tags.map((tag) => (
                     <a
-                      href={`/articles/tag/${encodeURIComponent(tag)}/`}
+                      href={localizePath(`/articles/tag/${encodeURIComponent(tag)}/`, lang)}
                       class="tag-chip"
-                      title={`#${tag} の記事一覧を見る`}
+                      title={tagTitleLabel[lang](tag)}
                     >
                       #{tag}
                     </a>
@@ -174,26 +174,24 @@ const articleActiveNav = article.category === 'kyushu' ? 'kyushu' : 'home';
                 </ul>
               </aside>
             )}
-            </div>
-            <aside class="sidebar">
-              <nav class="toc" aria-label={toc[lang]}>
-                <h2 class="editorial-heading">INDEX <span>{toc[lang]}</span></h2>
-                {content.sections.map((sec, idx) => (
-                  <a href={`#${lang}-section-${idx}`}><em>{String(idx+1).padStart(2,'0')}</em>{sec.heading}</a>
-                ))}
-                <a href={`#${lang}-talk`}><em>{String(content.sections.length+1).padStart(2,'0')}</em>{talk[lang]}</a>
-              </nav>
-              {related.length > 0 && <h2 class="editorial-heading">RELATED <span>{more[lang]}</span></h2>}
-              {related.map(item => <ArticleCard article={item} variant="row" />)}
-            </aside>
-            </div>
-          </article>
-        );
-      })}
+          </div>
+          <aside class="sidebar">
+            <nav class="toc" aria-label={toc[lang]}>
+              <h2 class="editorial-heading">INDEX <span>{toc[lang]}</span></h2>
+              {content.sections.map((sec, idx) => (
+                <a href={`#section-${idx}`}><em>{String(idx+1).padStart(2,'0')}</em>{sec.heading}</a>
+              ))}
+              <a href="#talk"><em>{String(content.sections.length+1).padStart(2,'0')}</em>{talk[lang]}</a>
+            </nav>
+            {related.length > 0 && <h2 class="editorial-heading">RELATED <span>{more[lang]}</span></h2>}
+            {related.map(item => <ArticleCard article={item} variant="row" lang={lang} />)}
+          </aside>
+        </div>
+      </article>
     </div>
   </main>
 
-  <Footer />
+  <Footer lang={lang} />
 </BaseLayout>
 
 <style>

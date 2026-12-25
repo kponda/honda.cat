@@ -1,5 +1,11 @@
 ---
-import { UI_TEXT } from '../data/i18n';
+import { UI_TEXT, getLangFromPathname, type Lang } from '../data/i18n';
+
+interface Props {
+  lang?: Lang;
+}
+
+const lang: Lang = Astro.props.lang ?? getLangFromPathname(Astro.url.pathname);
 ---
 
 <section id="kyushu-hub" class="kyushu-section">
@@ -15,17 +21,9 @@ import { UI_TEXT } from '../data/i18n';
           </span>
         </div>
 
-        <h2 class="kyushu-title">
-          <span data-i18n="ja">{UI_TEXT.kyushuHub.title.ja}</span>
-          <span data-i18n="ca">{UI_TEXT.kyushuHub.title.ca}</span>
-          <span data-i18n="en">{UI_TEXT.kyushuHub.title.en}</span>
-        </h2>
+        <h2 class="kyushu-title">{UI_TEXT.kyushuHub.title[lang]}</h2>
 
-        <p class="kyushu-subtitle">
-          <span data-i18n="ja">{UI_TEXT.kyushuHub.subtitle.ja}</span>
-          <span data-i18n="ca">{UI_TEXT.kyushuHub.subtitle.ca}</span>
-          <span data-i18n="en">{UI_TEXT.kyushuHub.subtitle.en}</span>
-        </p>
+        <p class="kyushu-subtitle">{UI_TEXT.kyushuHub.subtitle[lang]}</p>
       </div>
 
       <div class="spots-grid">
@@ -34,21 +32,9 @@ import { UI_TEXT } from '../data/i18n';
             <div class="spot-top">
               <span class="spot-badge racing-font">{spot.badge}</span>
             </div>
-            <h3 class="spot-name">
-              <span data-i18n="ja">{spot.name.ja}</span>
-              <span data-i18n="ca">{spot.name.ca}</span>
-              <span data-i18n="en">{spot.name.en}</span>
-            </h3>
-            <div class="spot-spec">
-              <span data-i18n="ja">{spot.spec.ja}</span>
-              <span data-i18n="ca">{spot.spec.ca}</span>
-              <span data-i18n="en">{spot.spec.en}</span>
-            </div>
-            <p class="spot-desc">
-              <span data-i18n="ja">{spot.desc.ja}</span>
-              <span data-i18n="ca">{spot.desc.ca}</span>
-              <span data-i18n="en">{spot.desc.en}</span>
-            </p>
+            <h3 class="spot-name">{spot.name[lang]}</h3>
+            <div class="spot-spec">{spot.spec[lang]}</div>
+            <p class="spot-desc">{spot.desc[lang]}</p>
           </div>
         ))}
       </div>

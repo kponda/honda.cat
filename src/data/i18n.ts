@@ -1,5 +1,32 @@
 export type Lang = 'ja' | 'ca' | 'en';
 
+export const LANGS: readonly Lang[] = ['ja', 'ca', 'en'] as const;
+export const DEFAULT_LANG: Lang = 'ja';
+export const LANG_ROUTE_PARAMS: ReadonlyArray<{ params: { lang: string | undefined }; props: { lang: Lang } }> = [
+  { params: { lang: undefined }, props: { lang: 'ja' } },
+  { params: { lang: 'ca' }, props: { lang: 'ca' } },
+  { params: { lang: 'en' }, props: { lang: 'en' } }
+];
+
+export function stripLangPrefix(path: string): string {
+  const withLeading = path.startsWith('/') ? path : `/${path}`;
+  const stripped = withLeading.replace(/^\/(en|ca)(?=\/|$)/, '') || '/';
+  if (stripped === '/') return '/';
+  return stripped.endsWith('/') ? stripped : `${stripped}/`;
+}
+
+export function localizePath(basePath: string, lang: Lang): string {
+  const cleanBase = stripLangPrefix(basePath);
+  if (lang === DEFAULT_LANG) return cleanBase;
+  return cleanBase === '/' ? `/${lang}/` : `/${lang}${cleanBase}`;
+}
+
+export function getLangFromPathname(pathname: string): Lang {
+  if (/^\/en(\/|$)/.test(pathname)) return 'en';
+  if (/^\/ca(\/|$)/.test(pathname)) return 'ca';
+  return 'ja';
+}
+
 export interface CatCharacter {
   id: 'marc' | 'suzuka' | 'naomi';
   image: string;
@@ -378,9 +405,9 @@ export const UI_TEXT = {
       en: '*Disclaimer: honda.cat is an independent, AI-powered motorsport fan portal and is not affiliated with or endorsed by Honda Motor Co., Ltd.'
     },
     langMemoryNote: {
-      ja: '💾 選択した表示言語はブラウザ（localStorage）に自動保存され、次回アクセス時も維持されます。',
-      ca: '💾 L\'idioma seleccionat es desa automàticament al navegador (localStorage) per a futures visites.',
-      en: '💾 Your selected language is automatically saved in browser storage (localStorage) for future visits.'
+      ja: '🌐 日本語 (/)・Català (/ca/)・English (/en/) の各言語専用URLで全記事を配信しています。',
+      ca: '🌐 Totes les cròniques disponibles amb URL pròpia en Català (/ca/), Japonès (/) i Anglès (/en/).',
+      en: '🌐 Every report is published with dedicated URLs in English (/en/), Japanese (/), and Catalan (/ca/).'
     },
     operatorLabel: {
       ja: '運営：',

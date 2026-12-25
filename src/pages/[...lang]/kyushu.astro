@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import KyushuCircuitHub from '../../components/KyushuCircuitHub.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import Footer from '../../components/Footer.astro';
+import { getAllArticles } from '../../data/articles';
+import { LANG_ROUTE_PARAMS, type Lang } from '../../data/i18n';
+
+export function getStaticPaths() {
+  return LANG_ROUTE_PARAMS;
+}
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const kyushuArticles = getAllArticles().filter(
+  (a) => a.category === 'kyushu' || a.category === 'endurance-fun' || a.circuit.includes('オートポリス') || a.circuit.includes('SPA直入') || a.circuit.includes('HSR九州')
+);
+
+const copy = {
+  ja: {
+    title: '九州サーキットガイド（オートポリス・SPA直入・HSR九州） | HONDA.CAT',
+    description: '大分・熊本を中心に名勝負が繰り広げられる九州3大サーキット（オートポリス・SPA直入・HSR九州）および九州草耐久・サンデーレースのコースガイド＆最新記事。',
+    heading: '🔥 九州サーキット関連のレース記事・ダイジェスト'
+  },
+  ca: {
+    title: 'Guia dels Circuits de Kyushu (Autopolis, SPA Naoiri i HSR Kyushu) | HONDA.CAT',
+    description: 'Guia tècnica i últimes cròniques dels tres grans circuits de Kyushu (Autopolis, SPA Naoiri i HSR Kyushu) i les curses de resistència d’Oita i Kumamoto.',
+    heading: '🔥 Cròniques i Resultats dels Circuits de Kyushu'
+  },
+  en: {
+    title: 'Kyushu Circuits Guide (Autopolis, SPA Naoiri & HSR Kyushu) | HONDA.CAT',
+    description: 'Track guides and latest race reports covering Kyushu’s big three circuits (Autopolis, SPA Naoiri & HSR Kyushu), endurance events, and Sunday races.',
+    heading: '🔥 Kyushu Circuit Race Reports & Digests'
+  }
+}[lang];
+---
+
+<BaseLayout
+  title={copy.title}
+  description={copy.description}
+  lang={lang}
+  basePath="/kyushu/"
+>
+  <Header activeNav="kyushu" lang={lang} basePath="/kyushu/" />
+
+  <main class="page-main">
+    <KyushuCircuitHub lang={lang} />
+
+    <section class="kyushu-articles-section">
+      <div class="container">
+        <h2 class="sub-heading">{copy.heading}</h2>
+
+        <div class="articles-grid">
+          {kyushuArticles.map((article) => (
+            <ArticleCard article={article} lang={lang} />
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer lang={lang} />
+</BaseLayout>
+
+<style>
+  .page-main {
+    padding-bottom: 4rem;
+  }
+
+  .kyushu-articles-section {
+    padding-top: 1rem;
+  }
+
+  .sub-heading {
+    font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+    font-weight: 900;
+    margin-bottom: 1.5rem;
+  }
+
+  .articles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+    gap: 1.6rem;
+  }
+</style>

@@ -3,8 +3,14 @@ import Header from './Header.astro';
 import ArticleCard from './ArticleCard.astro';
 import Footer from './Footer.astro';
 import { getAllArticles } from '../data/articles';
-import { languages, sections } from '../data/editorial';
+import { sections } from '../data/editorial';
+import { getLangFromPathname, localizePath, type Lang } from '../data/i18n';
 
+interface Props {
+  lang?: Lang;
+}
+
+const lang: Lang = Astro.props.lang ?? getLangFromPathname(Astro.url.pathname);
 const articles = getAllArticles();
 const latest = articles.slice(0, 3);
 const lead = articles.slice(3).find(a => a.category === 'motogp') ?? articles[3] ?? articles[0];
@@ -14,37 +20,57 @@ const categories = (Object.keys(sections) as (keyof typeof sections)[])
 const picks = rest.slice(0, 9);
 const cards = [...new Set([...picks, ...categories.flatMap(key =>
   articles.filter(a => a.category === key).slice(0, 6))])];
+
+const copy = {
+  ja: {
+    latest: '新着ニュース',
+    more: '記事をもっと見る',
+    picks: '編集部のおすすめ',
+    all: '記事一覧へ'
+  },
+  en: {
+    latest: 'Latest',
+    more: 'More articles',
+    picks: "Editor's picks",
+    all: 'All articles'
+  },
+  ca: {
+    latest: 'Novetats',
+    more: 'Més articles',
+    picks: 'Selecció',
+    all: 'Tots els articles'
+  }
+}[lang];
+const articlesUrl = localizePath('/articles/', lang);
 ---
-<Header activeNav="home" />
+<Header activeNav="home" lang={lang} basePath="/" />
 <main class="container">
   <div class="top">
-    {lead && <ArticleCard article={lead} variant="lead" />}
+    {lead && <ArticleCard article={lead} variant="lead" lang={lang} />}
     <aside>
-      <h2 class="editorial-heading">LATEST <span data-i18n="ja">新着ニュース</span><span data-i18n="ca">Novetats</span></h2>
-      {latest.map(article => <ArticleCard article={article} variant="row" />)}
-      <a class="more" href="/articles/">
-        <span data-i18n="ja">記事をもっと見る</span><span data-i18n="en">More articles</span><span data-i18n="ca">Més articles</span> →
-      </a>
+      <h2 class="editorial-heading">LATEST <span>{copy.latest}</span></h2>
+      {latest.map(article => <ArticleCard article={article} variant="row" lang={lang} />)}
+      <a class="more" href={articlesUrl}>{copy.more} →</a>
     </aside>
   </div>
   <section id="articles">
     <div class="bar">
-      <h2 class="editorial-heading">PICK UP <span data-i18n="ja">編集部のおすすめ</span><span data-i18n="en">Editor's picks</span><span data-i18n="ca">Selecció</span></h2>
+      <h2 class="editorial-heading">PICK UP <span>{copy.picks}</span></h2>
       <div class="tabs">
         {categories.map(key => <button data-filter={key} aria-pressed={String(key === 'all')}>
-          {languages.map(lang => <span data-i18n={lang}>{sections[key][lang]}</span>)}
+          {sections[key][lang]}
         </button>)}
       </div>
     </div>
     <div class="grid">
       {cards.map(article => <div data-pick={picks.includes(article) ? 'yes' : 'no'} data-section={article.category} hidden={!picks.includes(article)}>
-        <ArticleCard article={article} />
+        <ArticleCard article={article} lang={lang} />
       </div>)}
     </div>
-    <a class="more archive" href="/articles/"><span data-i18n="ja">記事一覧へ</span><span data-i18n="en">All articles</span><span data-i18n="ca">Tots els articles</span> →</a>
+    <a class="more archive" href={articlesUrl}>{copy.all} →</a>
   </section>
 </main>
-<Footer />
+<Footer lang={lang} />
 <script>
   const filters = document.querySelectorAll<HTMLButtonElement>('#articles [data-filter]');
   filters.forEach(button => button.addEventListener('click', () => {

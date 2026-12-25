@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import RaceScheduleBoard from '../../components/RaceScheduleBoard.astro';
+import Footer from '../../components/Footer.astro';
+import { LANG_ROUTE_PARAMS, type Lang } from '../../data/i18n';
+
+export function getStaticPaths() {
+  return LANG_ROUTE_PARAMS;
+}
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const meta = {
+  ja: {
+    title: '公式レース開催スケジュール | HONDA.CAT',
+    description: 'MotoGP・WorldSBK・MFJ全日本ロードレース・全国地方選手権・九州3大サーキット（オートポリス・SPA直入・HSR九州）の公式開催スケジュール一覧。'
+  },
+  ca: {
+    title: 'Calendari Oficial de Curses | HONDA.CAT',
+    description: 'Calendari oficial complet de MotoGP, WorldSBK, Campionat del Japó MFJ, campionats regionals i els circuits de Kyushu (Autopolis, SPA Naoiri i HSR Kyushu).'
+  },
+  en: {
+    title: 'Official Race Schedule | HONDA.CAT',
+    description: 'Official race calendar covering MotoGP, WorldSBK, MFJ All-Japan Road Race, regional championships, and Kyushu’s big three circuits (Autopolis, SPA Naoiri & HSR Kyushu).'
+  }
+}[lang];
+---
+
+<BaseLayout
+  title={meta.title}
+  description={meta.description}
+  lang={lang}
+  basePath="/schedule/"
+>
+  <Header activeNav="schedule" lang={lang} basePath="/schedule/" />
+
+  <main class="page-main">
+    <RaceScheduleBoard lang={lang} />
+  </main>
+
+  <Footer lang={lang} />
+</BaseLayout>
+
+<style>
+  .page-main {
+    padding-bottom: 3rem;
+  }
+</style>

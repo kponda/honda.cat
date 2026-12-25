@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ArticlesArchiveView from '../../../components/ArticlesArchiveView.astro';
+import { getAllArticles } from '../../../data/articles';
+import { LANG_ROUTE_PARAMS, UI_TEXT, type Lang } from '../../../data/i18n';
+
+export function getStaticPaths() {
+  return LANG_ROUTE_PARAMS;
+}
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const PAGE_SIZE = 12;
+const allArticles = getAllArticles();
+const totalCount = allArticles.length;
+const totalPages = Math.ceil(totalCount / PAGE_SIZE);
+const currentPage = 1;
+const articles = allArticles.slice(0, PAGE_SIZE);
+---
+
+<BaseLayout
+  title={`${UI_TEXT.archive.title[lang]} | HONDA.CAT`}
+  description={UI_TEXT.archive.subtitle[lang]}
+  lang={lang}
+  basePath="/articles/"
+>
+  <ArticlesArchiveView
+    articles={articles}
+    currentPage={currentPage}
+    totalPages={totalPages}
+    totalCount={totalCount}
+    pageSize={PAGE_SIZE}
+    lang={lang}
+    basePath="/articles/"
+  />
+</BaseLayout>

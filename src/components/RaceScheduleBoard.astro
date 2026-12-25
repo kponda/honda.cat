@@ -2,7 +2,13 @@
 import schedulesData from '../data/schedules.json';
 import sourcesConfig from '../../scripts/sources_config.json';
 import { getAllArticles } from '../data/articles';
+import { getLangFromPathname, localizePath, type Lang } from '../data/i18n';
 
+interface Props {
+  lang?: Lang;
+}
+
+const lang: Lang = Astro.props.lang ?? getLangFromPathname(Astro.url.pathname);
 const events = schedulesData.events;
 const sources = sourcesConfig.sources;
 const circuitResultPages = sourcesConfig.circuitResultPages || [];
@@ -204,6 +210,66 @@ const weekdays = [
   { ja: '土', ca: 'DS', en: 'SAT', isWeekend: true },
   { ja: '日', ca: 'DG', en: 'SUN', isWeekend: true },
 ];
+
+const copy = {
+  ja: {
+    title: '🗓️ 公式レース開催スケジュール＆全国サーキット・SNS自動収集ボード',
+    subtitle: 'MotoGP公式サイト、MFJ公式サイト（全日本ロードレースおよび北海道・東北SUGO・関東もてぎ/筑波/富士・鈴鹿・岡山国際・九州の全国地方選手権）、九州3大サーキット（オートポリス・SPA直入・HSR九州）の公式カレンダーおよび公式SNSアカウントから週次で年間スケジュールを自動同期しています。',
+    calTitle: '📅 カテゴリー別レース開催カレンダー（アイコンをホバー／タップで詳細ティップス表示）',
+    calHint: '💡 カレンダー内の各カテゴリーアイコン（🌍 🗾 🔥 🏁）にマウスを重ねるかタップすると、大会名・開催サーキット・クラス・結果記事へのリンクが表示されます。',
+    eventsUnit: '大会',
+    readReport: 'レース結果記事を読む',
+    jumpCard: 'スケジュール詳細へ',
+    officialResults: '公式リザルト',
+    officialWeb: '公式情報',
+    listTitle: '📋 大会別スケジュール・公式リンク一覧',
+    raceReportPill: 'レース結果記事',
+    officialCalendarPill: '公式カレンダー',
+    circuitWebPill: 'サーキット/連盟公式',
+    registrySummary: `🔍 自動収集対象の公式サイト・サーキット別公式リザルトページ・公式SNS一覧（全 ${sources.length} 系統）を表示`,
+    noResultIndex: '専用一覧なし（主催・開催サーキット側参照）',
+    closeTip: '閉じる',
+    calAria: 'カレンダー月別フィルター'
+  },
+  ca: {
+    title: '🗓️ Calendari Oficial de Curses i Monitorització de Circuits i Xarxes Socials',
+    subtitle: 'Sincronitzat setmanalment dels webs oficials i xarxes socials de MotoGP, MFJ (Campionat del Japó i tots els campionats regionals de Hokkaido, SUGO, Motegi, Tsukuba, Fuji, Suzuka, Okayama i Kyushu), Autopolis, SPA Naoiri i HSR Kyushu.',
+    calTitle: '📅 Calendari per Categories (Passa el cursor o toca les icones per veure els detalls)',
+    calHint: "💡 Passa el ratolí per sobre o toca qualsevol icona (🌍 🗾 🔥 🏁) per obrir la fitxa amb el nom de la cursa, el circuit i l'enllaç a la crònica.",
+    eventsUnit: 'curses',
+    readReport: 'Llegir la crònica',
+    jumpCard: 'Fitxa de la cursa',
+    officialResults: 'Resultats Oficials',
+    officialWeb: 'Web Oficial',
+    listTitle: '📋 Llista Detallada de Curses i Enllaços Oficials',
+    raceReportPill: 'Crònica de la Cursa',
+    officialCalendarPill: 'Calendari Oficial',
+    circuitWebPill: 'Web Circuit/MFJ',
+    registrySummary: `🔍 Veure totes les fonts oficials, pàgines de resultats i xarxes socials monitoritzades (${sources.length} sistemes)`,
+    noResultIndex: 'Sense índex propi (vegeu circuit/organitzador)',
+    closeTip: 'Tancar',
+    calAria: 'Filtre mensual del calendari'
+  },
+  en: {
+    title: '🗓️ Official Race Calendar & Nationwide Circuit / SNS Auto-Monitor Board',
+    subtitle: 'Synced weekly from the official websites and SNS accounts of MotoGP, MFJ (All-Japan Road Race & all regional championships across Hokkaido, SUGO, Motegi, Tsukuba, Fuji, Suzuka, Okayama, and Kyushu), Autopolis, SPA Naoiri, and HSR Kyushu.',
+    calTitle: '📅 Category Race Calendar (Hover or Tap Icons for Event Tooltip)',
+    calHint: '💡 Hover over or tap any category icon (🌍 🗾 🔥 🏁) in the calendar to view the race name, circuit, classes, and race report link.',
+    eventsUnit: 'events',
+    readReport: 'Read Race Report',
+    jumpCard: 'Jump to Card',
+    officialResults: 'Official Results',
+    officialWeb: 'Official Web',
+    listTitle: '📋 Detailed Race Schedule & Official Links',
+    raceReportPill: 'Race Report',
+    officialCalendarPill: 'Official Calendar',
+    circuitWebPill: 'Circuit/MFJ Web',
+    registrySummary: `🔍 View All Monitored Official Websites, Circuit Result Pages & SNS Accounts (${sources.length} feeds)`,
+    noResultIndex: 'No standalone index (uses host circuit/organizer)',
+    closeTip: 'Close tooltip',
+    calAria: 'Calendar Month Filter'
+  }
+}[lang];
 ---
 
 <section id="schedule-board" class="schedule-section">
@@ -218,23 +284,9 @@ const weekdays = [
         </span>
       </div>
 
-      <h2 class="schedule-title">
-        <span data-i18n="ja">🗓️ 公式レース開催スケジュール＆全国サーキット・SNS自動収集ボード</span>
-        <span data-i18n="ca">🗓️ Calendari Oficial de Curses i Monitorització de Circuits i Xarxes Socials</span>
-        <span data-i18n="en">🗓️ Official Race Calendar & Nationwide Circuit / SNS Auto-Monitor Board</span>
-      </h2>
+      <h2 class="schedule-title">{copy.title}</h2>
 
-      <p class="schedule-subtitle">
-        <span data-i18n="ja">
-          MotoGP公式サイト、MFJ公式サイト（全日本ロードレースおよび北海道・東北SUGO・関東もてぎ/筑波/富士・鈴鹿・岡山国際・九州の全国地方選手権）、九州3大サーキット（オートポリス・SPA直入・HSR九州）の公式カレンダーおよび公式SNSアカウントから週次で年間スケジュールを自動同期しています。
-        </span>
-        <span data-i18n="ca">
-          Sincronitzat setmanalment dels webs oficials i xarxes socials de MotoGP, MFJ (Campionat del Japó i tots els campionats regionals de Hokkaido, SUGO, Motegi, Tsukuba, Fuji, Suzuka, Okayama i Kyushu), Autopolis, SPA Naoiri i HSR Kyushu.
-        </span>
-        <span data-i18n="en">
-          Synced weekly from the official websites and SNS accounts of MotoGP, MFJ (All-Japan Road Race & all regional championships across Hokkaido, SUGO, Motegi, Tsukuba, Fuji, Suzuka, Okayama, and Kyushu), Autopolis, SPA Naoiri, and HSR Kyushu.
-        </span>
-      </p>
+      <p class="schedule-subtitle">{copy.subtitle}</p>
     </div>
 
     <!-- ==========================================
@@ -243,29 +295,17 @@ const weekdays = [
     <div class="calendar-board-card">
       <div class="calendar-board-top">
         <div class="calendar-board-heading">
-          <h3 class="calendar-board-title">
-            <span data-i18n="ja">📅 カテゴリー別レース開催カレンダー（アイコンをホバー／タップで詳細ティップス表示）</span>
-            <span data-i18n="ca">📅 Calendari per Categories (Passa el cursor o toca les icones per veure els detalls)</span>
-            <span data-i18n="en">📅 Category Race Calendar (Hover or Tap Icons for Event Tooltip)</span>
-          </h3>
-          <p class="calendar-board-hint">
-            <span data-i18n="ja">💡 カレンダー内の各カテゴリーアイコン（🌍 🗾 🔥 🏁）にマウスを重ねるかタップすると、大会名・開催サーキット・クラス・結果記事へのリンクが表示されます。</span>
-            <span data-i18n="ca">💡 Passa el ratolí per sobre o toca qualsevol icona (🌍 🗾 🔥 🏁) per obrir la fitxa amb el nom de la cursa, el circuit i l'enllaç a la crònica.</span>
-            <span data-i18n="en">💡 Hover over or tap any category icon (🌍 🗾 🔥 🏁) in the calendar to view the race name, circuit, classes, and race report link.</span>
-          </p>
+          <h3 class="calendar-board-title">{copy.calTitle}</h3>
+          <p class="calendar-board-hint">{copy.calHint}</p>
         </div>
 
-        <div class="calendar-month-tabs" role="tablist" aria-label="Calendar Month Filter">
+        <div class="calendar-month-tabs" role="tablist" aria-label={copy.calAria}>
           <button type="button" class="cal-month-tab" data-month-filter="all">
-            <span data-i18n="ja">{allTabLabel.ja}</span>
-            <span data-i18n="ca">{allTabLabel.ca}</span>
-            <span data-i18n="en">{allTabLabel.en}</span>
+            {allTabLabel[lang]}
           </button>
           {calendarMonths.map((m) => (
             <button type="button" class={`cal-month-tab ${m.key === defaultMonthKey ? 'active' : ''}`} data-month-filter={m.key}>
-              <span data-i18n="ja">{m.label.ja}</span>
-              <span data-i18n="ca">{m.label.ca}</span>
-              <span data-i18n="en">{m.label.en}</span>
+              {m.label[lang]}
               <span class="cal-tab-count">{m.eventCount}</span>
             </button>
           ))}
@@ -277,11 +317,7 @@ const weekdays = [
         {Object.entries(CATEGORY_META).map(([catKey, meta]) => (
           <div class={`legend-item cat-badge-${catKey}`}>
             <span class="legend-icon">{meta.icon}</span>
-            <span class="legend-text">
-              <span data-i18n="ja">{meta.label.ja}</span>
-              <span data-i18n="ca">{meta.label.ca}</span>
-              <span data-i18n="en">{meta.label.en}</span>
-            </span>
+            <span class="legend-text">{meta.label[lang]}</span>
           </div>
         ))}
       </div>
@@ -291,22 +327,16 @@ const weekdays = [
         {calendarMonths.map((m) => (
           <div class="calendar-month-card" data-month-card={m.key}>
             <div class="cal-month-header">
-              <h4 class="cal-month-title">
-                <span data-i18n="ja">{m.label.ja}</span>
-                <span data-i18n="ca">{m.label.ca}</span>
-                <span data-i18n="en">{m.label.en}</span>
-              </h4>
+              <h4 class="cal-month-title">{m.label[lang]}</h4>
               <span class="cal-month-meta">
-                {m.eventCount} <span data-i18n="ja">大会</span><span data-i18n="ca">curses</span><span data-i18n="en">events</span>
+                {m.eventCount} {copy.eventsUnit}
               </span>
             </div>
 
             <div class="cal-weekdays-row">
               {weekdays.map((w, idx) => (
                 <div class={`cal-weekday ${w.isWeekend ? (idx === 5 ? 'sat' : 'sun') : ''}`}>
-                  <span data-i18n="ja">{w.ja}</span>
-                  <span data-i18n="ca">{w.ca}</span>
-                  <span data-i18n="en">{w.en}</span>
+                  {w[lang]}
                 </div>
               ))}
             </div>
@@ -332,7 +362,7 @@ const weekdays = [
                                 class={`cal-event-icon-btn cat-btn-${ev.category}`}
                                 data-event-id={ev.id}
                                 data-date={cell.dateStr}
-                                aria-label={`${ev.eventName.ja} (${cell.dateStr})`}
+                                aria-label={`${ev.eventName[lang]} (${cell.dateStr})`}
                               >
                                 <span class="cal-icon-emoji">{ev.catIcon}</span>
                               </button>
@@ -356,34 +386,21 @@ const weekdays = [
             <div class={`cal-tip-inner cat-tip-${ev.category}`}>
               <div class="cal-tip-header">
                 <span class={`cal-tip-cat-pill cat-pill-${ev.category}`}>
-                  {ev.catIcon}{' '}
-                  <span data-i18n="ja">{ev.catLabel.ja}</span>
-                  <span data-i18n="ca">{ev.catLabel.ca}</span>
-                  <span data-i18n="en">{ev.catLabel.en}</span>
+                  {ev.catIcon} {ev.catLabel[lang]}
                 </span>
-                <button type="button" class="cal-tip-close" aria-label="Close tooltip">✕</button>
+                <button type="button" class="cal-tip-close" aria-label={copy.closeTip}>✕</button>
               </div>
 
               <div class="cal-tip-series">{ev.series}</div>
 
-              <h5 class="cal-tip-title">
-                <span data-i18n="ja">{ev.eventName.ja}</span>
-                <span data-i18n="ca">{ev.eventName.ca}</span>
-                <span data-i18n="en">{ev.eventName.en}</span>
-              </h5>
+              <h5 class="cal-tip-title">{ev.eventName[lang]}</h5>
 
               <div class="cal-tip-meta">
                 <div class="cal-tip-meta-item">
-                  <strong>📍 </strong>
-                  <span data-i18n="ja">{ev.circuit.ja}</span>
-                  <span data-i18n="ca">{ev.circuit.ca}</span>
-                  <span data-i18n="en">{ev.circuit.en}</span>
+                  <strong>📍 </strong>{ev.circuit[lang]}
                 </div>
                 <div class="cal-tip-meta-item">
-                  <strong>🗓️ </strong>
-                  <span data-i18n="ja">{ev.scheduleWindow.ja}</span>
-                  <span data-i18n="ca">{ev.scheduleWindow.ca}</span>
-                  <span data-i18n="en">{ev.scheduleWindow.en}</span>
+                  <strong>🗓️ </strong>{ev.scheduleWindow[lang]}
                 </div>
                 <div class="cal-tip-meta-item">
                   <strong>🏍️ </strong>
@@ -393,28 +410,20 @@ const weekdays = [
 
               <div class="cal-tip-actions">
                 {ev.articleSlug && (
-                  <a href={`/articles/${ev.articleSlug}/`} class="cal-tip-btn primary">
-                    📰 <span data-i18n="ja">レース結果記事を読む</span>
-                    <span data-i18n="ca">Llegir la crònica</span>
-                    <span data-i18n="en">Read Race Report</span>
+                  <a href={localizePath(`/articles/${ev.articleSlug}/`, lang)} class="cal-tip-btn primary">
+                    📰 {copy.readReport}
                   </a>
                 )}
                 <a href={`#sched-card-${ev.id}`} class="cal-tip-btn secondary" data-jump-card={`sched-card-${ev.id}`}>
-                  📋 <span data-i18n="ja">スケジュール詳細へ</span>
-                  <span data-i18n="ca">Fitxa de la cursa</span>
-                  <span data-i18n="en">Jump to Card</span>
+                  📋 {copy.jumpCard}
                 </a>
                 {ev.officialResultUrl && (
                   <a href={ev.officialResultUrl} target="_blank" rel="noopener noreferrer" class="cal-tip-btn ghost">
-                    🏆 <span data-i18n="ja">公式リザルト</span>
-                    <span data-i18n="ca">Resultats Oficials</span>
-                    <span data-i18n="en">Official Results</span>
+                    🏆 {copy.officialResults}
                   </a>
                 )}
                 <a href={ev.officialWebUrl} target="_blank" rel="noopener noreferrer" class="cal-tip-btn ghost">
-                  🌐 <span data-i18n="ja">公式情報</span>
-                  <span data-i18n="ca">Web Oficial</span>
-                  <span data-i18n="en">Official Web</span>
+                  🌐 {copy.officialWeb}
                 </a>
               </div>
             </div>
@@ -429,11 +438,7 @@ const weekdays = [
          DETAILED SCHEDULE CARDS LIST
          ========================================== -->
     <div class="schedule-list-heading">
-      <h3 class="schedule-list-title">
-        <span data-i18n="ja">📋 大会別スケジュール・公式リンク一覧</span>
-        <span data-i18n="ca">📋 Llista Detallada de Curses i Enllaços Oficials</span>
-        <span data-i18n="en">📋 Detailed Race Schedule & Official Links</span>
-      </h3>
+      <h3 class="schedule-list-title">{copy.listTitle}</h3>
     </div>
 
     <div class="schedule-grid">
@@ -450,24 +455,14 @@ const weekdays = [
             <span class="sched-verified">✅ {ev.verifiedSource}</span>
           </div>
 
-          <h3 class="sched-event">
-            <span data-i18n="ja">{ev.eventName.ja}</span>
-            <span data-i18n="ca">{ev.eventName.ca}</span>
-            <span data-i18n="en">{ev.eventName.en}</span>
-          </h3>
+          <h3 class="sched-event">{ev.eventName[lang]}</h3>
 
           <div class="sched-meta-list">
             <div class="sched-meta-row">
-              <strong>📍 </strong>
-              <span data-i18n="ja">{ev.circuit.ja}</span>
-              <span data-i18n="ca">{ev.circuit.ca}</span>
-              <span data-i18n="en">{ev.circuit.en}</span>
+              <strong>📍 </strong>{ev.circuit[lang]}
             </div>
             <div class="sched-meta-row">
-              <strong>🗓️ </strong>
-              <span data-i18n="ja">{ev.scheduleWindow.ja}</span>
-              <span data-i18n="ca">{ev.scheduleWindow.ca}</span>
-              <span data-i18n="en">{ev.scheduleWindow.en}</span>
+              <strong>🗓️ </strong>{ev.scheduleWindow[lang]}
             </div>
             <div class="sched-meta-row">
               <strong>🏍️ Classes: </strong>
@@ -477,20 +472,20 @@ const weekdays = [
 
           <div class="sched-links">
             {ev.articleSlug && (
-              <a href={`/articles/${ev.articleSlug}/`} class="source-pill article-pill">
-                📰 <span data-i18n="ja">レース結果記事</span><span data-i18n="ca">Crònica de la Cursa</span><span data-i18n="en">Race Report</span>
+              <a href={localizePath(`/articles/${ev.articleSlug}/`, lang)} class="source-pill article-pill">
+                📰 {copy.raceReportPill}
               </a>
             )}
             {ev.officialResultUrl && (
               <a href={ev.officialResultUrl} target="_blank" rel="noopener noreferrer" class="source-pill result-pill">
-                🏆 <span data-i18n="ja">公式リザルト</span><span data-i18n="ca">Resultats Oficials</span><span data-i18n="en">Official Results</span>
+                🏆 {copy.officialResults}
               </a>
             )}
             <a href={ev.officialWebUrl} target="_blank" rel="noopener noreferrer" class="source-pill web-pill">
-              🌐 <span data-i18n="ja">公式カレンダー</span><span data-i18n="ca">Calendari Oficial</span><span data-i18n="en">Official Calendar</span>
+              🌐 {copy.officialCalendarPill}
             </a>
             <a href={ev.circuitWebUrl} target="_blank" rel="noopener noreferrer" class="source-pill circuit-pill">
-              🏁 <span data-i18n="ja">サーキット/連盟公式</span><span data-i18n="ca">Web Circuit/MFJ</span><span data-i18n="en">Circuit/MFJ Web</span>
+              🏁 {copy.circuitWebPill}
             </a>
             <a href={ev.snsUrl} target="_blank" rel="noopener noreferrer" class="source-pill sns-pill">
               📱 {ev.snsHandle}
@@ -501,11 +496,7 @@ const weekdays = [
     </div>
 
     <details class="crawler-registry-details">
-      <summary class="registry-summary">
-        <span data-i18n="ja">🔍 自動収集対象の公式サイト・サーキット別公式リザルトページ・公式SNS一覧（全 {sources.length} 系統）を表示</span>
-        <span data-i18n="ca">🔍 Veure totes les fonts oficials, pàgines de resultats i xarxes socials monitoritzades ({sources.length} sistemes)</span>
-        <span data-i18n="en">🔍 View All Monitored Official Websites, Circuit Result Pages & SNS Accounts ({sources.length} feeds)</span>
-      </summary>
+      <summary class="registry-summary">{copy.registrySummary}</summary>
       <div class="registry-table-wrap">
         <table class="registry-table">
           <thead>
@@ -521,11 +512,7 @@ const weekdays = [
             {sources.map((src) => (
               <tr>
                 <td class="reg-region racing-font">{src.region}</td>
-                <td>
-                  <span data-i18n="ja">{src.name.ja}</span>
-                  <span data-i18n="ca">{src.name.ca}</span>
-                  <span data-i18n="en">{src.name.en}</span>
-                </td>
+                <td>{src.name[lang]}</td>
                 <td>
                   <div class="url-list">
                     {src.calendarUrls.map((u) => (
@@ -541,9 +528,7 @@ const weekdays = [
                       ))
                     ) : (
                       <span style="color: var(--text-muted); font-size: 0.75rem;">
-                        <span data-i18n="ja">専用一覧なし（主催・開催サーキット側参照）</span>
-                        <span data-i18n="ca">Sense índex propi (vegeu circuit/organitzador)</span>
-                        <span data-i18n="en">No standalone index (uses host circuit/organizer)</span>
+                        {copy.noResultIndex}
                       </span>
                     )}
                   </div>

@@ -3,7 +3,7 @@ import Header from './Header.astro';
 import ArticleCard from './ArticleCard.astro';
 import Footer from './Footer.astro';
 import type { ArticleData } from '../data/articles';
-import { UI_TEXT, type Lang } from '../data/i18n';
+import { UI_TEXT, getLangFromPathname, localizePath, stripLangPrefix, type Lang } from '../data/i18n';
 
 interface Props {
   articles: ArticleData[];
@@ -17,6 +17,8 @@ interface Props {
   customSubtitle?: Record<Lang, string>;
   customBadge?: Record<Lang, string>;
   basePaginationPath?: string;
+  lang?: Lang;
+  basePath?: string;
 }
 
 const {
@@ -33,6 +35,7 @@ const {
   basePaginationPath
 } = Astro.props;
 
+const lang: Lang = Astro.props.lang ?? getLangFromPathname(Astro.url.pathname);
 const categories = ['all', 'motogp', 'sbk', 'kyushu', 'endurance-fun', 'maintenance', 'all-japan', 'spotlight'] as const;
 
 const isCategoryView = activeCategory && activeCategory !== 'all' && !activeTag;
@@ -41,6 +44,16 @@ const isTagView = Boolean(activeTag);
 const currentCatLabel = isCategoryView && activeCategory in UI_TEXT.categories
   ? UI_TEXT.categories[activeCategory as keyof typeof UI_TEXT.categories]
   : null;
+
+const archiveBasePath = Astro.props.basePath
+  ? stripLangPrefix(Astro.props.basePath)
+  : isTagView
+    ? `/articles/tag/${encodeURIComponent(activeTag!)}/`
+    : isCategoryView
+      ? `/articles/category/${activeCategory}/`
+      : currentPage > 1
+        ? `/articles/page/${currentPage}/`
+        : '/articles/';
 
 const bannerBadge: Record<Lang, string> = customBadge || (
   isTagView
@@ -82,21 +95,57 @@ const bannerSubtitle: Record<Lang, string> = customSubtitle || (
       : UI_TEXT.archive.subtitle
 );
 
-const startItem = totalCount > 0 ? (currentPage - 1) * pageSize + 1 : 0;
-const endItem = Math.min(currentPage * pageSize, totalCount);
+const labels = {
+  ja: {
+    articlesCrumb: '記事一覧',
+    totalValue: `全 ${totalCount} 件`,
+    showingValue: `${totalCount > 0 ? (currentPage - 1) * pageSize + 1 : 0}〜${Math.min(currentPage * pageSize, totalCount)} 件目`,
+    pageValue: `${currentPage} / ${totalPages} ページ`,
+    selectedTag: '選択中のタグ:',
+    resetTag: 'すべての記事を見る ×',
+    noArticles: '該当する記事はまだありません。',
+    backAll: '全記事一覧へ戻る',
+    categoryAria: 'カテゴリーフィルター',
+    paginationAria: '記事アーカイブのページ移動'
+  },
+  ca: {
+    articlesCrumb: 'Cròniques',
+    totalValue: `${totalCount} articles`,
+    showingValue: `${totalCount > 0 ? (currentPage - 1) * pageSize + 1 : 0}–${Math.min(currentPage * pageSize, totalCount)}`,
+    pageValue: `Pàgina ${currentPage} de ${totalPages}`,
+    selectedTag: 'Etiqueta activa:',
+    resetTag: 'Veure tots els articles ×',
+    noArticles: 'Encara no hi ha articles en aquesta selecció.',
+    backAll: 'Tornar a totes les cròniques',
+    categoryAria: 'Filtre de categories',
+    paginationAria: 'Paginació de l’arxiu'
+  },
+  en: {
+    articlesCrumb: 'Articles',
+    totalValue: `${totalCount} total`,
+    showingValue: `${totalCount > 0 ? (currentPage - 1) * pageSize + 1 : 0}–${Math.min(currentPage * pageSize, totalCount)}`,
+    pageValue: `Page ${currentPage} of ${totalPages}`,
+    selectedTag: 'Selected tag:',
+    resetTag: 'View all articles ×',
+    noArticles: 'No matching articles yet.',
+    backAll: 'Back to all articles',
+    categoryAria: 'Category Filter',
+    paginationAria: 'Article Archive Pages'
+  }
+}[lang];
 
 function getPageUrl(pageNum: number): string {
   const basePath = basePaginationPath
     ? (basePaginationPath.endsWith('/') ? basePaginationPath : `${basePaginationPath}/`)
     : (isCategoryView ? `/articles/category/${activeCategory}/` : isTagView ? `/articles/tag/${encodeURIComponent(activeTag!)}/` : '/articles/');
 
-  if (pageNum === 1) return basePath;
-  return `${basePath}page/${pageNum}/`;
+  const raw = pageNum === 1 ? basePath : `${basePath}page/${pageNum}/`;
+  return localizePath(raw, lang);
 }
 
 function getCategoryUrl(catKey: string): string {
-  if (catKey === 'all') return '/articles/';
-  return `/articles/category/${catKey}/`;
+  if (catKey === 'all') return localizePath('/articles/', lang);
+  return localizePath(`/articles/category/${catKey}/`, lang);
 }
 
 const prevUrl = currentPage > 1 ? getPageUrl(currentPage - 1) : null;
@@ -104,36 +153,22 @@ const nextUrl = currentPage < totalPages ? getPageUrl(currentPage + 1) : null;
 const pageNumbers = Array.from({ length: totalPages }, (_, i) => i + 1);
 ---
 
-<Header activeNav="articles" />
+<Header activeNav="articles" lang={lang} basePath={archiveBasePath} />
 
 <main class="archive-main">
   <!-- Archive Header Banner -->
   <section class="archive-banner">
     <div class="container">
       <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="/">
-          <span data-i18n="ja">{UI_TEXT.archive.backToHome.ja}</span>
-          <span data-i18n="ca">{UI_TEXT.archive.backToHome.ca}</span>
-          <span data-i18n="en">{UI_TEXT.archive.backToHome.en}</span>
-        </a>
+        <a href={localizePath('/', lang)}>{UI_TEXT.archive.backToHome[lang]}</a>
         {(isCategoryView || isTagView) && (
           <>
             <span class="bc-sep">/</span>
-            <a href="/articles/">
-              <span data-i18n="ja">記事一覧</span>
-              <span data-i18n="ca">Cròniques</span>
-              <span data-i18n="en">Articles</span>
-            </a>
+            <a href={localizePath('/articles/', lang)}>{labels.articlesCrumb}</a>
             <span class="bc-sep">/</span>
             <span class="bc-current" aria-current="page">
               {isTagView && <span>#{activeTag}</span>}
-              {isCategoryView && currentCatLabel && (
-                <>
-                  <span data-i18n="ja">{currentCatLabel.ja}</span>
-                  <span data-i18n="ca">{currentCatLabel.ca}</span>
-                  <span data-i18n="en">{currentCatLabel.en}</span>
-                </>
-              )}
+              {isCategoryView && currentCatLabel && <span>{currentCatLabel[lang]}</span>}
             </span>
           </>
         )}
@@ -141,11 +176,7 @@ const pageNumbers = Array.from({ length: totalPages }, (_, i) => i + 1);
 
       <div class="banner-content">
         <div class="badge-row">
-          <span class="badge hero-badge">
-            <span data-i18n="ja">{bannerBadge.ja}</span>
-            <span data-i18n="ca">{bannerBadge.ca}</span>
-            <span data-i18n="en">{bannerBadge.en}</span>
-          </span>
+          <span class="badge hero-badge">{bannerBadge[lang]}</span>
           {totalPages > 1 && (
             <span class="badge count-badge racing-font">
               PAGE {currentPage} / {totalPages}
@@ -153,33 +184,25 @@ const pageNumbers = Array.from({ length: totalPages }, (_, i) => i + 1);
           )}
         </div>
 
-        <h1 class="archive-title">
-          <span data-i18n="ja">{bannerTitle.ja}</span>
-          <span data-i18n="ca">{bannerTitle.ca}</span>
-          <span data-i18n="en">{bannerTitle.en}</span>
-        </h1>
+        <h1 class="archive-title">{bannerTitle[lang]}</h1>
 
-        <p class="archive-subtitle">
-          <span data-i18n="ja">{bannerSubtitle.ja}</span>
-          <span data-i18n="ca">{bannerSubtitle.ca}</span>
-          <span data-i18n="en">{bannerSubtitle.en}</span>
-        </p>
+        <p class="archive-subtitle">{bannerSubtitle[lang]}</p>
 
         <div class="archive-metrics">
           <div class="metric-pill">
             <strong class="racing-font">TOTAL DISPATCHES</strong>
-            <span>全 {totalCount} 件</span>
+            <span>{labels.totalValue}</span>
           </div>
           {totalCount > 0 && (
             <div class="metric-pill">
               <strong class="racing-font">SHOWING</strong>
-              <span>{startItem}〜{endItem} 件目</span>
+              <span>{labels.showingValue}</span>
             </div>
           )}
           {totalPages > 1 && (
             <div class="metric-pill">
               <strong class="racing-font">CURRENT PAGE</strong>
-              <span>{currentPage} / {totalPages} ページ</span>
+              <span>{labels.pageValue}</span>
             </div>
           )}
         </div>
@@ -193,14 +216,14 @@ const pageNumbers = Array.from({ length: totalPages }, (_, i) => i + 1);
       <div class="filter-bar">
         {isTagView && (
           <div class="tag-active-pill">
-            <span class="tag-indicator-label">🏷️ 選択中のタグ:</span>
+            <span class="tag-indicator-label">🏷️ {labels.selectedTag}</span>
             <span class="tag-indicator-val">#{activeTag}</span>
-            <a href="/articles/" class="tag-reset-link">すべての記事を見る ×</a>
+            <a href={localizePath('/articles/', lang)} class="tag-reset-link">{labels.resetTag}</a>
           </div>
         )}
 
         <div class="category-filters-wrapper">
-          <div class="category-filters" role="tablist" aria-label="Category Filter">
+          <div class="category-filters" role="tablist" aria-label={labels.categoryAria}>
             {categories.map((catKey) => {
               const isSelected = isCategoryView ? activeCategory === catKey : (!isTagView && catKey === 'all');
               return (
@@ -211,9 +234,7 @@ const pageNumbers = Array.from({ length: totalPages }, (_, i) => i + 1);
                   role="tab"
                   aria-selected={isSelected}
                 >
-                  <span data-i18n="ja">{UI_TEXT.categories[catKey].ja}</span>
-                  <span data-i18n="ca">{UI_TEXT.categories[catKey].ca}</span>
-                  <span data-i18n="en">{UI_TEXT.categories[catKey].en}</span>
+                  {UI_TEXT.categories[catKey][lang]}
                 </a>
               );
             })}
@@ -225,31 +246,27 @@ const pageNumbers = Array.from({ length: totalPages }, (_, i) => i + 1);
       {articles.length > 0 ? (
         <div class="articles-grid" id="articles-grid">
           {articles.map((article) => (
-            <ArticleCard article={article} />
+            <ArticleCard article={article} lang={lang} />
           ))}
         </div>
       ) : (
         <div class="no-articles-card">
-          <p class="no-articles-text">該当する記事はまだありません。</p>
-          <a href="/articles/" class="btn-back-all">全記事一覧へ戻る</a>
+          <p class="no-articles-text">{labels.noArticles}</p>
+          <a href={localizePath('/articles/', lang)} class="btn-back-all">{labels.backAll}</a>
         </div>
       )}
 
       <!-- Pagination Component -->
       {totalPages > 1 && (
-        <nav class="pagination-nav" aria-label="Article Archive Pages">
+        <nav class="pagination-nav" aria-label={labels.paginationAria}>
           <div class="pagination-container">
             {prevUrl ? (
               <a href={prevUrl} class="page-btn page-arrow" rel="prev">
-                <span data-i18n="ja">{UI_TEXT.archive.prevPage.ja}</span>
-                <span data-i18n="ca">{UI_TEXT.archive.prevPage.ca}</span>
-                <span data-i18n="en">{UI_TEXT.archive.prevPage.en}</span>
+                {UI_TEXT.archive.prevPage[lang]}
               </a>
             ) : (
               <span class="page-btn page-arrow disabled" aria-disabled="true">
-                <span data-i18n="ja">{UI_TEXT.archive.prevPage.ja}</span>
-                <span data-i18n="ca">{UI_TEXT.archive.prevPage.ca}</span>
-                <span data-i18n="en">{UI_TEXT.archive.prevPage.en}</span>
+                {UI_TEXT.archive.prevPage[lang]}
               </span>
             )}
 
@@ -270,15 +287,11 @@ const pageNumbers = Array.from({ length: totalPages }, (_, i) => i + 1);
 
             {nextUrl ? (
               <a href={nextUrl} class="page-btn page-arrow" rel="next">
-                <span data-i18n="ja">{UI_TEXT.archive.nextPage.ja}</span>
-                <span data-i18n="ca">{UI_TEXT.archive.nextPage.ca}</span>
-                <span data-i18n="en">{UI_TEXT.archive.nextPage.en}</span>
+                {UI_TEXT.archive.nextPage[lang]}
               </a>
             ) : (
               <span class="page-btn page-arrow disabled" aria-disabled="true">
-                <span data-i18n="ja">{UI_TEXT.archive.nextPage.ja}</span>
-                <span data-i18n="ca">{UI_TEXT.archive.nextPage.ca}</span>
-                <span data-i18n="en">{UI_TEXT.archive.nextPage.en}</span>
+                {UI_TEXT.archive.nextPage[lang]}
               </span>
             )}
           </div>
@@ -288,7 +301,7 @@ const pageNumbers = Array.from({ length: totalPages }, (_, i) => i + 1);
   </section>
 </main>
 
-<Footer />
+<Footer lang={lang} />
 
 
 

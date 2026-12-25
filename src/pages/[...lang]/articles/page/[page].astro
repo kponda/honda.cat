@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ArticlesArchiveView from '../../../../components/ArticlesArchiveView.astro';
+import { getAllArticles, type ArticleData } from '../../../../data/articles';
+import { LANG_ROUTE_PARAMS, UI_TEXT, type Lang } from '../../../../data/i18n';
+
+export function getStaticPaths() {
+  const PAGE_SIZE = 12;
+  const allArticles = getAllArticles();
+  const totalCount = allArticles.length;
+  const totalPages = Math.ceil(totalCount / PAGE_SIZE);
+
+  const paths = [];
+  for (const langEntry of LANG_ROUTE_PARAMS) {
+    // 2ページ目以降を生成（1ページ目は /articles/index.astro が担当）
+    for (let p = 2; p <= totalPages; p++) {
+      const start = (p - 1) * PAGE_SIZE;
+      const end = start + PAGE_SIZE;
+      paths.push({
+        params: { lang: langEntry.params.lang, page: String(p) },
+        props: {
+          lang: langEntry.props.lang,
+          articles: allArticles.slice(start, end),
+          currentPage: p,
+          totalPages,
+          totalCount,
+          pageSize: PAGE_SIZE
+        }
+      });
+    }
+  }
+  return paths;
+}
+
+interface Props {
+  lang: Lang;
+  articles: ArticleData[];
+  currentPage: number;
+  totalPages: number;
+  totalCount: number;
+  pageSize: number;
+}
+
+const { lang, articles, currentPage, totalPages, totalCount, pageSize } = Astro.props;
+const basePath = `/articles/page/${currentPage}/`;
+---
+
+<BaseLayout
+  title={`${UI_TEXT.archive.title[lang]} (${currentPage}/${totalPages}) | HONDA.CAT`}
+  description={UI_TEXT.archive.subtitle[lang]}
+  lang={lang}
+  basePath={basePath}
+>
+  <ArticlesArchiveView
+    articles={articles}
+    currentPage={currentPage}
+    totalPages={totalPages}
+    totalCount={totalCount}
+    pageSize={pageSize}
+    lang={lang}
+    basePath={basePath}
+  />
+</BaseLayout>

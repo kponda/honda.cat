@@ -1,8 +1,19 @@
 ---
-import { CAT_TEAM, UI_TEXT } from '../data/i18n';
+import { CAT_TEAM, UI_TEXT, getLangFromPathname, type Lang } from '../data/i18n';
 import ChuruSupportCard from './ChuruSupportCard.astro';
 
+interface Props {
+  lang?: Lang;
+}
+
+const lang: Lang = Astro.props.lang ?? getLangFromPathname(Astro.url.pathname);
 const cats = [CAT_TEAM.marc, CAT_TEAM.suzuka, CAT_TEAM.naomi];
+
+const bipedalLabel: Record<Lang, string> = {
+  ja: '🐾 二足歩行・実写レトロ仕様',
+  ca: '🐾 Fotografia Retro Bípede',
+  en: '🐾 Retro-Pop Bipedal Press'
+};
 ---
 
 <section id="cat-team" class="cat-section">
@@ -11,16 +22,8 @@ const cats = [CAT_TEAM.marc, CAT_TEAM.suzuka, CAT_TEAM.naomi];
       <span class="badge" style="background: rgba(230, 57, 70, 0.15); color: var(--accent-red); border: 1px solid rgba(230, 57, 70, 0.3);">
         RETRO-POP BIPEDAL PADDOCK CATS
       </span>
-      <h2 class="section-title">
-        <span data-i18n="ja">{UI_TEXT.catPaddock.title.ja}</span>
-        <span data-i18n="ca">{UI_TEXT.catPaddock.title.ca}</span>
-        <span data-i18n="en">{UI_TEXT.catPaddock.title.en}</span>
-      </h2>
-      <p class="section-subtitle">
-        <span data-i18n="ja">{UI_TEXT.catPaddock.subtitle.ja}</span>
-        <span data-i18n="ca">{UI_TEXT.catPaddock.subtitle.ca}</span>
-        <span data-i18n="en">{UI_TEXT.catPaddock.subtitle.en}</span>
-      </p>
+      <h2 class="section-title">{UI_TEXT.catPaddock.title[lang]}</h2>
+      <p class="section-subtitle">{UI_TEXT.catPaddock.subtitle[lang]}</p>
     </div>
 
     <div class="cat-grid">
@@ -28,61 +31,34 @@ const cats = [CAT_TEAM.marc, CAT_TEAM.suzuka, CAT_TEAM.naomi];
         <article class={`cat-card cat-${cat.id}`} data-cat-card={cat.id}>
           <div class="cat-license-header" style={`border-bottom-color: ${cat.badgeColor}`}>
             <span class="license-tag racing-font">PADDOCK PASS #{cat.id.toUpperCase()}</span>
-            <span class="cat-gender">
-              <span data-i18n="ja">{cat.gender.ja}</span>
-              <span data-i18n="ca">{cat.gender.ca}</span>
-              <span data-i18n="en">{cat.gender.en}</span>
-            </span>
+            <span class="cat-gender">{cat.gender[lang]}</span>
           </div>
 
           <div class="cat-portrait-wrap">
-            <img src={cat.image} alt={cat.name.en} class="cat-portrait" loading="lazy" />
-            <div class="bipedal-stamp">
-              <span data-i18n="ja">🐾 二足歩行・実写レトロ仕様</span>
-              <span data-i18n="ca">🐾 Fotografia Retro Bípede</span>
-              <span data-i18n="en">🐾 Retro-Pop Bipedal Press</span>
-            </div>
+            <img src={cat.image} alt={cat.name[lang]} class="cat-portrait" loading="lazy" />
+            <div class="bipedal-stamp">{bipedalLabel[lang]}</div>
           </div>
 
           <div class="cat-body">
-            <h3 class="cat-name">
-              <span data-i18n="ja">{cat.name.ja}</span>
-              <span data-i18n="ca">{cat.name.ca}</span>
-              <span data-i18n="en">{cat.name.en}</span>
-            </h3>
+            <h3 class="cat-name">{cat.name[lang]}</h3>
 
-            <div class="cat-role" style={`color: ${cat.badgeColor}`}>
-              <span data-i18n="ja">{cat.role.ja}</span>
-              <span data-i18n="ca">{cat.role.ca}</span>
-              <span data-i18n="en">{cat.role.en}</span>
-            </div>
+            <div class="cat-role" style={`color: ${cat.badgeColor}`}>{cat.role[lang]}</div>
 
             <div class="cat-specialty">
-              <strong>🎯 </strong>
-              <span data-i18n="ja">{cat.specialty.ja}</span>
-              <span data-i18n="ca">{cat.specialty.ca}</span>
-              <span data-i18n="en">{cat.specialty.en}</span>
+              <strong>🎯 </strong>{cat.specialty[lang]}
             </div>
 
-            <p class="cat-bio">
-              <span data-i18n="ja">{cat.bio.ja}</span>
-              <span data-i18n="ca">{cat.bio.ca}</span>
-              <span data-i18n="en">{cat.bio.en}</span>
-            </p>
+            <p class="cat-bio">{cat.bio[lang]}</p>
 
             <div class="cat-quote-box">
-              <p class="quote-text">
-                <span data-i18n="ja">{cat.quoteNormal.ja}</span>
-                <span data-i18n="ca">{cat.quoteNormal.ca}</span>
-                <span data-i18n="en">{cat.quoteNormal.en}</span>
-              </p>
+              <p class="quote-text">{cat.quoteNormal[lang]}</p>
             </div>
           </div>
         </article>
       ))}
     </div>
 
-    <ChuruSupportCard variant="banner" />
+    <ChuruSupportCard variant="banner" lang={lang} />
   </div>
 </section>
 

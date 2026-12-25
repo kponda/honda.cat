@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PortalHome from '../../components/PortalHome.astro';
+import { LANG_ROUTE_PARAMS, UI_TEXT, type Lang } from '../../data/i18n';
+
+export function getStaticPaths() {
+  return LANG_ROUTE_PARAMS;
+}
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<BaseLayout
+  title={UI_TEXT.siteTitle[lang]}
+  description={UI_TEXT.siteTagline[lang]}
+  lang={lang}
+  basePath="/"
+>
+  <PortalHome lang={lang} />
+</BaseLayout>

@@ -1,68 +1,99 @@
 ---
-import { UI_TEXT } from '../data/i18n';
+import { UI_TEXT, getLangFromPathname, localizePath, stripLangPrefix, type Lang } from '../data/i18n';
 
 export type NavKey = 'home' | 'articles' | 'schedule' | 'kyushu' | 'cats' | 'about';
 
 interface Props {
   activeNav?: NavKey;
+  lang?: Lang;
+  basePath?: string;
 }
 
 const { activeNav } = Astro.props;
-const pathname = Astro.url.pathname;
+const lang: Lang = Astro.props.lang ?? getLangFromPathname(Astro.url.pathname);
+const currentBasePath = stripLangPrefix(Astro.props.basePath ?? Astro.url.pathname);
 
 const currentNav: NavKey = activeNav || (
-  pathname.startsWith('/articles') ? 'articles' :
-  pathname.startsWith('/schedule') ? 'schedule' :
-  pathname.startsWith('/kyushu') ? 'kyushu' :
-  pathname.startsWith('/cats') ? 'cats' :
-  pathname.startsWith('/about') ? 'about' :
+  currentBasePath.startsWith('/articles') ? 'articles' :
+  currentBasePath.startsWith('/schedule') ? 'schedule' :
+  currentBasePath.startsWith('/kyushu') ? 'kyushu' :
+  currentBasePath.startsWith('/cats') ? 'cats' :
+  currentBasePath.startsWith('/about') ? 'about' :
   'home'
 );
+
+const langOptions: Array<{ code: Lang; desktopLabel: string; mobileLabel: string; title: string }> = [
+  { code: 'ja', desktopLabel: '🇯🇵 日本語', mobileLabel: '🇯🇵 日本語', title: '日本語' },
+  { code: 'ca', desktopLabel: '🏴󠁥󠁳󠁣󠁴󠁿 Català', mobileLabel: '🏴󠁥󠁳󠁣󠁴󠁿 Català', title: 'Català (.cat Oficial)' },
+  { code: 'en', desktopLabel: '🇬🇧 EN', mobileLabel: '🇬🇧 English', title: 'English' }
+];
+
+const ariaLabels = {
+  ja: {
+    mainNav: 'メインナビゲーション',
+    mobileNav: 'モバイルナビゲーション',
+    openMenu: 'メニューを開く',
+    mobileDialog: 'モバイルメニュー',
+    closeMenu: 'メニューを閉じる',
+    officialX: '公式X (@hondacats)',
+    langSwitcher: '言語切替'
+  },
+  ca: {
+    mainNav: 'Navegació principal',
+    mobileNav: 'Navegació mòbil',
+    openMenu: 'Obrir el menú',
+    mobileDialog: 'Menú mòbil',
+    closeMenu: 'Tancar el menú',
+    officialX: 'X Oficial (@hondacats)',
+    langSwitcher: 'Canviar d’idioma'
+  },
+  en: {
+    mainNav: 'Main Navigation',
+    mobileNav: 'Mobile Navigation',
+    openMenu: 'Open menu',
+    mobileDialog: 'Mobile Menu',
+    closeMenu: 'Close menu',
+    officialX: 'Official X (@hondacats)',
+    langSwitcher: 'Language Switcher'
+  }
+}[lang];
 ---
 
 <header class="site-header">
   <div class="container header-inner">
-    <a href="/" class="brand">
+    <a href={localizePath('/', lang)} class="brand">
       <img src="/icon-192.png" width="40" height="40" alt="" />
       <span class="wordmark">honda<b>.</b>cat</span>
     </a>
 
-    <nav class="main-nav" aria-label="Main Navigation">
+    <nav class="main-nav" aria-label={ariaLabels.mainNav}>
       <a
-        href="/articles/"
+        href={localizePath('/articles/', lang)}
         class={`nav-link ${currentNav === 'articles' ? 'nav-highlight' : ''}`}
         aria-current={currentNav === 'articles' ? 'page' : undefined}
       >
-        <span data-i18n="ja">{UI_TEXT.nav.articles.ja}</span>
-        <span data-i18n="ca">{UI_TEXT.nav.articles.ca}</span>
-        <span data-i18n="en">{UI_TEXT.nav.articles.en}</span>
+        {UI_TEXT.nav.articles[lang]}
       </a>
       <a
-        href="/schedule/"
+        href={localizePath('/schedule/', lang)}
         class={`nav-link ${currentNav === 'schedule' ? 'nav-highlight' : ''}`}
         aria-current={currentNav === 'schedule' ? 'page' : undefined}
       >
-        <span data-i18n="ja">{UI_TEXT.nav.schedule.ja}</span>
-        <span data-i18n="ca">{UI_TEXT.nav.schedule.ca}</span>
-        <span data-i18n="en">{UI_TEXT.nav.schedule.en}</span>
+        {UI_TEXT.nav.schedule[lang]}
       </a>
       <a
-        href="/kyushu/"
+        href={localizePath('/kyushu/', lang)}
         class={`nav-link ${currentNav === 'kyushu' ? 'nav-highlight' : ''}`}
         aria-current={currentNav === 'kyushu' ? 'page' : undefined}
       >
-        <span data-i18n="ja">{UI_TEXT.nav.kyushu.ja}</span>
-        <span data-i18n="ca">{UI_TEXT.nav.kyushu.ca}</span>
-        <span data-i18n="en">{UI_TEXT.nav.kyushu.en}</span>
+        {UI_TEXT.nav.kyushu[lang]}
       </a>
       <a
-        href="/cats/"
+        href={localizePath('/cats/', lang)}
         class={`nav-link ${currentNav === 'cats' ? 'nav-highlight' : ''}`}
         aria-current={currentNav === 'cats' ? 'page' : undefined}
       >
-        <span data-i18n="ja">{UI_TEXT.nav.cats.ja}</span>
-        <span data-i18n="ca">{UI_TEXT.nav.cats.ca}</span>
-        <span data-i18n="en">{UI_TEXT.nav.cats.en}</span>
+        {UI_TEXT.nav.cats[lang]}
       </a>
     </nav>
     <div class="header-right">
@@ -70,16 +101,19 @@ const currentNav: NavKey = activeNav || (
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 0 0 11 11Z"/></svg>
       </button>
-      <div class="lang-switcher desktop-lang-switcher" role="group" aria-label="Language Switcher">
-        <button type="button" class="lang-btn active" data-lang-switch="ja" title="日本語 (デフォルト・自動記憶)">
-          🇯🇵 日本語
-        </button>
-        <button type="button" class="lang-btn" data-lang-switch="ca" title="Català (.cat Oficial)">
-          🏴󠁥󠁳󠁣󠁴󠁿 Català
-        </button>
-        <button type="button" class="lang-btn" data-lang-switch="en" title="English">
-          🇬🇧 EN
-        </button>
+      <div class="lang-switcher desktop-lang-switcher" role="group" aria-label={ariaLabels.langSwitcher}>
+        {langOptions.map((opt) => (
+          <a
+            href={localizePath(currentBasePath, opt.code)}
+            hreflang={opt.code}
+            lang={opt.code}
+            class={`lang-btn ${lang === opt.code ? 'active' : ''}`}
+            aria-current={lang === opt.code ? 'page' : undefined}
+            title={opt.title}
+          >
+            {opt.desktopLabel}
+          </a>
+        ))}
       </div>
 
       <!-- Mobile Hamburger Toggle Button -->
@@ -87,7 +121,7 @@ const currentNav: NavKey = activeNav || (
         type="button"
         id="menu-toggle-btn"
         class="menu-toggle-btn"
-        aria-label="メニューを開く"
+        aria-label={ariaLabels.openMenu}
         aria-expanded="false"
         aria-controls="mobile-nav-drawer"
       >
@@ -102,95 +136,71 @@ const currentNav: NavKey = activeNav || (
 
 <!-- Mobile Drawer & Backdrop (placed outside .site-header to avoid backdrop-filter containing block) -->
 <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" aria-hidden="true"></div>
-<div id="mobile-nav-drawer" class="mobile-nav-drawer" role="dialog" aria-modal="true" aria-label="モバイルメニュー" aria-hidden="true">
+<div id="mobile-nav-drawer" class="mobile-nav-drawer" role="dialog" aria-modal="true" aria-label={ariaLabels.mobileDialog} aria-hidden="true">
   <div class="drawer-header">
     <div class="drawer-brand">
       <span class="brand-logo-mini">🐾🏁</span>
       <span class="brand-domain racing-font">HONDA<span class="dot-cat">.CAT</span></span>
     </div>
-    <button type="button" id="drawer-close-btn" class="drawer-close-btn" aria-label="メニューを閉じる">
+    <button type="button" id="drawer-close-btn" class="drawer-close-btn" aria-label={ariaLabels.closeMenu}>
       ✕
     </button>
   </div>
 
   <div class="drawer-body">
-    <nav class="drawer-nav" aria-label="Mobile Navigation">
+    <nav class="drawer-nav" aria-label={ariaLabels.mobileNav}>
       <a
-        href="/"
+        href={localizePath('/', lang)}
         class={`drawer-nav-link ${currentNav === 'home' ? 'nav-highlight' : ''}`}
         aria-current={currentNav === 'home' ? 'page' : undefined}
       >
         <span class="nav-icon">🏠</span>
-        <span class="nav-text">
-          <span data-i18n="ja">{UI_TEXT.nav.home.ja}</span>
-          <span data-i18n="ca">{UI_TEXT.nav.home.ca}</span>
-          <span data-i18n="en">{UI_TEXT.nav.home.en}</span>
-        </span>
+        <span class="nav-text">{UI_TEXT.nav.home[lang]}</span>
         <span class="nav-arrow">›</span>
       </a>
       <a
-        href="/articles/"
+        href={localizePath('/articles/', lang)}
         class={`drawer-nav-link ${currentNav === 'articles' ? 'nav-highlight' : ''}`}
         aria-current={currentNav === 'articles' ? 'page' : undefined}
       >
         <span class="nav-icon">📰</span>
-        <span class="nav-text">
-          <span data-i18n="ja">{UI_TEXT.nav.articles.ja}</span>
-          <span data-i18n="ca">{UI_TEXT.nav.articles.ca}</span>
-          <span data-i18n="en">{UI_TEXT.nav.articles.en}</span>
-        </span>
+        <span class="nav-text">{UI_TEXT.nav.articles[lang]}</span>
         <span class="nav-arrow">›</span>
       </a>
       <a
-        href="/schedule/"
+        href={localizePath('/schedule/', lang)}
         class={`drawer-nav-link ${currentNav === 'schedule' ? 'nav-highlight' : ''}`}
         aria-current={currentNav === 'schedule' ? 'page' : undefined}
       >
         <span class="nav-icon">📅</span>
-        <span class="nav-text">
-          <span data-i18n="ja">{UI_TEXT.nav.schedule.ja}</span>
-          <span data-i18n="ca">{UI_TEXT.nav.schedule.ca}</span>
-          <span data-i18n="en">{UI_TEXT.nav.schedule.en}</span>
-        </span>
+        <span class="nav-text">{UI_TEXT.nav.schedule[lang]}</span>
         <span class="nav-arrow">›</span>
       </a>
       <a
-        href="/kyushu/"
+        href={localizePath('/kyushu/', lang)}
         class={`drawer-nav-link ${currentNav === 'kyushu' ? 'nav-highlight' : ''}`}
         aria-current={currentNav === 'kyushu' ? 'page' : undefined}
       >
         <span class="nav-icon">🗾</span>
-        <span class="nav-text">
-          <span data-i18n="ja">{UI_TEXT.nav.kyushu.ja}</span>
-          <span data-i18n="ca">{UI_TEXT.nav.kyushu.ca}</span>
-          <span data-i18n="en">{UI_TEXT.nav.kyushu.en}</span>
-        </span>
+        <span class="nav-text">{UI_TEXT.nav.kyushu[lang]}</span>
         <span class="nav-arrow">›</span>
       </a>
       <a
-        href="/cats/"
+        href={localizePath('/cats/', lang)}
         class={`drawer-nav-link ${currentNav === 'cats' ? 'nav-highlight' : ''}`}
         aria-current={currentNav === 'cats' ? 'page' : undefined}
       >
         <span class="nav-icon">🐱</span>
-        <span class="nav-text">
-          <span data-i18n="ja">{UI_TEXT.nav.cats.ja}</span>
-          <span data-i18n="ca">{UI_TEXT.nav.cats.ca}</span>
-          <span data-i18n="en">{UI_TEXT.nav.cats.en}</span>
-        </span>
+        <span class="nav-text">{UI_TEXT.nav.cats[lang]}</span>
         <span class="nav-arrow">›</span>
       </a>
       <a
-        href="/about/"
+        href={localizePath('/about/', lang)}
         class={`drawer-nav-link ${currentNav === 'about' ? 'nav-highlight' : ''}`}
         aria-current={currentNav === 'about' ? 'page' : undefined}
       >
         <span class="nav-icon">ℹ️</span>
-        <span class="nav-text">
-          <span data-i18n="ja">{UI_TEXT.nav.about.ja}</span>
-          <span data-i18n="ca">{UI_TEXT.nav.about.ca}</span>
-          <span data-i18n="en">{UI_TEXT.nav.about.en}</span>
-        </span>
+        <span class="nav-text">{UI_TEXT.nav.about[lang]}</span>
         <span class="nav-arrow">›</span>
       </a>
       <a
@@ -200,33 +210,30 @@ const currentNav: NavKey = activeNav || (
         class="drawer-nav-link drawer-x-link"
       >
         <span class="nav-icon">𝕏</span>
-        <span class="nav-text">
-          <span data-i18n="ja">公式X (@hondacats)</span>
-          <span data-i18n="ca">X Oficial (@hondacats)</span>
-          <span data-i18n="en">Official X (@hondacats)</span>
-        </span>
+        <span class="nav-text">{ariaLabels.officialX}</span>
         <span class="nav-arrow">↗</span>
       </a>
     </nav>
 
     <div class="drawer-lang-section">
       <span class="drawer-section-title">🌐 LANGUAGE / 言語選択</span>
-      <div class="drawer-lang-switcher" role="group" aria-label="Language Switcher">
-        <button type="button" class="lang-btn drawer-lang-btn active" data-lang-switch="ja" title="日本語 (デフォルト・自動記憶)">
-          🇯🇵 日本語
-        </button>
-        <button type="button" class="lang-btn drawer-lang-btn" data-lang-switch="ca" title="Català (.cat Oficial)">
-          🏴󠁥󠁳󠁣󠁴󠁿 Català
-        </button>
-        <button type="button" class="lang-btn drawer-lang-btn" data-lang-switch="en" title="English">
-          🇬🇧 English
-        </button>
+      <div class="drawer-lang-switcher" role="group" aria-label={ariaLabels.langSwitcher}>
+        {langOptions.map((opt) => (
+          <a
+            href={localizePath(currentBasePath, opt.code)}
+            hreflang={opt.code}
+            lang={opt.code}
+            class={`lang-btn drawer-lang-btn ${lang === opt.code ? 'active' : ''}`}
+            aria-current={lang === opt.code ? 'page' : undefined}
+            title={opt.title}
+          >
+            {opt.mobileLabel}
+          </a>
+        ))}
       </div>
     </div>
   </div>
 </div>
-
-<div id="lang-memory-toast" class="lang-toast" role="status" aria-live="polite"></div>
 
 <script>
   const themeButton = document.querySelector<HTMLButtonElement>('#theme')!;
@@ -374,6 +381,9 @@ const currentNav: NavKey = activeNav || (
   }
 
   .lang-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     background: transparent;
     border: none;
     color: var(--text-secondary);
@@ -382,6 +392,7 @@ const currentNav: NavKey = activeNav || (
     padding: 0.38rem 0.68rem;
     border-radius: 0.42rem;
     cursor: pointer;
+    text-decoration: none;
     transition: all 0.15s ease;
     font-family: inherit;
   }
@@ -394,30 +405,6 @@ const currentNav: NavKey = activeNav || (
     background: var(--accent-red);
     color: #fff;
     box-shadow: 0 2px 8px rgba(230, 57, 70, 0.4);
-  }
-
-  .lang-toast {
-    position: fixed;
-    bottom: 1.25rem;
-    right: 1.25rem;
-    z-index: 1100;
-    background: #1b202c;
-    color: #fff;
-    border: 1px solid var(--accent-gold);
-    padding: 0.75rem 1.1rem;
-    border-radius: 0.65rem;
-    font-size: 0.85rem;
-    font-weight: 600;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-    opacity: 0;
-    transform: translateY(12px);
-    pointer-events: none;
-    transition: all 0.25s ease;
-  }
-
-  .lang-toast.show {
-    opacity: 1;
-    transform: translateY(0);
   }
 
   .header-right {
@@ -705,6 +692,9 @@ const currentNav: NavKey = activeNav || (
     }
 
     .drawer-lang-btn {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
       width: 100%;
       text-align: left;
       padding: 0.75rem 1rem;

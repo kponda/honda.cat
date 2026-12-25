@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import CatTeamSection from '../../components/CatTeamSection.astro';
+import Footer from '../../components/Footer.astro';
+import { LANG_ROUTE_PARAMS, type Lang } from '../../data/i18n';
+
+export function getStaticPaths() {
+  return LANG_ROUTE_PARAMS;
+}
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const meta = {
+  ja: {
+    title: '猫編集部紹介（マルク・スズカ・ナオミ） | HONDA.CAT',
+    description: '二足歩行で世界のパドックと日本のサーキットを駆け回る3匹の猫ジャーナリスト＆メカニック（マルク・スズカ・ナオミ）のプロフィール紹介。'
+  },
+  ca: {
+    title: 'Redacció Felina (Marc, Suzuka i Naomi) | HONDA.CAT',
+    description: 'Coneix els tres periodistes i mecànics felins bípedes que recorren el pàdoc mundial i els circuits del Japó: Marc, Suzuka i Naomi.'
+  },
+  en: {
+    title: 'Cat Editorial Team (Marc, Suzuka & Naomi) | HONDA.CAT',
+    description: 'Meet Marc, Suzuka, and Naomi — the three bipedal feline journalists and mechanics covering the global paddock and Japanese racing circuits.'
+  }
+}[lang];
+---
+
+<BaseLayout
+  title={meta.title}
+  description={meta.description}
+  lang={lang}
+  basePath="/cats/"
+>
+  <Header activeNav="cats" lang={lang} basePath="/cats/" />
+
+  <main class="page-main">
+    <CatTeamSection lang={lang} />
+  </main>
+
+  <Footer lang={lang} />
+</BaseLayout>
+
+<style>
+  .page-main {
+    padding-bottom: 2rem;
+  }
+</style>

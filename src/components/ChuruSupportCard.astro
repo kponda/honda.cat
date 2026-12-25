@@ -1,22 +1,20 @@
 ---
-import { UI_TEXT } from '../data/i18n';
+import { UI_TEXT, getLangFromPathname, type Lang } from '../data/i18n';
 
 interface Props {
   variant?: 'card' | 'banner';
+  lang?: Lang;
 }
 
 const { variant = 'card' } = Astro.props;
+const lang: Lang = Astro.props.lang ?? getLangFromPathname(Astro.url.pathname);
 const supportUrl = 'https://buymeacoffee.com/honda.cat';
 ---
 
 <div class={`churu-support-wrap churu-variant-${variant}`}>
   <div class="churu-card">
     <div class="churu-badge-bar">
-      <span class="racing-font churu-badge">
-        <span data-i18n="ja">{UI_TEXT.churuSupport.badge.ja}</span>
-        <span data-i18n="ca">{UI_TEXT.churuSupport.badge.ca}</span>
-        <span data-i18n="en">{UI_TEXT.churuSupport.badge.en}</span>
-      </span>
+      <span class="racing-font churu-badge">{UI_TEXT.churuSupport.badge[lang]}</span>
       <span class="churu-cat-avatars">
         <img src="/images/cats/marc.png" alt="Marc" class="mini-avatar" title="Marc" />
         <img src="/images/cats/suzuka.png" alt="Suzuka" class="mini-avatar" title="Suzuka" />
@@ -26,16 +24,8 @@ const supportUrl = 'https://buymeacoffee.com/honda.cat';
 
     <div class="churu-content">
       <div class="churu-text">
-        <h3 class="churu-title">
-          <span data-i18n="ja">{UI_TEXT.churuSupport.title.ja}</span>
-          <span data-i18n="ca">{UI_TEXT.churuSupport.title.ca}</span>
-          <span data-i18n="en">{UI_TEXT.churuSupport.title.en}</span>
-        </h3>
-        <p class="churu-subtitle">
-          <span data-i18n="ja">{UI_TEXT.churuSupport.subtitle.ja}</span>
-          <span data-i18n="ca">{UI_TEXT.churuSupport.subtitle.ca}</span>
-          <span data-i18n="en">{UI_TEXT.churuSupport.subtitle.en}</span>
-        </p>
+        <h3 class="churu-title">{UI_TEXT.churuSupport.title[lang]}</h3>
+        <p class="churu-subtitle">{UI_TEXT.churuSupport.subtitle[lang]}</p>
       </div>
 
       <div class="churu-action">
@@ -46,15 +36,9 @@ const supportUrl = 'https://buymeacoffee.com/honda.cat';
           class="churu-btn racing-font"
         >
           <span class="btn-icon">🍗</span>
-          <span data-i18n="ja">{UI_TEXT.churuSupport.buttonText.ja}</span>
-          <span data-i18n="ca">{UI_TEXT.churuSupport.buttonText.ca}</span>
-          <span data-i18n="en">{UI_TEXT.churuSupport.buttonText.en}</span>
+          <span>{UI_TEXT.churuSupport.buttonText[lang]}</span>
         </a>
-        <p class="churu-note">
-          <span data-i18n="ja">{UI_TEXT.churuSupport.note.ja}</span>
-          <span data-i18n="ca">{UI_TEXT.churuSupport.note.ca}</span>
-          <span data-i18n="en">{UI_TEXT.churuSupport.note.en}</span>
-        </p>
+        <p class="churu-note">{UI_TEXT.churuSupport.note[lang]}</p>
       </div>
     </div>
   </div>

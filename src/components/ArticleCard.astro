@@ -1,24 +1,27 @@
 ---
 import type { ArticleData } from '../data/articles';
-import { languages, sections, formats } from '../data/editorial';
+import { sections, formats } from '../data/editorial';
+import { getLangFromPathname, localizePath, type Lang } from '../data/i18n';
 
 interface Props {
   article: ArticleData;
   variant?: 'card' | 'row' | 'lead';
+  lang?: Lang;
 }
 const { article, variant = 'card' } = Astro.props;
+const lang: Lang = Astro.props.lang ?? getLangFromPathname(Astro.url.pathname);
 const Heading = variant === 'lead' ? 'h1' : 'h3';
 ---
 <article class:list={['article-card', variant]} data-category={article.category}>
-  <a href={`/articles/${article.slug}/`}>
+  <a href={localizePath(`/articles/${article.slug}/`, lang)}>
     <img src={article.heroImage} alt="" loading={variant === 'card' ? 'lazy' : 'eager'} />
     <div>
       <div class="meta">
-        <strong>{languages.map(lang => <span data-i18n={lang}>{sections[article.category][lang]}</span>)}</strong>
-        {variant !== 'row' && languages.map(lang => <span data-i18n={lang}>{formats[article.articleType][lang]}</span>)}
+        <strong>{sections[article.category][lang]}</strong>
+        {variant !== 'row' && <span>{formats[article.articleType][lang]}</span>}
         <time datetime={article.publishedAt}>{article.publishedAt.replaceAll('-', '.')}</time>
       </div>
-      <Heading>{languages.map(lang => <span data-i18n={lang}>{article.locales[lang].title}</span>)}</Heading>
+      <Heading>{article.locales[lang].title}</Heading>
     </div>
   </a>
 </article>

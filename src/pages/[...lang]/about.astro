@@ -1,0 +1,321 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { LANG_ROUTE_PARAMS, UI_TEXT, localizePath, type Lang } from '../../data/i18n';
+
+export function getStaticPaths() {
+  return LANG_ROUTE_PARAMS;
+}
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const copy = {
+  ja: {
+    pageTitle: 'About HONDA.CAT — .cat カタルーニャ貢献・編集方針について',
+    pageDesc: 'honda.cat の運営理念（Fundació .cat カタルーニャ語・二輪文化への貢献）、公式SNSポスト埋め込み方針、史実・技術ファクトチェック体制について。',
+    backHome: '← トップページへ戻る',
+    heroTitle: '🐾 HONDA.CAT について — サイト理念・編集方針',
+    heroLead: 'カタルーニャ（モンメロ）と日本全国のサーキット（鈴鹿・もてぎ・筑波・SUGO・岡山・十勝・オートポリス・SPA直入・HSR九州）を繋ぐ、二足歩行の猫編集部による3カ国語（日本語・カタルーニャ語・英語）二輪モータースポーツ情報サイトです。',
+    snsTitle: '📱 公式SNSポスト表示とオリジナルイラスト方針',
+    snsBody: '当サイトでは、インターネット上の写真や画像を無断でダウンロード・転載することは一切ありません。サイト内のキャラクタービジュアルにはオリジナルの二足歩行猫イラスト（マルク・スズカ・ナオミ）を使用し、実際のレース写真や映像については、各レース主催者・公式サーキット・参戦チームの公式SNS（X / Instagram / YouTube）の投稿ウィジェットを直接サイト内に埋め込み表示することで、公式ビジュアルとともに現地の熱気をリスペクトを持って紹介しています。',
+    factTitle: '✅ 史実・技術ファクト検証とスケジュール連動配信',
+    factBody: 'すべての記事は、公式カレンダーおよび公式リザルト（MotoGP / WorldSBK / MFJ全日本ロードレース / 各サーキット公式発表）の確定情報のみに基づいて作成されます。開催会場と主催イベントの組み合わせ（例：オートポリス、SPA直入、HSR九州、ソニックパーク安心院、中九州カートウェイ等の各大会）やライダー名・順位・車両規格に誤りがないよう厳格に検証しています。また、同じ週末に世界戦と日本国内戦の両方が開催された場合は、月曜ダイジェストを海外編・国内編の2記事に分けて詳しくお届けします。',
+    operatorTitle: '🏢 運営会社について（本田電脳相談合同会社 / HONDA DENNO）',
+    operatorPrefix: '当サイト（honda.cat）は、',
+    operatorStrong: '本田電脳相談合同会社 (HONDA DENNO)',
+    operatorSuffix: ' が企画・開発・運営を行っています。二輪モータースポーツの魅力と技術カルチャーの発信を通じて、二輪ファンと国内外のサーキットコミュニティの発展を応援しています。',
+    operatorSite: '本田電脳相談合同会社 公式サイト (honda.dev) ↗',
+    operatorX: 'HONDA.CAT 公式X (@hondacats) ↗'
+  },
+  ca: {
+    pageTitle: 'Sobre HONDA.CAT — Missió .cat i Política Editorial',
+    pageDesc: 'Missió de honda.cat (contribució a la llengua catalana i la cultura del motor amb Fundació .cat), política d’incrustació de xarxes oficials i verificació de dades.',
+    backHome: "← Tornar a l'inici",
+    heroTitle: '🐾 Sobre HONDA.CAT — Missió .cat i Política Editorial',
+    heroLead: 'Un pont entre Catalunya (Montmeló) i els circuits de tot el Japó (Suzuka, Motegi, Tsukuba, SUGO, Okayama, Tokachi, Autopolis, SPA Naoiri i HSR Kyushu), redactat per la nostra redacció felina en català, japonès i anglès.',
+    snsTitle: '📱 Publicacions Oficials de Xarxes Socials i Il·lustracions Originals',
+    snsBody: "A honda.cat no utilitzem cap imatge d'internet sense permís. Les il·lustracions dels nostres gats periodistes són 100% originals, mentre que les fotos i vídeos de les curses es mostren mitjançant la incrustació oficial directa (widgets de X, Instagram i YouTube) dels comptes oficials dels campionats, circuits i equips.",
+    factTitle: '✅ Verificació de Fets Històrics i Calendari de Publicació',
+    factBody: 'Totes les nostres cròniques es basen exclusivament en calendaris i classificacions oficials verificades (MotoGP, WorldSBK, MFJ i circuits oficials). Quan en un mateix cap de setmana coincideixen curses mundials i japoneses, publiquem dues cròniques separades per oferir la màxima profunditat.',
+    operatorTitle: '🏢 Organització i Operador (HONDA DENNO LLC / 本田電脳相談合同会社)',
+    operatorPrefix: 'El lloc web honda.cat està desenvolupat i gestionat per ',
+    operatorStrong: 'HONDA DENNO LLC (本田電脳相談合同会社)',
+    operatorSuffix: '. Donem suport al desenvolupament de la comunitat del motociclisme i la passió pel motor entre Catalunya i el Japó.',
+    operatorSite: 'Lloc web oficial de HONDA DENNO (honda.dev) ↗',
+    operatorX: 'X Oficial de HONDA.CAT (@hondacats) ↗'
+  },
+  en: {
+    pageTitle: 'About HONDA.CAT — .cat Mission & Editorial Policy',
+    pageDesc: 'Learn about honda.cat’s Fundació .cat mission, official social media embed policy, and strict historical and technical fact-checking standards.',
+    backHome: '← Back to Paddock Home',
+    heroTitle: '🐾 About HONDA.CAT — Mission & Editorial Policy',
+    heroLead: 'Bridging Catalonia (Montmeló) and circuits across Japan (Suzuka, Motegi, Tsukuba, SUGO, Okayama, Tokachi, Autopolis, SPA Naoiri & HSR Kyushu) through trilingual feline motorsport journalism in Japanese, Catalan, and English.',
+    snsTitle: '📱 Official Social Media Embeds & Original Artwork Policy',
+    snsBody: 'honda.cat never uses unauthorized third-party web images. All character illustrations are original artwork, while real-world race photography and video highlights are presented by directly embedding official X (Twitter), Instagram, and YouTube posts from race organizers, circuits, and teams.',
+    factTitle: '✅ Historical Fact Verification & Schedule-Driven Publishing',
+    factBody: 'Every article is strictly grounded in verified official calendars and confirmed classification results across MotoGP, WorldSBK, MFJ All-Japan, and regional circuits. When both World and Japanese races take place on the same weekend, we publish two dedicated Monday digests so neither scene is compromised.',
+    operatorTitle: '🏢 Site Operator & Organization (HONDA DENNO LLC)',
+    operatorPrefix: 'honda.cat is planned, developed, and operated by ',
+    operatorStrong: 'HONDA DENNO LLC (本田電脳相談合同会社)',
+    operatorSuffix: '. We actively support the two-wheel racing community and motorsport culture.',
+    operatorSite: 'HONDA DENNO LLC Official Website (honda.dev) ↗',
+    operatorX: 'HONDA.CAT Official X (@hondacats) ↗'
+  }
+}[lang];
+---
+
+<BaseLayout
+  title={copy.pageTitle}
+  description={copy.pageDesc}
+  lang={lang}
+  basePath="/about/"
+>
+  <Header activeNav="about" lang={lang} basePath="/about/" />
+
+  <main class="about-main">
+    <div class="container about-container">
+      <div class="breadcrumb">
+        <a href={localizePath('/', lang)}>{copy.backHome}</a>
+      </div>
+
+      <header class="about-hero">
+        <span class="badge" style="background: rgba(255, 183, 3, 0.18); color: var(--accent-gold);">
+          ABOUT HONDA.CAT & EDITORIAL POLICY
+        </span>
+        <h1 class="about-title">{copy.heroTitle}</h1>
+        <p class="about-lead">{copy.heroLead}</p>
+      </header>
+
+      <!-- 1. Fundació .cat Catalunya Mission -->
+      <section class="policy-card">
+        <div class="senyera-stripe"></div>
+        <div class="policy-body">
+          <span class="badge" style="background: rgba(255, 183, 3, 0.18); color: var(--accent-gold);">
+            {UI_TEXT.catalunyaSection.badge}
+          </span>
+          <h2>{UI_TEXT.catalunyaSection.title[lang]}</h2>
+          <p>{UI_TEXT.catalunyaSection.body[lang]}</p>
+          <div class="lang-edition-links">
+            <a href="/ca/" hreflang="ca" lang="ca" class="btn btn-secondary">
+              🏴󠁥󠁳󠁣󠁴󠁿 Edició en Català (/ca/)
+            </a>
+            <a href="/" hreflang="ja" lang="ja" class="btn btn-secondary">
+              🇯🇵 日本語版トップ (/)
+            </a>
+            <a href="/en/" hreflang="en" lang="en" class="btn btn-secondary">
+              🇬🇧 English Edition (/en/)
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Image & Official SNS Embed Policy -->
+      <div class="policy-grid">
+        <section class="policy-card">
+          <div class="policy-body">
+            <span class="badge" style="background: rgba(29, 155, 240, 0.16); color: #58a6ff;">
+              OFFICIAL SNS EMBEDS & MEDIA POLICY
+            </span>
+            <h2>{copy.snsTitle}</h2>
+            <p>{copy.snsBody}</p>
+          </div>
+        </section>
+
+        <!-- 3. Fact-Check & Publishing Schedule Policy -->
+        <section class="policy-card">
+          <div class="policy-body">
+            <span class="badge" style="background: rgba(42, 157, 143, 0.16); color: #4ecdc4;">
+              STRICT FACT-CHECK & SCHEDULE ENGINE
+            </span>
+            <h2>{copy.factTitle}</h2>
+            <p>{copy.factBody}</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- 4. Site Operator & Company Info -->
+      <section class="policy-card operator-card">
+        <div class="policy-body">
+          <span class="badge" style="background: rgba(230, 57, 70, 0.16); color: #ff758f;">
+            SITE OPERATOR & ORGANIZATION
+          </span>
+          <h2>{copy.operatorTitle}</h2>
+          <p>
+            {copy.operatorPrefix}<strong>{copy.operatorStrong}</strong>{copy.operatorSuffix}
+          </p>
+          <div class="operator-profile-box">
+            <a
+              href="https://honda.dev/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="operator-site-link"
+            >
+              <img
+                src="/images/honda-denno-logo.png"
+                alt="HONDA DENNO logo"
+                class="operator-site-logo"
+                width="24"
+                height="21"
+                loading="lazy"
+              />
+              <span class="operator-site-name">{copy.operatorSite}</span>
+            </a>
+            <a
+              href="https://x.com/hondacats"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="operator-site-link operator-x-link"
+            >
+              <span aria-hidden="true">𝕏</span>
+              <span class="operator-site-name">{copy.operatorX}</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <Footer lang={lang} />
+</BaseLayout>
+
+<style>
+  .about-main {
+    padding: 2.5rem 0 3rem;
+  }
+
+  .about-container {
+    max-width: 980px;
+  }
+
+  .breadcrumb {
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--accent-gold);
+  }
+
+  .about-hero {
+    margin-bottom: 2.25rem;
+  }
+
+  .about-title {
+    font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+    font-weight: 900;
+    margin: 0.75rem 0;
+    line-height: 1.3;
+  }
+
+  .about-lead {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    line-height: 1.75;
+  }
+
+  .policy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .policy-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-subtle);
+    border-radius: 1rem;
+    overflow: hidden;
+  }
+
+  .senyera-stripe {
+    height: 10px;
+    background: repeating-linear-gradient(
+      90deg,
+      #ffb703 0px,
+      #ffb703 24px,
+      #e63946 24px,
+      #e63946 48px
+    );
+  }
+
+  .policy-body {
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .policy-body h2 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #fff;
+  }
+
+  .policy-body p {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.75;
+  }
+
+  .lang-edition-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.4rem;
+  }
+
+  .operator-card {
+    margin-top: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .operator-profile-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  .operator-site-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.55rem 1.15rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: var(--text-primary);
+    font-size: 0.88rem;
+    font-weight: 700;
+    transition: all 0.2s ease;
+  }
+
+  .operator-site-link:hover {
+    background: rgba(255, 183, 3, 0.12);
+    border-color: rgba(255, 183, 3, 0.4);
+    color: var(--accent-gold);
+    transform: translateY(-1px);
+  }
+
+  .operator-x-link {
+    background: rgba(29, 155, 240, 0.12);
+    border-color: rgba(29, 155, 240, 0.35);
+    color: #58a6ff;
+  }
+
+  .operator-x-link:hover {
+    background: #1d9bf0;
+    border-color: #1d9bf0;
+    color: #fff;
+  }
+
+  .operator-site-logo {
+    height: 20px;
+    width: auto;
+    vertical-align: middle;
+  }
+</style>

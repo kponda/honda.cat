@@ -1,5 +1,23 @@
 ---
-import { UI_TEXT } from '../data/i18n';
+import { UI_TEXT, getLangFromPathname, localizePath, type Lang } from '../data/i18n';
+
+interface Props {
+  lang?: Lang;
+}
+
+const lang: Lang = Astro.props.lang ?? getLangFromPathname(Astro.url.pathname);
+
+const xLabel: Record<Lang, string> = {
+  ja: '𝕏 公式X (@hondacats) ↗',
+  ca: '𝕏 Oficial (@hondacats) ↗',
+  en: '𝕏 Official (@hondacats) ↗'
+};
+
+const aboutLabel: Record<Lang, string> = {
+  ja: 'ℹ️ 当サイトについて（.cat カタルーニャ貢献・編集方針）',
+  ca: 'ℹ️ Sobre nosaltres (Missió .cat i Política Editorial)',
+  en: 'ℹ️ About honda.cat (.cat Mission & Editorial Policy)'
+};
 ---
 
 <footer class="site-footer">
@@ -9,11 +27,7 @@ import { UI_TEXT } from '../data/i18n';
         <span class="racing-font" style="font-size: 1.3rem; font-weight: 700;">
           🐾 HONDA<span style="color: var(--accent-gold);">.CAT</span>
         </span>
-        <p class="footer-memory-note">
-          <span data-i18n="ja">{UI_TEXT.footer.langMemoryNote.ja}</span>
-          <span data-i18n="ca">{UI_TEXT.footer.langMemoryNote.ca}</span>
-          <span data-i18n="en">{UI_TEXT.footer.langMemoryNote.en}</span>
-        </p>
+        <p class="footer-memory-note">{UI_TEXT.footer.langMemoryNote[lang]}</p>
       </div>
 
       <div class="footer-links">
@@ -23,9 +37,7 @@ import { UI_TEXT } from '../data/i18n';
           rel="noopener noreferrer sponsored"
           class="footer-support-link"
         >
-          <span data-i18n="ja">{UI_TEXT.churuSupport.footerButton.ja} ↗</span>
-          <span data-i18n="ca">{UI_TEXT.churuSupport.footerButton.ca} ↗</span>
-          <span data-i18n="en">{UI_TEXT.churuSupport.footerButton.en} ↗</span>
+          {UI_TEXT.churuSupport.footerButton[lang]} ↗
         </a>
         <a
           href="https://x.com/hondacats"
@@ -33,14 +45,10 @@ import { UI_TEXT } from '../data/i18n';
           rel="noopener noreferrer"
           class="footer-x-link"
         >
-          <span data-i18n="ja">𝕏 公式X (@hondacats) ↗</span>
-          <span data-i18n="ca">𝕏 Oficial (@hondacats) ↗</span>
-          <span data-i18n="en">𝕏 Official (@hondacats) ↗</span>
+          {xLabel[lang]}
         </a>
-        <a href="/about/" class="footer-about-link">
-          <span data-i18n="ja">ℹ️ 当サイトについて（.cat カタルーニャ貢献・編集方針）</span>
-          <span data-i18n="ca">ℹ️ Sobre nosaltres (Missió .cat i Política Editorial)</span>
-          <span data-i18n="en">ℹ️ About honda.cat (.cat Mission & Editorial Policy)</span>
+        <a href={localizePath('/about/', lang)} class="footer-about-link">
+          {aboutLabel[lang]}
         </a>
       </div>
     </div>
@@ -54,19 +62,11 @@ import { UI_TEXT } from '../data/i18n';
       <span>Suzuka / Motegi / Tsukuba</span>
     </div>
 
-    <p class="footer-disclaimer">
-      <span data-i18n="ja">{UI_TEXT.footer.disclaimer.ja}</span>
-      <span data-i18n="ca">{UI_TEXT.footer.disclaimer.ca}</span>
-      <span data-i18n="en">{UI_TEXT.footer.disclaimer.en}</span>
-    </p>
+    <p class="footer-disclaimer">{UI_TEXT.footer.disclaimer[lang]}</p>
 
     <div class="footer-bottom">
       <div class="footer-operator">
-        <span class="operator-label">
-          <span data-i18n="ja">{UI_TEXT.footer.operatorLabel.ja}</span>
-          <span data-i18n="ca">{UI_TEXT.footer.operatorLabel.ca}</span>
-          <span data-i18n="en">{UI_TEXT.footer.operatorLabel.en}</span>
-        </span>
+        <span class="operator-label">{UI_TEXT.footer.operatorLabel[lang]}</span>
         <a
           href="https://honda.dev/"
           target="_blank"
@@ -81,9 +81,7 @@ import { UI_TEXT } from '../data/i18n';
             height="16"
             loading="lazy"
           />
-          <span data-i18n="ja">{UI_TEXT.footer.operatorName.ja}</span>
-          <span data-i18n="ca">{UI_TEXT.footer.operatorName.ca}</span>
-          <span data-i18n="en">{UI_TEXT.footer.operatorName.en}</span>
+          <span>{UI_TEXT.footer.operatorName[lang]}</span>
           <span class="operator-ext">↗</span>
         </a>
       </div>
