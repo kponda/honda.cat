@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "lastScoutedAt": "2026-12-23T12:09:07.702068+00:00",
+  "lastScoutedAt": "2026-12-25T12:09:09.726714+00:00",
   "dailyPublishedCount": {
     "2026-11-28": 1,
     "2026-11-29": 2,
@@ -16,9 +16,31 @@
     "2026-12-17": 1,
     "2026-12-18": 1,
     "2026-12-19": 2,
-    "2026-12-23": 1
+    "2026-12-23": 1,
+    "2026-12-25": 1
   },
   "events": [
+    {
+      "canonicalEventKey": "2026-12-25-mfj-2027-domestic-road-racing-regulations-overhaul-jgp3",
+      "eventType": "regulation_change",
+      "primaryEntities": [
+        "MFJ",
+        "All-Japan Road Race Championship",
+        "J-GP3",
+        "JP-SPORT"
+      ],
+      "headlineJa": "【全日本ロード 2027規則大改定】MFJが2027年国内競技規則を正式公示！J-GP3チャレンジクラス導入と若手世界育成パスウェイ刷新へ",
+      "headlineEn": "MFJ Issues 2027 Domestic Competition Regulations: Restructures J-GP3 Challenge Class and Global Youth Ladder",
+      "impactScore": 81,
+      "sensitivityLevel": "normal",
+      "status": "published",
+      "firstDetectedAt": "2026-12-25T11:57:35.591986+00:00",
+      "publishedAt": "2026-12-25",
+      "articleId": "2026-12-25-breaking-mfj-2027-domestic-road-racing-regulations-overhaul-jgp3",
+      "sourceUrls": [
+        "https://www.mfj.or.jp/2026/12/25/rd-information-2027-rules/"
+      ]
+    },
     {
       "canonicalEventKey": "2026-12-22-alvaro-bautista-signs-strack-racing-ducati-motoamerica",
       "eventType": "transfer",

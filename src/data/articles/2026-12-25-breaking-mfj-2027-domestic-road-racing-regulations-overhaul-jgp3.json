@@ -1,0 +1,380 @@
+{
+  "id": "2026-12-25-breaking-mfj-2027-domestic-road-racing-regulations-overhaul-jgp3",
+  "slug": "breaking-mfj-2027-domestic-road-racing-regulations-overhaul-jgp3",
+  "publishedAt": "2026-12-25",
+  "category": "all-japan",
+  "articleType": "breaking",
+  "circuit": "All-Japan Road Race Circuits (Motegi, SUGO, Tsukuba, Okayama, Autopolis)",
+  "region": "National",
+  "featuredCat": "suzuka",
+  "heroImage": "/images/articles/breaking-mfj-2027-domestic-road-racing-regulations-overhaul-jgp3.webp",
+  "tags": [
+    "MFJ",
+    "全日本ロードレース",
+    "J-GP3",
+    "JP250",
+    "JP-SPORT",
+    "規則改定",
+    "若手育成",
+    "2027年規則"
+  ],
+  "snsCitations": [
+    {
+      "platform": "X",
+      "citationType": "official_channel",
+      "accountName": "MFJ全日本ロードレース選手権公式",
+      "handle": "@MFJ_JRR",
+      "url": "https://x.com/MFJ_JRR",
+      "publishedDate": "2026-12-25",
+      "verifiedAt": "2026-12-25T18:00:00+09:00",
+      "quotedPostText": {
+        "ja": "【ロードレース】2027 MFJ国内競技規則 ロードレースの主な改定内容およびJ-GP3クラス国内ライセンス所持者の参加（チャレンジクラス・特別参加枠）について公示いたしました。",
+        "ca": "【Velocitat】S'ha publicat oficialment la revisió del Reglament Nacional MFJ 2027 per a curses de velocitat i l'accés a J-GP3 per a llicències nacionals.",
+        "en": "【Road Racing】Official announcement published regarding the 2027 MFJ Domestic Competition Regulations overhaul and J-GP3 entry frameworks for domestic license holders."
+      },
+      "editorialCommentary": {
+        "ja": "MFJ公式アカウントによる2027年度規則改定とJ-GP3国内ライセンス門戸開放の即時アナウンス。若手育成の現場にとって極めて重要な速報となった。",
+        "ca": "Comunicat oficial de la MFJ sobre la reforma reglamentària de 2027 i l'accés a J-GP3 per a llicències nacionals, clau per a la pedrera.",
+        "en": "Official MFJ post confirming the 2027 domestic regulation updates and youth ladder access in the J-GP3 Challenge class."
+      }
+    },
+    {
+      "platform": "OfficialWeb",
+      "citationType": "official_web",
+      "accountName": "JRR全日本ロードレース選手権公式 (jrr.jp)",
+      "handle": "jrr.jp",
+      "url": "https://www.jrr.jp/",
+      "postUrl": "https://www.jrr.jp/",
+      "publishedDate": "2026-12-25",
+      "mediaUrls": [],
+      "verifiedAt": "2026-12-25T18:15:00+09:00",
+      "quotedPostText": {
+        "ja": "2027年全日本ロードレース選手権シリーズにおける各クラスの競技規則改定および若手育成パスウェイの運用要項を公開しました。",
+        "ca": "Es fan públics els nous criteris esportius i les vies de promoció per a joves talents del Campionat del Japó de Velocitat 2027.",
+        "en": "Updated sporting regulations and youth talent pathway operational guidelines for the 2027 All-Japan Road Race Championship have been released."
+      },
+      "editorialCommentary": {
+        "ja": "全日本ロードレース公式サイトによる詳細要項の公示。プレエントリー選抜基準やART登録連携の全貌が明記された。",
+        "ca": "Publicació dels barems de temps i requisits de preinscripció al portal oficial del campionat All-Japan.",
+        "en": "Detailed qualification criteria, reference lap times, and entry procedures published on the official championship portal."
+      }
+    }
+  ],
+  "factCheck": {
+    "verified": true,
+    "verifiedAt": "2026-12-25T19:30:00+09:00",
+    "basis": {
+      "ja": "2026年12月25日にMFJが公式公示した『2027 MFJ国内競技規則 ロードレースの主な改定内容』および『2027年全日本ロードレース選手権シリーズJ-GP3クラス 国内ライセンス所持者の参加について』、2026年11月6日付のJP-SPORTフロントフォーク改定予告に基づき作成。",
+      "ca": "Basat en les comunicacions oficials de la MFJ del 25 de desembre de 2026 sobre la revisió de reglaments de velocitat 2027 i la inscripció de llicències nacionals a J-GP3, així com l'avís tècnic de JP-SPORT del 6 de novembre de 2026.",
+      "en": "Grounded in official MFJ announcements published on December 25, 2026 ('2027 MFJ Domestic Competition Regulations Main Road Racing Overhaul' and 'J-GP3 Domestic License Entry Guidelines') and the November 6, 2026 JP-SPORT technical bulletin."
+    },
+    "sources": [
+      {
+        "title": "MFJ公式：2027 MFJ国内競技規則 ロードレース改定公示",
+        "url": "https://www.mfj.or.jp/2026/12/25/rd-information-2027-rules/"
+      },
+      {
+        "title": "JRR全日本ロードレース選手権 公式サイト",
+        "url": "https://www.jrr.jp/"
+      }
+    ]
+  },
+  "eventMeta": {
+    "date": "2026-12-25",
+    "venue": {
+      "ja": "MFJ本部（公式公示）／全日本開催全サーキット",
+      "ca": "Seu de la MFJ (Comunicat Oficial) / Circuits de l'All-Japan",
+      "en": "MFJ Headquarters (Official Bulletin) / All-Japan Venues"
+    },
+    "weather": {
+      "ja": "公式公示発表（晴れ／オフシーズン）",
+      "ca": "Comunicat oficial (Assolellat / Fora de temporada)",
+      "en": "Official Administrative Bulletin (Clear / Off-season)"
+    }
+  },
+  "locales": {
+    "ja": {
+      "title": "【電撃速報】全日本ロード2027規則大改定！MFJが国内競技規則を電撃公示、J-GP3チャレンジ枠刷新と若手育成パスウェイを全面再編",
+      "subtitle": "国内ライセンスから全日本グリッドへ！年齢下限改定の経過措置とJP-SPORTフォーク互換維持も正式確定",
+      "summary": "MFJ（日本モーターサイクルスポーツ協会）は2026年12月25日、2027年度国内競技規則の主要改定を発表した。全日本J-GP3クラスにおける国内ライセンス所持者向けプレエントリー枠（チャレンジクラス・特別参加枠）の運用明確化、FIM基準に沿った最低年齢基準の改定と経過措置、さらにJP-SPORTクラスのフロントフォーク互換性維持など、現場の参戦環境と世界への育成ラダーを見据えた重要改定となる。",
+      "highlightPoint": "J-GP3チャレンジクラスの基準タイムおよび2027年1月8日締切プレエントリー要領が公開。JP-SPORTでは新旧公認車両間のフロントフォーク互換性が維持されプライベーターの参戦負担が大幅軽減。",
+      "sections": [
+        {
+          "heading": "J-GP3に若手育成の本格パスウェイ：国内ライセンスからの登竜門を整備",
+          "body": "2026年12月25日、MFJは2027年シーズンに向けた全日本ロードレース選手権および国内競技規則の包括的改定を正式に公示した。今回の改定で最大の焦点となったのが、若手育成カテゴリーとしての『J-GP3』クラスの枠組み強化である。\n\n新規則では、国内ライセンス所持者が全日本J-GP3へ挑戦できる『J-GP3チャレンジクラス』および『特別参加枠』のプレエントリー手続きが厳格に定義された。年間登録希望者は2027年1月8日までに選抜委員会へプレエントリーシートを提出し、各サーキットで定められた基準タイム（モビリティリゾートもてぎ、スポーツランドSUGO、筑波サーキット、岡山国際サーキット、オートポリス等）をクリアしていることが求められる。決勝レースでは総合順位に応じて全日本選手権ポイントおよび賞金が付与される仕組みが維持され、地方選手権から全日本、さらにはアジア・世界へと駆け上がるティーンエイジャーのための階段がより明確に敷かれた形だ。"
+        },
+        {
+          "heading": "FIM基準連動の最低年齢改定と既存参戦者への保護措置、ゼッケン視認性向上",
+          "body": "国際基準（FIM Moto4や世界選手権の年齢制限引き上げ）との整合性を図るため、各カテゴリーの最低年齢制限が見直された。一方で、競技者の参戦機会を不当に奪わないための『経過措置（グランドファーザリング）』が明記された点も特筆される。2026年シーズンにおいて旧規則の年齢で出場実績を持つライダー（例：2026年に15歳でST1000クラスに参戦していた選手）に関しては、2027年シーズンも同クラスへの継続参加が特別に認められる。\n\nまた、近年のレーシングマシンのフロントカウルおよびシートカウルの小型化に伴い、ナンバープレートの寸法基準が柔軟化された。フロントナンバー等の最低高は従来の140mmから120mmへ、最低幅は80mmから60mmへと調整された。その一方で、オフィシャルや計時システムによる誤認を防ぐため、数字の字体は明確に判別可能なゴシック体（Futura Heavy等）を基本とし、影付き数字は厳格に禁止。最終的な使用可否の決定権は車検長が有することが条文に明記された。"
+        },
+        {
+          "heading": "現場の参戦コストに配慮：JP-SPORTのフロントフォーク互換性を維持",
+          "body": "技術規則の面では、プロダクションベースのJP-SPORTクラスにおけるフロントフォーク規定の変更が確定した。当初の予告ではCBR250RRの新旧公認モデル間におけるフォーク左右アッセンブリーの互換が2027年から禁止される見通しとなっていたが、MFJ技術委員会での再検討を経て方針を転換。旧型モデルのユーザーが過度な改修費用を負うことを避けるため、三つ又やフォークブリッジの交換など他の技術規定に抵触しない範囲において、すべての公認車両で新旧モデル間のフロントフォーク互換を継続して認めることが決定した。エントラントの参戦継続性を最優先に置いた現実的な判断として、現場のパドックからも高く評価されている。"
+        }
+      ],
+      "resultTableTitle": "2027年MFJ国内競技規則改定 主要公式ファクト＆タイムライン",
+      "results": [
+        {
+          "pos": "2026-11-06",
+          "riderOrTeam": "JP-SPORTフロントフォーク改定予告",
+          "machine": "JP-SPORT公認車両全般",
+          "timeOrNote": "新旧モデル間のアッセンブリー互換を恒久許可へ方針修正（費用負担軽減措置）"
+        },
+        {
+          "pos": "2026-12-25",
+          "riderOrTeam": "2027国内競技規則 正式公示",
+          "machine": "全日本／地方選手権 全クラス",
+          "timeOrNote": "MFJ公式発表。年齢下限基準改定、ゼッケンフォント規定見直しを即日公布"
+        },
+        {
+          "pos": "2026-12-25",
+          "riderOrTeam": "J-GP3 プレエントリー要項発表",
+          "machine": "Honda NSF250R / GP3技術仕様",
+          "timeOrNote": "国内ライセンス所持者のチャレンジクラス／特別参加枠募集要項および基準タイム公開"
+        },
+        {
+          "pos": "2027-01-08",
+          "riderOrTeam": "年間プレエントリー締切期日",
+          "machine": "J-GP3 チャレンジクラス",
+          "timeOrNote": "選抜委員会による審査実施、ART年間会員登録連動（全6大会6レース対象）"
+        }
+      ],
+      "catDialogues": [
+        {
+          "speaker": "suzuka",
+          "text": "速報です！MFJから2027年の国内競技規則と全日本J-GP3のプレエントリー要項が一挙に公示されました！全日本のグリッドを目指す若い国内ライセンス組にとって、チャレンジクラスの門戸が明確になったのは本当に大きなニュース。現場でカメラを構えていても、このクラスの熱気は年々凄まじくなっていますから！"
+        },
+        {
+          "speaker": "marc",
+          "text": "カタルーニャのジュニアGPやMoto4の潮流を見ても、若年層の年齢規定を世界基準に揃えつつ、すでに走っていたライダーに救済措置を適用したのは極めて妥当でスマートな判断だ。日本の10代がアジアタレントカップや欧州の登竜門へスムーズに飛び立てる道筋が、これで一段とクリアになったね。"
+        },
+        {
+          "speaker": "naomi",
+          "text": "ウチらメカニックにとって一番ホッとしたのは、JP-SPORTのフロントフォーク互換が認められたことだね。予告通り禁止になってたら、プライベーターはサスごっそり買い替えで悲鳴を上げるところだったよ……。規則を守りつつ走るライダーの財布事情に歩み寄ってくれたのは、本当にありがたいよ……あ、その……もし作業終わったら、みんなで温かいお汁粉でも……食べないかい？"
+        }
+      ],
+      "diagram": {
+        "tag": "2027 REGULATORY REVISION MATRIX",
+        "title": "2027 MFJ国内競技規則改定の主要ピラー",
+        "caption": "若手登竜門の強化、国際基準連動の経過措置、そしてエントラント負担軽減の三本柱",
+        "panels": [
+          {
+            "statusType": "good",
+            "statusLabel": "育成経路強化",
+            "title": "J-GP3 チャレンジ枠運用明確化",
+            "caption": "国内ライセンス所持者が年間プレエントリー（締切1月8日）を経て全日本格のポイントと賞金獲得可能に。",
+            "keyMetric": "全6大会6レース",
+            "badge": "J-GP3 PATHWAY"
+          },
+          {
+            "statusType": "detail",
+            "statusLabel": "FIM整合と救済",
+            "title": "年齢下限改定と経過措置",
+            "caption": "最低年齢引き上げに対応しつつ、2026年実績保持者の参戦権を保護。ゼッケン視認性も最適化。",
+            "keyMetric": "Grandfathering適用",
+            "badge": "AGE & NUMBERS"
+          },
+          {
+            "statusType": "good",
+            "statusLabel": "コスト抑制",
+            "title": "JP-SPORT フォーク互換維持",
+            "caption": "新旧モデル間のフロントフォークASSY互換を承認。プライベーターの過度な新規機材投資を回避。",
+            "keyMetric": "互換性承認",
+            "badge": "JP-SPORT FORK"
+          }
+        ]
+      }
+    },
+    "ca": {
+      "title": "🚨 Última Hora: Gran reforma del Reglament Nacional MFJ 2027! Reestructuració del J-GP3 Challenge i de la via formativa jove",
+      "subtitle": "De la llicència nacional a la graella de l'All-Japan: clàusula de transició d'edats i blindatge de costos a JP-SPORT",
+      "summary": "La Federació Japonesa de Motociclisme (MFJ) ha publicat oficialment el 25 de desembre de 2026 la normativa per a la temporada 2027. Destaca la consolidació de la classe J-GP3 Challenge per a llicències nacionals, l'actualització de les edats mínimes adaptades a la FIM amb clàusula de transició i la protecció dels costos tècnics a JP-SPORT.",
+      "highlightPoint": "Es fan públics els barems mínims per al J-GP3 Challenge (data límit de preinscripció el 8 de gener de 2027) i es garanteix la compatibilitat de forquilles a JP-SPORT.",
+      "sections": [
+        {
+          "heading": "Un trampolí clar cap al professionalisme: J-GP3 Challenge Class",
+          "body": "El 25 de desembre de 2026, la MFJ ha emès les directrius definitives per a la velocitat nipona de cara al 2027. La classe petita del Campionat del Japó, la J-GP3, reforça el seu paper d'incubadora de talents internacionals. Els pilots amb llicència nacional podran tramitar la seva preinscripció abans del 8 de gener de 2027 per disputar el campionat dins de la 'J-GP3 Challenge Class' o mitjançant les quotes especials de participació, sumant punts per a la classificació general i optant a premis econòmics oficials."
+        },
+        {
+          "heading": "Alineació amb la FIM i protecció dels pilots en actiu",
+          "body": "Pel que fa a l'edat mínima d'accés a les categories grans, la MFJ ha harmonitzat els llindars amb els nous estàndards mundials de la FIM. No obstant això, s'ha aprovat una clàusula transitòria: qualsevol pilot que hagi competit el 2026 per sota de la nova edat límit (com ara joves de 15 anys a ST1000) podrà continuar competint el 2027 sense interrupció. Paral·lelament, s'ajusten les mides mínimes dels dorsals davant les dimensions compactes dels carenats moderns, exigint tipografies gòtiques clares."
+        },
+        {
+          "heading": "Mesura econòmica clau: flexibilitat a la forquilla de JP-SPORT",
+          "body": "En l'apartat tècnic de producció (JP-SPORT), la comissió tècnica de la MFJ ha rectificat la intenció inicial de prohibir l'intercanvi de forquetes davanteres entre models homologats nous i vells (com la Honda CBR250RR). L'intercanvi de conjunt de forquilles es manté autoritzat de manera genèrica, evitant una despesa inassumible per als equips privats locals."
+        }
+      ],
+      "resultTableTitle": "Cronologia de fets oficials i canvis reglamentaris MFJ 2027",
+      "results": [
+        {
+          "pos": "2026-11-06",
+          "riderOrTeam": "Preavís tècnic JP-SPORT",
+          "machine": "Malles homologades JP-SPORT",
+          "timeOrNote": "Autorització d'intercanvi de forquilles entre models nous i antics per reduir costos"
+        },
+        {
+          "pos": "2026-12-25",
+          "riderOrTeam": "Publicació Reglament MFJ 2027",
+          "machine": "Totes les categories All-Japan",
+          "timeOrNote": "Anunci oficial: revisió d'edats mínimes i nova normativa de dorsals i tipografia"
+        },
+        {
+          "pos": "2026-12-25",
+          "riderOrTeam": "Procediment J-GP3 Challenge",
+          "machine": "Honda NSF250R / Moto3 Spec",
+          "timeOrNote": "Obertura de preinscripcions per a llicències nacionals amb barems de temps mínims"
+        },
+        {
+          "pos": "2027-01-08",
+          "riderOrTeam": "Límit preinscripció anual",
+          "machine": "J-GP3 Challenge Class",
+          "timeOrNote": "Selecció pel comitè d'experts per a les 6 curses del campionat nacional"
+        }
+      ],
+      "catDialogues": [
+        {
+          "speaker": "suzuka",
+          "text": "Última hora importantíssima des del Japó! La MFJ ha blindat el camí dels joves pilots nacionals cap al J-GP3 per al 2027. Per als adolescents que veiem lluitar als campionats regionals, tenir aquesta escala oficial cap a l'All-Japan és una motivació enorme."
+        },
+        {
+          "speaker": "marc",
+          "text": "Aquest moviment lliga perfectament amb la piràmide global del 'Road to MotoGP' i els criteris que veiem a Europa. Pujar l'edat mínima però respectar els drets adquirits dels qui ja hi competien el 2026 és la gestió més justa i professional possible."
+        },
+        {
+          "speaker": "naomi",
+          "text": "I a nivell de garatge, salvar la compatibilitat de forquilles a JP-SPORT és un respir gegantí per a les carteres dels equips modestos. Cal cuidar la base perquè les graelles continuïn plenes... I bé, quan tanquem el taller per Nadal, podríem compartir uns dolços calents plegats, oi...?"
+        }
+      ],
+      "diagram": {
+        "tag": "MATRIU REGLAMENTÀRIA MFJ 2027",
+        "title": "Pilars Clau de la Normativa Japonesa 2027",
+        "caption": "Impuls a la base, harmonització internacional amb protecció de drets i contenció de costos",
+        "panels": [
+          {
+            "statusType": "good",
+            "statusLabel": "PROMOCIÓ JOVE",
+            "title": "J-GP3 Challenge Class",
+            "caption": "Accés directe per a llicències nacionals amb puntuació i premis oficials del campionat.",
+            "keyMetric": "6 Curses Oficials",
+            "badge": "J-GP3 LADDER"
+          },
+          {
+            "statusType": "detail",
+            "statusLabel": "HARMONITZACIÓ",
+            "title": "Edat FIM i Grandfathering",
+            "caption": "Nova edat mínima però amb dret adquirit per a pilots que ja van competir el 2026.",
+            "keyMetric": "Clàusula de transició",
+            "badge": "EDATS & DORSALS"
+          },
+          {
+            "statusType": "good",
+            "statusLabel": "COSTOS",
+            "title": "Forquilla JP-SPORT",
+            "caption": "Compatibilitat autoritzada de suspensions entre generacions per alleugerir el pressupost privat.",
+            "keyMetric": "Intercanvi permès",
+            "badge": "FORQUILLA JP"
+          }
+        ]
+      }
+    },
+    "en": {
+      "title": "Breaking: MFJ Overhauls 2027 Road Racing Regulations, Refines J-GP3 Challenge and Youth Progression Ladder",
+      "subtitle": "Bridging domestic licenses to the national grid: FIM age alignment with grandfathering and JP-SPORT fork relief",
+      "summary": "On December 25, 2026, the Motorcycle Federation of Japan (MFJ) officially released the 2027 Domestic Competition Regulations and Road Racing bulletins. Key highlights include formalized pre-entry procedures for domestic license holders in the All-Japan J-GP3 Challenge Class, FIM-aligned minimum age rules with grandfathering protections, and cost-saving front fork interchangeability allowances for JP-SPORT.",
+      "highlightPoint": "Benchmark times and the January 8, 2027 annual pre-entry deadline announced for the J-GP3 Challenge Class, while JP-SPORT cross-generational fork swaps are permanently authorized.",
+      "sections": [
+        {
+          "heading": "Strengthening the Ladder: J-GP3 Challenge Class Opens Full Pathways",
+          "body": "On December 25, 2026, the Motorcycle Federation of Japan (MFJ) published the comprehensive regulatory package for the 2027 All-Japan Road Race Championship. At the heart of the sporting overhaul is an enhanced framework for the All-Japan J-GP3 class, engineered to bridge regional amateur racing directly into national-level competition.\n\nUnder the newly clarified regulations, domestic license holders can file pre-entries for the 'J-GP3 Challenge Class' and 'Special Participation Quota' (特別参加枠). Full-season applicants must submit their credentials by January 8, 2027, fulfilling circuit-specific reference lap time thresholds at venues including Motegi, Sportsland SUGO, Tsukuba, Okayama, and Autopolis. Riders in the Challenge Class remain eligible for official championship points and prize money based on their overall race classification, ensuring fair competition against established international license holders."
+        },
+        {
+          "heading": "FIM Age Alignment with Practical Grandfathering Protections",
+          "body": "To harmonize domestic sporting rules with global FIM standards across Moto4 and junior world championships, minimum age restrictions across multiple classes have been recalibrated. Crucially, the MFJ instituted a transition rule (grandfathering clause): riders who legally competed in a championship category during 2026 while under the newly raised age thresholds (such as 15-year-old riders who entered ST1000 in 2026) retain eligibility to compete in that same class for 2027.\n\nAdditionally, reflecting the aerodynamically compact fairings and tail cowls of contemporary racing machinery, race number dimension rules were streamlined (minimum height lowered from 140mm to 120mm, width to 60mm). Legibility rules strictly mandate clear, solid Gothic fonts (such as Futura Heavy) without shadows, granting the Chief Scrutineer ultimate approval authority."
+        },
+        {
+          "heading": "Paddock Cost Relief: JP-SPORT Front Fork Interchangeability Preserved",
+          "body": "On the technical front, the MFJ finalized a decisive cost-containment rule in Appendix 11 (JP-SPORT technical specifications). Reversing an earlier preliminary proposal that would have barred front fork assembly swaps between new and older homologation models (such as different generations of the Honda CBR250RR), the technical committee ruled that fork interchangeability will remain permitted across all homologated models, provided no prohibited modifications to triple clamps or fork bridges are required. This ensures privateer teams can compete without facing sudden, prohibitive hardware overhaul expenses."
+        }
+      ],
+      "resultTableTitle": "2027 MFJ Domestic Competition Regulations Key Official Facts & Timeline",
+      "results": [
+        {
+          "pos": "2026-11-06",
+          "riderOrTeam": "JP-SPORT Front Fork Technical Notice",
+          "machine": "All JP-SPORT Homologated Models",
+          "timeOrNote": "MFJ Technical Committee approves inter-generation fork assembly interchangeability"
+        },
+        {
+          "pos": "2026-12-25",
+          "riderOrTeam": "2027 Competition Regulations Issued",
+          "machine": "All-Japan Road Race Championship",
+          "timeOrNote": "Official publication of revised age minimums, grandfathering clause, and race number standards"
+        },
+        {
+          "pos": "2026-12-25",
+          "riderOrTeam": "J-GP3 Pre-Entry Framework Published",
+          "machine": "Honda NSF250R / J-GP3 Formula Spec",
+          "timeOrNote": "Guidelines and qualifying benchmark lap times opened for domestic license holders"
+        },
+        {
+          "pos": "2027-01-08",
+          "riderOrTeam": "Annual J-GP3 Pre-Entry Deadline",
+          "machine": "J-GP3 Challenge Class / Special Quota",
+          "timeOrNote": "Selection committee review cutoff for full 6-round national championship schedule"
+        }
+      ],
+      "catDialogues": [
+        {
+          "speaker": "suzuka",
+          "text": "Breaking news straight from the MFJ! The 2027 domestic competition rules and J-GP3 pre-entry guidelines are officially out. Giving domestic license holders a crystal-clear shot at entering the All-Japan J-GP3 Challenge Class is massive for young talent grinding in regional series across the country!"
+        },
+        {
+          "speaker": "marc",
+          "text": "Synchronizing minimum age limits with global FIM and Road to MotoGP standards while safeguarding currently competing riders through grandfathering provisions is exemplary governance. It establishes clear criteria for riders aiming to graduate from All-Japan to Asian and European paddocks."
+        },
+        {
+          "speaker": "naomi",
+          "text": "Mechanics everywhere can breathe a huge sigh of relief over the JP-SPORT fork ruling. Forcing privateers to ditch cross-compatible fork assemblies would have hit their racing budgets brutally hard. It's great to see common sense prevail in the rules. ...Hey, now that this bulletin is filed, maybe we could share some hot sweets in the workshop...?"
+        }
+      ],
+      "diagram": {
+        "tag": "2027 REGULATORY REVISION MATRIX",
+        "title": "Core Pillars of the 2027 MFJ Regulations Overhaul",
+        "caption": "Strengthening youth progression, aligning with FIM standards with grandfathering, and safeguarding privateer budgets",
+        "panels": [
+          {
+            "statusType": "good",
+            "statusLabel": "Youth Progression",
+            "title": "J-GP3 Challenge Class Framework",
+            "caption": "Domestic license holders gain direct entry with championship points and prize money via pre-entry deadlines.",
+            "keyMetric": "Full 6 Rounds",
+            "badge": "J-GP3 LADDER"
+          },
+          {
+            "statusType": "detail",
+            "statusLabel": "Harmonization",
+            "title": "FIM Age Minimums & Transition",
+            "caption": "Recalibrated minimum ages with grandfathering protection for active 2026 competitors, plus updated number sizing.",
+            "keyMetric": "Grandfathered",
+            "badge": "AGE & NUMBERS"
+          },
+          {
+            "statusType": "good",
+            "statusLabel": "Cost Containment",
+            "title": "JP-SPORT Fork Cross-Compatibility",
+            "caption": "Permanent authorization of inter-generation fork swaps to prevent unnecessary hardware upgrade expenses.",
+            "keyMetric": "Swaps Allowed",
+            "badge": "JP-SPORT FORK"
+          }
+        ]
+      }
+    }
+  },
+  "breakingMeta": {
+    "canonicalEventKey": "2026-12-25-mfj-2027-domestic-road-racing-regulations-overhaul-jgp3",
+    "eventType": "regulation_change",
+    "impactScore": 81,
+    "sensitivityLevel": "normal",
+    "detectedAt": "2026-12-25T11:57:35.591986+00:00"
+  }
+}
