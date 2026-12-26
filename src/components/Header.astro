@@ -344,6 +344,8 @@ const ariaLabels = {
   :global([data-theme="light"]) #theme svg:first-child,
   :global([data-theme="dark"]) #theme svg:last-child { background:var(--text-primary); color:var(--bg-primary) }
   @media(max-width:540px){
+    .header-inner .header-right { gap: 6px; }
+    .header-right .menu-toggle-btn { padding: 8px; min-width: 44px; min-height: 44px; }
     .brand img { width:30px; height:30px }
     .wordmark { font-size:26px }
     .brand { gap:5px }

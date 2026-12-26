@@ -43,6 +43,8 @@ const lang: Lang = Astro.props.lang ?? getLangFromPathname(Astro.url.pathname);
 </section>
 
 <style>
+  a { max-width: 100%; overflow-wrap: anywhere; }
+  a > span { min-width: 0; }
   .kyushu-section {
     padding: 4rem 0;
   }

@@ -833,12 +833,16 @@ const copy = {
   }
 
   .calendar-month-tabs {
+    min-width: 0;
+    max-width: 100%;
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem;
   }
 
   .cal-month-tab {
+    max-width: 100%;
+    overflow-wrap: anywhere;
     appearance: none;
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid var(--border-subtle);
@@ -887,6 +891,8 @@ const copy = {
   }
 
   .legend-item {
+    max-width: 100%;
+    overflow-wrap: anywhere;
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
@@ -945,6 +951,8 @@ const copy = {
   }
 
   .cal-month-header {
+    flex-wrap: wrap;
+    gap: 0.5rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -1343,6 +1351,12 @@ const copy = {
     color: var(--accent-gold);
   }
 
+  .sched-series, .sched-verified {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
   .sched-verified {
     color: #4ecdc4;
     font-size: 0.7rem;
@@ -1463,5 +1477,12 @@ const copy = {
     border-radius: 0.3rem;
     color: var(--text-primary);
     width: fit-content;
+  }
+  @media (max-width: 540px) {
+    .calendar-board-card { padding: 16px; }
+    .calendar-month-card { padding: 12px; }
+    .cal-days-grid, .cal-weekdays-row { gap: 2px; }
+    .cal-day-cell { min-width: 0; padding-inline: 1px; }
+    .cal-day-num { padding-left: 0; }
   }
 </style>
