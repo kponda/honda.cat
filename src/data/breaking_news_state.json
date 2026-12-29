@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "lastScoutedAt": "2026-12-25T12:09:09.726714+00:00",
+  "lastScoutedAt": "2026-12-29T22:50:20.852884+00:00",
   "dailyPublishedCount": {
     "2026-11-28": 1,
     "2026-11-29": 2,
@@ -17,9 +17,34 @@
     "2026-12-18": 1,
     "2026-12-19": 2,
     "2026-12-23": 1,
-    "2026-12-25": 1
+    "2026-12-25": 1,
+    "2026-12-29": 1
   },
   "events": [
+    {
+      "canonicalEventKey": "2026-12-26-tecmas-racing-team-switches-to-honda-ewc-fsbk-2027",
+      "eventType": "factory_entry_exit",
+      "primaryEntities": [
+        "Tecmas Racing Team",
+        "Honda France",
+        "FIM EWC",
+        "Johan Gimbert",
+        "Arnaud Sassone",
+        "BMW Motorrad"
+      ],
+      "headlineJa": "【FIM EWC・FSBK】名門テクマスがBMWとの11年に終止符、2027年はホンダへ電撃スイッチ！CBR1000RR-Rで世界耐久SST王座奪還と仏選手権制覇に挑む",
+      "headlineEn": "Tecmas Racing Team Ends 11-Year BMW Era to Rejoin Honda for 2027 FIM EWC Superstock and French Superbike Campaigns",
+      "impactScore": 71,
+      "sensitivityLevel": "normal",
+      "status": "published",
+      "firstDetectedAt": "2026-12-29T22:35:41.877785+00:00",
+      "publishedAt": "2026-12-29",
+      "articleId": "2026-12-29-breaking-tecmas-racing-team-switches-to-honda-ewc-fsbk-2027",
+      "sourceUrls": [
+        "https://www.fimewc.com/en/news",
+        "https://www.fimewc.com"
+      ]
+    },
     {
       "canonicalEventKey": "2026-12-25-mfj-2027-domestic-road-racing-regulations-overhaul-jgp3",
       "eventType": "regulation_change",
