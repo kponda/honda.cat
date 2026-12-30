@@ -4,6 +4,10 @@ on:
   schedule:
     # Check hourly at :05; short-circuits at zero cost unless a pending post is due.
     - cron: "5 * * * *"
+    # Wake 15 min early for exact-midnight 2027 New Year posts (JST, CET, EST)
+    - cron: "45 14 31 12 *"
+    - cron: "45 22 31 12 *"
+    - cron: "45 4 1 1 *"
 
   workflow_dispatch:
     inputs:
@@ -28,12 +32,24 @@ concurrency:
 jobs:
   publish-scheduled-x:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
+
+      - name: Resolve Wait Window for Precision Crons
+        id: window
+        run: |
+          case "${{ github.event.schedule }}" in
+            "45 14 31 12 *"|"45 22 31 12 *"|"45 4 1 1 *")
+              echo "minutes=20" >> $GITHUB_OUTPUT
+              ;;
+            *)
+              echo "minutes=0" >> $GITHUB_OUTPUT
+              ;;
+          esac
 
       - name: Check Due Scheduled X Posts (Zero-Cost Guard)
         id: check_due
@@ -43,7 +59,7 @@ jobs:
             echo "🔧 Manual dispatch with target/dry_run: proceeding."
             exit 0
           fi
-          STATUS=$(python3 scripts/post_scheduled_x.py --check-due)
+          STATUS=$(python3 scripts/post_scheduled_x.py --check-due --wait-window-minutes "${{ steps.window.outputs.minutes }}")
           echo "$STATUS"
           if [[ "$STATUS" == DUE=* ]]; then
             echo "has_due=true" >> $GITHUB_OUTPUT
@@ -81,6 +97,9 @@ jobs:
           fi
           if [ -n "${{ inputs.post_id }}" ]; then
             ARGS+=(--id "${{ inputs.post_id }}")
+          fi
+          if [ "${{ steps.window.outputs.minutes }}" -gt 0 ]; then
+            ARGS+=(--wait-window-minutes "${{ steps.window.outputs.minutes }}")
           fi
           python3 scripts/post_scheduled_x.py "${ARGS[@]}"
 

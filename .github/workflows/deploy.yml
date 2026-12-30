@@ -3,6 +3,11 @@ name: "🏁 Build & Deploy honda.cat (Zero-Cost Static Hosting)"
 on:
   push:
     branches: ["main", "master"]
+  schedule:
+    # Wake 25 min before 2027-01-01 00:00 JST so the scheduled New Year article is live prior to midnight
+    - cron: "35 14 31 12 *"
+    # Backup deploy shortly after 2027-01-01 00:00 JST in case the early cron was delayed or skipped
+    - cron: "5 15 31 12 *"
   workflow_dispatch:
 
 permissions:
@@ -17,9 +22,28 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+
+      - name: Wait until 23:52 JST for New Year pre-publish window
+        if: github.event.schedule == '35 14 31 12 *'
+        run: |
+          if [ "$(date -u +%Y-%m-%d)" = "2026-12-31" ]; then
+            python3 - <<'PY'
+          import datetime as dt, time
+          target = dt.datetime(2026, 12, 31, 14, 52, 0, tzinfo=dt.timezone.utc)
+          while True:
+              left = (target - dt.datetime.now(dt.timezone.utc)).total_seconds()
+              if left <= 0:
+                  break
+              print(f"Waiting {left:.0f}s until {target.isoformat()} before building...")
+              time.sleep(min(left, 30.0))
+          PY
+          else
+            echo "Not 2026-12-31 UTC; skipping New Year pre-publish wait."
+          fi
 
       - name: Setup Node
         uses: actions/setup-node@v7
@@ -31,6 +55,8 @@ jobs:
         run: npm install && node node_modules/esbuild/install.js
 
       - name: Build Astro static site
+        env:
+          PUBLISH_LEAD_MINUTES: ${{ github.event.schedule == '35 14 31 12 *' && '15' || '0' }}
         run: npm run build
 
       - name: Upload Pages artifact

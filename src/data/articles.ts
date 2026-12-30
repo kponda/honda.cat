@@ -84,6 +84,7 @@ export interface ArticleData {
   id: string;
   slug: string;
   publishedAt: string;
+  publishAt?: string;
   category: 'motogp' | 'sbk' | 'world' | 'kyushu' | 'endurance-fun' | 'all-japan' | 'spotlight' | 'maintenance';
   articleType: 'preview' | 'digest' | 'spotlight' | 'maintenance' | 'breaking';
   circuit: string;
@@ -116,8 +117,22 @@ export const ALL_CATEGORIES: ArticleCategory[] = [
   'maintenance'
 ];
 
+function isArticlePublished(article: ArticleData): boolean {
+  if (!article.publishAt) return true;
+  if (typeof process !== 'undefined' && process.env?.INCLUDE_SCHEDULED_ARTICLES === 'true') {
+    return true;
+  }
+  const publishMs = Date.parse(article.publishAt);
+  if (Number.isNaN(publishMs)) return true;
+  const rawLead = typeof process !== 'undefined' ? Number(process.env?.PUBLISH_LEAD_MINUTES || '0') : 0;
+  const leadMinutes = Number.isFinite(rawLead) && rawLead > 0 ? rawLead : 0;
+  return publishMs <= Date.now() + leadMinutes * 60_000;
+}
+
 export function getAllArticles(): ArticleData[] {
-  const articles = Object.values(articleModules).map((mod: any) => mod.default || mod) as ArticleData[];
+  const articles = Object.values(articleModules)
+    .map((mod: any) => mod.default || mod)
+    .filter((article: ArticleData) => isArticlePublished(article)) as ArticleData[];
   return articles.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 }
 

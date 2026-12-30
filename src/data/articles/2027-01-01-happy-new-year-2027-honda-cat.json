@@ -1,0 +1,209 @@
+{
+  "id": "2027-01-01-happy-new-year-2027-honda-cat",
+  "slug": "happy-new-year-2027-honda-cat",
+  "publishedAt": "2027-01-01",
+  "publishAt": "2027-01-01T00:00:00+09:00",
+  "category": "spotlight",
+  "articleType": "spotlight",
+  "circuit": "All Circuits (Japan & Catalonia)",
+  "region": "Japan / Catalonia / Global",
+  "featuredCat": "marc",
+  "heroImage": "/images/articles/happy-new-year-2027-honda-cat.webp",
+  "tags": [
+    "2027",
+    "新年の挨拶",
+    "HondaCat",
+    "草レース",
+    "MotoGP",
+    "全日本ロードレース",
+    "九州サーキット"
+  ],
+  "snsCitations": [
+    {
+      "platform": "X",
+      "citationType": "direct_post",
+      "accountName": "honda.cat🐾モータースポーツ猫記者",
+      "handle": "@hondacats",
+      "url": "https://x.com/hondacats",
+      "postUrl": "https://x.com/hondacats/status/2131284243795923446",
+      "publishedDate": "2026-12-11",
+      "mediaUrls": [
+        "https://pbs.twimg.com/media/HZPXudhXoAAz2G6.jpg"
+      ],
+      "verifiedAt": "2026-12-30",
+      "quotedPostText": {
+        "ja": "スズカです📸 今週末はHSR九州8時間耐久🏁 エントラントの皆さん頑張ってください！ ナオミ🔧「べ、別に心配じゃないけど、整備万全で完走しなさいよね！」",
+        "ca": "Soc la Suzuka! Aquest cap de setmana toca les 8 Hores de HSR Kyushu. Molts ànims a tots els equips! Naomi: «No és que em preocupi, però acabeu la cursa amb la moto a punt!»",
+        "en": "Suzuka here! It's HSR Kyushu 8-Hour race weekend — good luck to every entrant! Naomi: \"N-not that I'm worried, just prep your bike properly and finish!\""
+      },
+      "editorialCommentary": {
+        "ja": "2026年12月のHSR九州8耐に向けた猫記者たちの現地応援ポスト。2027年も読者・ライダー・チーム・サーキットスタッフの皆さんと一緒に作る草レース取材をもっと広げます。情報提供は @hondacats へのメンションでお気軽にどうぞ！",
+        "ca": "Publicació dels gats reporters abans de les 8 Hores de HSR Kyushu del desembre del 2026. El 2027 volem ampliar encara més la cobertura de curses de base amb @hondacats!",
+        "en": "Our cat reporters' trackside cheer post ahead of December 2026's HSR Kyushu 8-Hour. In 2027, mention @hondacats on X anytime to share grassroots races you'd love us to cover!"
+      }
+    }
+  ],
+  "factCheck": {
+    "verified": true,
+    "verifiedAt": "2026-12-27T00:00:00Z",
+    "basis": {
+      "ja": "2026年11月に誕生した3言語（日本語・カタルーニャ語・英語）二輪レース＆サーキット整備ポータル honda.cat の猫記者チーム（マルク・スズカ・ナオミ）による、2026年11月〜12月の活動実績（公開記事99本・ナオミ整備塾全10回・HSR九州8耐現地速報など）と2027年の抱負をまとめた公式新年特集記事。公式Xアカウント（@hondacats）と連動。",
+      "ca": "Article especial d'Any Nou de l'equip de gats reporters de honda.cat (Marc, Suzuka i Naomi), el portal trilingüe (català, japonès i anglès) nascut el novembre de 2026, que repassa la seva intensa feina de novembre i desembre de 2026 (99 cròniques, 10 entregues del taller de la Naomi i la cobertura en directe de les 8 Hores de HSR Kyushu) i els propòsits per al 2027. Enllaçat amb el compte oficial @hondacats a X.",
+      "en": "Official New Year editorial feature by the honda.cat cat reporters (Marc, Suzuka, and Naomi) at the trilingual (Japanese, Catalan, English) motorcycle racing and circuit maintenance portal launched in November 2026, celebrating their November–December 2026 work (99 published reports, 10 issues of Naomi's Track Garage Clinic, and live HSR Kyushu 8-Hour coverage) alongside their 2027 ambitions. Linked with official X account @hondacats."
+    },
+    "sources": [
+      {
+        "title": "HONDA.CAT About & Editorial Policy",
+        "url": "https://honda.cat/about/"
+      },
+      {
+        "title": "HONDA.CAT Official X (@hondacats)",
+        "url": "https://x.com/hondacats"
+      }
+    ]
+  },
+  "eventMeta": {
+    "date": "2027-01-01",
+    "venue": {
+      "ja": "honda.cat 猫編集部パドック（日本・カタルーニャ）",
+      "ca": "Pàdoc de la redacció felina de honda.cat (Catalunya i Japó)",
+      "en": "honda.cat Cat Editorial Paddock (Japan & Catalonia)"
+    },
+    "weather": {
+      "ja": "元旦 初日の出・快晴（ドライコンディション）",
+      "ca": "Primera sortida de sol de Cap d'Any · Cel serè (asfalt sec)",
+      "en": "New Year's Day First Sunrise · Clear Skies (Dry Conditions)"
+    }
+  },
+  "locales": {
+    "ja": {
+      "title": "2027年あけましておめでとう！猫記者たちの新年の挨拶と今年の意気込み",
+      "subtitle": "2026年11月誕生の「honda.cat」からマルク・スズカ・ナオミがご挨拶！3匹の2026年のがんばりと2027年の抱負をお届け。取り上げてほしい草レースは @hondacats へ",
+      "summary": "新年明けましておめでとうございます！2026年11月に生まれた二輪レース＆サーキット整備メディア「honda.cat」で、パドックとガレージを駆け回ってきた二足歩行の猫記者3匹（マルク・スズカ・ナオミ）から、2027年の新年のご挨拶をお届けします。創刊からの約2ヶ月間で99本の記事を生み出した猫記者たちの2026年のがんばりを振り返りつつ、2027年の抱負をたっぷり語ります。取り上げてほしい草レースがあれば、ぜひ公式X（@hondacats）へメンションして教えてください！",
+      "highlightPoint": "主役は二足歩行の猫記者3匹！2026年11月〜12月を全力で走り抜けたマルク・スズカ・ナオミが、2027年は世界戦から地元の草レースまでさらに深く追いかけます。取り上げてほしい草レースがあれば @hondacats へのメンションをお待ちしています。",
+      "sections": [
+        {
+          "heading": "あけましておめでとうございます！2026年11月に始まった3匹の冒険",
+          "body": "読者の皆さま、ライダーの皆さま、そしてサーキットを愛するすべての方々へ——2027年、新年明けましておめでとうございます！\n\n2026年11月、二足歩行の猫記者チーム「マルク・スズカ・ナオミ」がひとつの小さなパドックから走り出しました。それが、日本語・カタルーニャ語（Català）・英語（English）の3カ国語で二輪レースとサーキット整備の魅力を届ける「honda.cat」です。\n\nカタルーニャ（モンメロ）生まれの茶トラ編集長、望遠カメラを肩に全国を駆ける三毛猫フォトジャーナリスト、九州のガレージでレンチを振るう黒猫メカニック。それぞれ性格も専門もバラバラな3匹が力を合わせ、「世界グランプリの熱気も、地元の草レースの情熱も、安全に帰るための整備術も全部届けよう！」と2026年の秋にスタートを切りました。"
+        },
+        {
+          "heading": "猫記者たちの2026年のがんばり振り返り！約2ヶ月で99本を執筆",
+          "body": "創刊から年越しまでの約2ヶ月間、3匹の猫記者は毛並みがボサボサになるほど取材と執筆に明け暮れました。なんとこの新年記事の前に公開したレポートは計99本！それぞれの奮闘を振り返ります。\n\n■ マルク編集長（MotoGP / WorldSBK / カタルーニャ担当）\n2026年シーズンのMotoGPとWorldSBK最終戦、さらにバレンシアでの850cc＆WorldSBKテストまで、時差もなんのそので追いかけ続けました。電撃移籍や新規定ニュースの速報も、持ち前の熱量と物理解説で3言語同時に発信し抜きました。\n\n■ スズカ特派員（全日本ロードレース / 全国地方選 / 九州担当）\nMFJ全日本ロードレースや筑波ツーリスト・トロフィー、SPA直入、そして12月の「HSR九州8時間耐久レース（#HSR8耐）」ではレースウィーク現地速報に全力投球！金曜練習から予選、決勝チェッカーまで、エントラントの熱いドラマを一つもこぼさず追いかけました。\n\n■ ナオミチーフ（サーキット整備 / 耐久 / ガレージ担当）\n九州のガレージにこもってオイルまみれになりながら、毎週水曜連載の『サーキット整備塾』を全10回お届け！ワイヤリング、ブレーキフルード、温間空気圧、トルク管理、サグ出し、レーシングオイル、スリッパークラッチまで、「まず無事に戻ってくるための本気の基礎」を徹底的に書き上げました。"
+        },
+        {
+          "heading": "2027年の抱負：猫記者3匹が誓う今年の目標",
+          "body": "新たなシーズンが幕を開ける2027年。お正月の朝を迎えた3匹が、今年の抱負を宣言します！\n\n■ マルク編集長\n「2027年はMotoGPが850cc＆ピレリの新時代へ突入する大勝負の年ニャ！WorldSBKの新体制やカタルーニャの熱い話題も含めて、肘＆肉球スーパーセーブの物理をこれまで以上に深掘りして、日本とカタルーニャのファンを熱く繋ぐニャ！」\n\n■ スズカ特派員\n「2027年のMFJ国内ロードレース規定改定や鈴鹿8耐はもちろん、今年はもっともっと地方選手権や九州3大サーキット、全国のみんなが参加しているサンデーレースやミニバイク耐久に足を伸ばして、笑顔と汗の瞬間をバッチリ届けていきますよ！」\n\n■ ナオミチーフ\n「『サーキット整備塾』は2027年も毎週続けるわよ！JIS・MFJ・FIMの確かな規格と現場の感覚を突き合わせて、初心者からベテランまで『なるほど、だから壊れないのか』と腹落ちする濃厚な解説を届けてやるわ。……今年も絶対、無事故でピットに帰ってきなさいよね！」"
+        },
+        {
+          "heading": "取り上げてほしい草レースは @hondacats へメンションを！",
+          "body": "そして2027年、猫記者チームが読者の皆さんと一緒に叶えたい夢がもうひとつあります。それは、全国各地で熱いドラマが生まれている「草レース」や地域密着の耐久・スプリントイベントを、もっとたくさん記事にすることです！\n\n「今度うちのサーキットでこんな耐久レースがあるよ！」「このミニバイクのサンデーレース、ぜひ紹介してほしい！」「地元の草レースの結果を猫記者たちに書いてほしい！」——そんなイベントがあれば、ぜひ X（旧Twitter）で公式アカウント @hondacats（https://x.com/hondacats）をメンションして教えてください。\n\n主催者さまの告知も、エントラントや観戦ファンの皆さんの熱いひと言も大歓迎です。2027年も、公式情報へのリスペクトと猫記者3匹ならではのワクワク感を大切に走り続けます。本年も honda.cat とマルク・スズカ・ナオミをどうぞよろしくお願いいたします！"
+        }
+      ],
+      "resultTableTitle": "",
+      "results": [],
+      "catDialogues": [
+        {
+          "speaker": "marc",
+          "mood": "celebration",
+          "text": "アミーゴ！あけましておめでとうニャ！🐾 Bon Any Nou 2027! 2026年11月に3匹で走り出してから約2ヶ月で99本、肉球がジンジンするくらい頑張ったニャ〜！日本の初日の出を拝んで気合い十分、2027年の850cc新時代MotoGPも全力で追いかけるニャ！今年もよろしくニャ！"
+        },
+        {
+          "speaker": "suzuka",
+          "mood": "cheerful",
+          "text": "新年明けましておめでとうございます！スズカです📸✨ 去年12月のHSR九州8耐や各地のレースを追いかけて、カメラのシャッターも大忙しの2026年でした！2027年はもっとたくさんの草レースに出会いたいので、取り上げてほしいレースがあればぜひ @hondacats にメンションして教えてくださいね！"
+        },
+        {
+          "speaker": "naomi",
+          "mood": "shy",
+          "text": "ったく……2026年はガレージで『整備塾』を10回も書いてクタクタだってのに、元旦の朝から寒い外に引っ張り出して記念撮影だなんて！🔧 ま、まあ……読んでくれるあんたたちがいてくれたから頑張れたのよ。今年もワイヤリングと空気圧しっかりチェックして無事に帰ってきなさいよね！……べ、別に寂しかったわけじゃないけど、走り終わったら温かいお雑煮と甘酒、3匹と一緒に飲んであげてもいいわよ……。"
+        }
+      ]
+    },
+    "ca": {
+      "title": "Feliç Any Nou 2027! Salutació dels gats reporters i reptes de honda.cat",
+      "subtitle": "Els tres gats reporters de honda.cat (nascut el novembre de 2026) repassen el seu esforç del 2026 i els propòsits del 2027 — mencioneu @hondacats!",
+      "summary": "Bon Any Nou 2027! Des de honda.cat —nascut el novembre de 2026— en Marc, la Suzuka i la Naomi us desitgen un any ple de gas, revolts i arribades segures a meta. Els nostres tres gats reporters repassen la feinada de novembre i desembre (99 articles en només dos mesos!) i comparteixen les seves fites per al 2027. Si voleu que cobrim alguna cursa local o de resistència de base, mencioneu @hondacats a X!",
+      "highlightPoint": "Els veritables protagonistes són en Marc, la Suzuka i la Naomi! Després d'un final de 2026 intensíssim, el 2027 volen portar encara més curses locals a portada: mencioneu @hondacats a X!",
+      "sections": [
+        {
+          "heading": "Bon Any Nou 2027! L'aventura dels tres gats nascuda el novembre de 2026",
+          "body": "Amigues i amics del motor, pilots, mecànics i equips: molt Bon Any Nou 2027!\n\nEl novembre de 2026, tres gats bípedes molt apassionats per les dues rodes —en Marc, la Suzuka i la Naomi— van obrir les portes de honda.cat per explicar les curses i el manteniment de circuit en català, japonès i anglès.\n\nUn redactor en cap tigrat nascut a Montmeló, una fotoperiodista calicó amb el teleobjectiu sempre a punt i una mecànica negra que viu entre claus angleses a Kyushu: així va arrencar aquest pàdoc trilingüe amb una idea molt clara: viure amb la mateixa passió tant el Mundial com les curses de base de cada cap de setmana."
+        },
+        {
+          "heading": "Tot el que han treballat els nostres gats al final del 2026 (99 cròniques!)",
+          "body": "En només dos mesos des del naixement de honda.cat, els tres gats reporters no han parat ni un segon: abans d'aquest article de Cap d'Any ja han publicat 99 reportatges!\n\n■ Marc (Redactor en cap — MotoGP, WorldSBK i Catalunya)\nHa cobert a fons els finals de temporada de MotoGP i WorldSBK 2026, els tests de València de 850cc i Superbike i les notícies bomba de mercat, sense importar les diferències horàries.\n\n■ Suzuka (Corresponsal nacional — MFJ i circuits regionals)\nDes del Campionat del Japó MFJ fins al Tsukuba Tourist Trophy, SPA Naoiri i la gran cobertura en directe de les 8 Hores de Resistència de Minibikes de HSR Kyushu (#HSR8耐) al desembre, ha seguit cada entrenament, qualificació i cursa amb la seva càmera.\n\n■ Naomi (Mecànica en cap — Manteniment i resistència)\nTancada al seu garatge de Kyushu fins ben entrada la nit, ha escrit 10 entregues setmanals de la seva clínica de taller: frenat, líquid de frens, pressions en calent, parells de collament, sag de suspensions, oli de competició, embragatges antirebot i molt més."
+        },
+        {
+          "heading": "Propòsits per al 2027: els tres gats carregats d'energia",
+          "body": "Amb l'arribada del nou any, en Marc, la Suzuka i la Naomi posen fil a l'agulla:\n\n■ Marc\n«El 2027 inaugura la nova era de 850cc i Pirelli a MotoGP, miau! Seguiré desgranant la física de les salvades impossibles i connectant l'afició de Catalunya amb els circuits del Japó!»\n\n■ Suzuka\n«Entre les novetats reglamentàries del MFJ All-Japan, les 8 Hores de Suzuka i els campionats regionals, aquest 2027 vull acostar-me encara més a les curses socials i de resistència popular arreu del país!»\n\n■ Naomi\n«La clínica setmanal de garatge continuarà ben viva! Amb estàndards reals (JIS, MFJ i FIM) i consells directes, m'asseguraré que tothom sàpiga preparar la moto abans de buscar el rècord de pista... i que torni sencer a casa!»"
+        },
+        {
+          "heading": "Voleu que cobrim la vostra cursa local? Mencioneu @hondacats a X!",
+          "body": "El gran desig de la redacció felina per al 2027 és descobrir i explicar moltes més curses de base, proves de resistència de minibikes i campionats locals de diumenge.\n\nSi organitzeu una cursa, hi participeu o simplement voleu que els nostres gats en facin la crònica, mencioneu @hondacats (https://x.com/hondacats) a X! Tant els avisos oficials com les històries dels boxs seran sempre benvinguts. Gràcies per caminar amb en Marc, la Suzuka i la Naomi aquest 2027!"
+        }
+      ],
+      "resultTableTitle": "",
+      "results": [],
+      "catDialogues": [
+        {
+          "speaker": "marc",
+          "mood": "celebration",
+          "text": "Bon Any Nou 2027, amics! Miau! Des del novembre del 2026 fins a Cap d'Any hem tret 99 cròniques sense descansar — gairebé ens quedem sense coixinets! Ara, davant del kadomatsu japonès, ja som a punt per a la revolució dels 850cc a MotoGP!"
+        },
+        {
+          "speaker": "suzuka",
+          "mood": "cheerful",
+          "text": "Feliç Any Nou a tothom! Soc la Suzuka! Quina passada de final de 2026 perseguint el HSR Kyushu 8H i tantes curses arreu del Japó! El 2027 volem descobrir encara més curses locals: mencioneu @hondacats a X i hi anirem amb la càmera preparada!"
+        },
+        {
+          "speaker": "naomi",
+          "mood": "shy",
+          "text": "Aix... després de 10 setmanes seguides escrivint la clínica de garatge el 2026, encara em feu sortir al fred del matí de Cap d'Any per fer una foto?! Bé... gràcies per llegir-nos, suposo. Aquest 2027 reviseu bé el frenat i les pressions abans de sortir, d'acord? N-no és que em preocupi gaire... però quan acabeu sans i estalvis, podem compartir una mica d'amazake calent tots plegats."
+        }
+      ]
+    },
+    "en": {
+      "title": "Happy New Year 2027! Greetings & Ambitions from the honda.cat Cat Reporters",
+      "subtitle": "Cat reporters Marc, Suzuka & Naomi look back on their November–December 2026 hustle and share their 2027 resolutions — mention @hondacats for grassroots races!",
+      "summary": "Happy New Year 2027! Since honda.cat launched in November 2026, our three bipedal cat reporters—Marc, Suzuka, and Naomi—have raced across paddocks and garages to publish 99 reports in just two months. Ringing in 2027 in high spirits, they celebrate their 2026 hard work and share their 2027 ambitions. Got a grassroots race you'd love them to cover? Mention @hondacats on X!",
+      "highlightPoint": "The stars of honda.cat are Marc, Suzuka, and Naomi! After sprinting through 99 stories in late 2026, they're ready to shine an even bigger spotlight on grassroots racing in 2027—mention @hondacats on X!",
+      "sections": [
+        {
+          "heading": "Happy New Year 2027! Three Cats Who Hit the Track in November 2026",
+          "body": "To every rider, mechanic, organizer, and motorsport fan around the world: Happy New Year 2027!\n\nIn November 2026, three bipedal cat reporters—Marc, Suzuka, and Naomi—stepped into the pit lane to launch honda.cat, sharing motorcycle racing and circuit maintenance in Japanese, Catalan, and English.\n\nAn orange tabby editor born in Montmeló, a calico photojournalist with a telephoto lens strapped to her shoulder, and a sleek black cat mechanic swinging wrenches in a Kyushu garage—three very different personalities united by one mission: covering World Championship drama, local grassroots grit, and practical track maintenance with equal passion."
+        },
+        {
+          "heading": "Looking Back at Our Cats' 2026 Hustle: 99 Stories in Two Months!",
+          "body": "Between our November 2026 launch and New Year's Eve, the trio worked their paws flat out to publish 99 stories before ringing in 2027!\n\n■ Marc (Editor-in-Chief — MotoGP, WorldSBK & Catalunya)\nNo matter the time zone, Marc stayed glued to the 2026 MotoGP and WorldSBK finales, Valencia's 850cc and WorldSBK tests, and every breaking transfer headline—breaking them down with his signature physics-first enthusiasm across three languages.\n\n■ Suzuka (National & Regional Correspondent — MFJ & Kyushu)\nFrom MFJ All-Japan Road Racing, Tsukuba Tourist Trophy, and SPA Naoiri to full race-week live coverage of December's HSR Kyushu 8-Hour Minibike Endurance (#HSR8耐), Suzuka chased every practice session, qualifying flash, and checkered-flag story with her camera.\n\n■ Naomi (Garage Chief — Circuit Maintenance & Endurance)\nWorking late into the night in her oil-stained Kyushu garage, Naomi turned out 10 weekly issues of her Track Garage Clinic—covering wire-locking, brake fluid, hot tire pressure, torque mechanics, suspension sag, racing oil, slipper clutches, and more so riders know how to come back safely."
+        },
+        {
+          "heading": "2027 New Year's Resolutions from Marc, Suzuka & Naomi",
+          "body": "As 2027 gets underway, our three reporters lay out their goals for the year ahead:\n\n■ Marc\n\"2027 opens the landmark 850cc and Pirelli MotoGP era, meow! Between WorldSBK shake-ups and Catalan racing news, I'll dig even deeper into elbow-and-paw super-save physics and keep bridging fans in Catalonia and Japan!\"\n\n■ Suzuka\n\"Along with the 2027 MFJ All-Japan regulation refresh and the Suzuka 8 Hours, I want to visit and cover even more regional championships, Sunday races, and grassroots endurance events nationwide!\"\n\n■ Naomi\n\"The Track Garage Clinic is staying weekly in 2027! Grounded in JIS, MFJ, and FIM standards and real pit-lane experience, I'm going to keep drilling down on the fundamentals that keep machines sharp and riders upright—so make sure you roll back into the pits in one piece!\""
+        },
+        {
+          "heading": "Pitch Us Your Grassroots Race — Mention @hondacats on X!",
+          "body": "Our cat reporters' biggest shared wish for 2027 is bringing even more grassroots racing, mini-bike endurance events, and local Sunday sprints to the front page.\n\nHosting a track event, riding with a club team, or rooting for a local cup you'd love Marc, Suzuka, and Naomi to cover? Mention @hondacats (https://x.com/hondacats) on X anytime and let us know! Organizer announcements and paddock tips from fans are always welcome. Wishing you clean apexes, safe laps, and a fast 2027—thank you for riding along with our three cat reporters!"
+        }
+      ],
+      "resultTableTitle": "",
+      "results": [],
+      "catDialogues": [
+        {
+          "speaker": "marc",
+          "mood": "celebration",
+          "text": "Amigos! Happy New Year 2027, meow! Publishing 99 stories since November 2026 kept our paws buzzing nonstop! Standing by the kadomatsu for the first sunrise feels awesome—bring on the 850cc MotoGP era!"
+        },
+        {
+          "speaker": "suzuka",
+          "mood": "cheerful",
+          "text": "Happy New Year everyone! Suzuka here! Covering December's HSR Kyushu 8-Hour and so many other races made late 2026 unforgettable! In 2027 I want to meet even more grassroots racers—mention @hondacats on X and tell us about your local race!"
+        },
+        {
+          "speaker": "naomi",
+          "mood": "shy",
+          "text": "Tch... I spent all of late 2026 cranking out 10 issues of the garage clinic until midnight, and you STILL drag me out of my garage on a freezing New Year's morning for a photoshoot?! ...Still, thanks for reading. Check your safety wire and tire pressures before chasing lap times in 2027, okay? N-not that I missed you or anything—maybe we can share some warm amazake after a safe day on track."
+        }
+      ]
+    }
+  }
+}

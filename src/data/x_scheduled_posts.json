@@ -12,6 +12,30 @@
       "tweetId": "2131284243795923446",
       "postedAt": "2026-12-11T07:05:36.020983+00:00",
       "note": "HSR九州8時間耐久レース前日 エントラント応援＆#HSR8耐ウォッチ告知"
+    },
+    {
+      "id": "2027-01-01-new-year-ja",
+      "scheduledAt": "2027-01-01T00:00:00+09:00",
+      "cat": "suzuka",
+      "text": "あけましておめでとうございます！🎍🐑\nhonda.cat猫記者チームです🐾 2027年も世界戦から草レースまで全力でお届けします！\n取り上げてほしい草レースがあれば @hondacats へメンションしてね✨ 今年もよろしくお願いします！\nhttps://honda.cat/articles/happy-new-year-2027-honda-cat/",
+      "status": "pending",
+      "note": "2027年元旦 新年の挨拶（日本時間 00:00 JST / 日本語版記事リンク）"
+    },
+    {
+      "id": "2027-01-01-new-year-ca",
+      "scheduledAt": "2027-01-01T00:00:00+01:00",
+      "cat": "marc",
+      "text": "Bon Any Nou 2027! 🎍🐑\nDes de l'equip de gats reporters de honda.cat us desitgem un gran 2027 ple de motor i arribades segures! 🐾 Si voleu que cobrim alguna cursa local, mencioneu @hondacats!\nhttps://honda.cat/ca/articles/happy-new-year-2027-honda-cat/",
+      "status": "pending",
+      "note": "2027年元旦 新年の挨拶（カタルーニャ時間 00:00 CET / カタルーニャ語版記事リンク）"
+    },
+    {
+      "id": "2027-01-01-new-year-en",
+      "scheduledAt": "2027-01-01T00:00:00-05:00",
+      "cat": "naomi",
+      "text": "Happy New Year 2027! 🎍🐑\nGreetings from the honda.cat cat reporters! Wishing you a great year of racing and safe laps! 🐾 Mention @hondacats with any grassroots races you'd love us to cover!\nhttps://honda.cat/en/articles/happy-new-year-2027-honda-cat/",
+      "status": "pending",
+      "note": "2027年元旦 新年の挨拶（ニューヨーク時間 00:00 EST / 英語版記事リンク）"
     }
   ]
 }

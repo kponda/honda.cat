@@ -672,6 +672,7 @@ def find_unposted_articles(limit: int = 1) -> list[tuple[Path, dict[str, Any]]]:
     """Find article JSON files that have not been posted to X yet."""
     posted_slugs = load_posted_slugs()
     articles: list[tuple[str, Path, dict[str, Any]]] = []
+    now_utc = datetime.now(timezone.utc)
 
     for path in ARTICLES_DIR.glob("*.json"):
         try:
@@ -680,6 +681,14 @@ def find_unposted_articles(limit: int = 1) -> list[tuple[Path, dict[str, Any]]]:
                 slug = data.get("slug")
                 if not slug or slug in posted_slugs:
                     continue
+                publish_at_raw = str(data.get("publishAt") or "").strip()
+                if publish_at_raw:
+                    try:
+                        publish_at_dt = datetime.fromisoformat(publish_at_raw)
+                        if publish_at_dt.tzinfo is not None and publish_at_dt.astimezone(timezone.utc) > now_utc:
+                            continue
+                    except ValueError:
+                        pass
                 pub_date = data.get("publishedAt", path.stem[:10])
                 articles.append((pub_date, path, data))
         except Exception as e:
