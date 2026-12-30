@@ -43,25 +43,6 @@
         "ca": "Una mostra real del manteniment periòdic de fluids i embragatge en pista: sota càrregues extremes, la qualitat de l'oli i l'estat dels discos són crítics.",
         "en": "A real look at pre-track maintenance covering fluids and clutch inspection. Under severe track duty, oil integrity and clutch pack wear management are lifelines."
       }
-    },
-    {
-      "platform": "X",
-      "citationType": "official_channel",
-      "accountName": "WorldSBK Official",
-      "handle": "@WorldSBK",
-      "url": "https://x.com/WorldSBK",
-      "publishedDate": "2026-12-01",
-      "verifiedAt": "2026-12-09T10:00:00Z",
-      "quotedPostText": {
-        "ja": "FIM Superbike World Championship official feed covering production-based 1000cc racing powertrain reliability and high-stress technical requirements.",
-        "ca": "Canal oficial del Campionat del Món FIM Superbike amb anàlisi tècnica de fiabilitat i exigències mecàniques extremes en motors de sèrie de 1000cc.",
-        "en": "Official FIM Superbike World Championship feed covering production-based 1000cc racing powertrain reliability and high-stress technical requirements."
-      },
-      "editorialCommentary": {
-        "ja": "市販車ベース1000ccエンジンが14,000rpm超で競うWorldSBK。極限の油圧保持と高温高せん断耐性がクランクピンの耐久性を決定づける。",
-        "ca": "Al WorldSBK, amb motors de sèrie girant a més de 14.000 rpm, mantenir la pressió d'oli i l'alta resistència al cisallament HTHS és clau per no trencar bieles.",
-        "en": "In WorldSBK production-based 1000cc engines running past 14,000 rpm, sustained oil pressure and high shear stability determine connecting rod survival."
-      }
     }
   ],
   "factCheck": {

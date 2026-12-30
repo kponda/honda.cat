@@ -42,25 +42,6 @@
       }
     },
     {
-      "platform": "X",
-      "citationType": "official_channel",
-      "accountName": "WorldSBK",
-      "handle": "@WorldSBK",
-      "url": "https://x.com/WorldSBK",
-      "publishedDate": "2026-12-08",
-      "verifiedAt": "2026-12-09T08:00:00Z",
-      "quotedPostText": {
-        "ja": "WorldSBK公式：スーパーバイク・アドボケイツ・レーシングの最新動向およびバレンシアテスト参戦状況に関するチームアップデート。",
-        "ca": "Actualitzacions oficials del WorldSBK i notícies d'equip sobre la situació de Superbike Advocates Racing i el test de València.",
-        "en": "WorldSBK Official Updates & Team News regarding Superbike Advocates Racing status ahead of the Valencia test."
-      },
-      "editorialCommentary": {
-        "ja": "バレンシアテスト直前に発生したトランスポーター炎上事故を受け、WorldSBK公式パドック全体からも同情と再建を願う声が寄せられています。",
-        "ca": "Davant la notícia de l'incendi del camió previ al test de València, el pàdoc del WorldSBK ha mostrat un suport unànime a l'equip.",
-        "en": "Following the devastating transporter fire prior to the Valencia test, the WorldSBK paddock has rallied in support of the privateer squad."
-      }
-    },
-    {
       "platform": "OfficialWeb",
       "citationType": "official_web",
       "accountName": "Ducati Corse Official",

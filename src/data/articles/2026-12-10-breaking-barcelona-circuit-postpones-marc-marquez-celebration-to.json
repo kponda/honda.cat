@@ -43,25 +43,6 @@
     },
     {
       "platform": "X",
-      "citationType": "official_web",
-      "accountName": "Circuit de Barcelona-Catalunya",
-      "handle": "@Circuitcat_cat",
-      "url": "https://x.com/Circuitcat_cat",
-      "publishedDate": "2026-12-09",
-      "verifiedAt": "2026-12-10T02:00:00Z",
-      "quotedPostText": {
-        "ja": "Comunicat Oficial: L'homenatge a Marc Márquez del 12 de desembre es posposa al Gran Premi de Catalunya 2027 davant l'allau de més de 50.000 sol·licituds d'entrades per garantir la màxima seguretat i donar cabuda a tota l'afició.",
-        "ca": "Comunicat Oficial: L'homenatge a Marc Márquez del 12 de desembre es posposa al Gran Premi de Catalunya 2027 davant l'allau de més de 50.000 sol·licituds d'entrades per garantir la màxima seguretat i donar cabuda a tota l'afició.",
-        "en": "Official Statement: The Marc Márquez tribute scheduled for December 12 is postponed to the 2027 Catalan Grand Prix following an overwhelming surge of over 50,000 ticket applications, guaranteeing maximum safety and capacity for all fans."
-      },
-      "editorialCommentary": {
-        "ja": "カタルーニャ・サーキットが発表した公式緊急リリース。収容上限1万人に対して5万人超のアクセスが殺到したため、観客の生命と安全を最優先として2027年GP本戦への移行が決定された。",
-        "ca": "El comunicat institucional del Circuit de Barcelona-Catalunya justificant l'ajornament preventiu per garantir la seguretat davant la resposta aclaparadora de l'afició.",
-        "en": "Official statement by Circuit de Barcelona-Catalunya detailing the postponement due to unprecedented fan demand overwhelming winter operational safety parameters."
-      }
-    },
-    {
-      "platform": "X",
       "citationType": "direct_post",
       "accountName": "SHOEI Gallery OSAKA 【公式】",
       "handle": "@SHOEI_OSAKA",

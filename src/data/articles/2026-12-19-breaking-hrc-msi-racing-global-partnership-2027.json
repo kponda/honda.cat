@@ -21,19 +21,26 @@
   "snsCitations": [
     {
       "platform": "X",
-      "citationType": "official_channel",
-      "accountName": "Honda Racing Global",
-      "handle": "@HRC_MotoGP",
-      "url": "https://x.com/HRC_MotoGP",
+      "citationType": "direct_post",
+      "accountName": "WEBミスター・バイク",
+      "handle": "@WEBMrBIKE",
+      "url": "https://x.com/WEBMrBIKE",
+      "postUrl": "https://x.com/WEBMrBIKE/status/2133018660348522743",
+      "publishedDate": "2026-12-16",
+      "mediaUrls": [
+        "https://pbs.twimg.com/media/HZoBISwbQAAW9Re.jpg",
+        "https://pbs.twimg.com/media/HZoBISub0AAqT09.jpg"
+      ],
+      "verifiedAt": "2026-12-30",
       "quotedPostText": {
-        "ja": "MSi Racing Teamと株式会社ホンダ・レーシング（HRC）は、2027年シーズンより若手ライダーおよびレース人材の育成に向けた新たなパートナーシップを締結したことを発表いたします。",
-        "ca": "MSi Racing Team i Honda Racing Corporation (HRC) anuncien una nova aliança a partir de la temporada 2027 per desenvolupar joves talents i personal tècnic de competició.",
-        "en": "MSi Racing Team and Honda Racing Corporation (HRC) have announced a new partnership aimed at developing young riders and racing personnel from the 2027 season onwards."
+        "ja": "よりグローバルに若手ライダーおよびレースに携わる人材を育成。ホンダ・レーシング（HRC）は、Moto2/Moto3で豊富な実績をもつMSi Racing Teamとパートナーシップを締結、2027年より協業する。",
+        "ca": "Per formar joves pilots i personal tècnic a escala global, Honda Racing Corporation (HRC) segella una aliança amb MSi Racing Team a partir de 2027.",
+        "en": "To develop young riders and racing personnel globally, Honda Racing Corporation (HRC) signs a partnership with Moto2/Moto3 squad MSi Racing Team starting in 2027."
       },
       "editorialCommentary": {
-        "ja": "HRC公式による一次発表。欧州の名門育成チームMSiとの電撃的なタッグ結成はパドックに大きな衝撃を与えました。",
-        "ca": "El comunicat oficial d'HRC a la xarxa X certifica aquest acord transcendental amb MSi per revolucionar la base del Mundial.",
-        "en": "Official communication from HRC confirming the historic alliance with MSi Racing to streamline Grand Prix talent development."
+        "ja": "国内専門誌WEBミスター・バイクによる2枚組の写真付き速報。HRCの若手育成戦略と欧州名門MSiのタッグ結成がひと目でわかる。",
+        "ca": "Cobertura amb dues fotografies de WEB Mr. Bike sobre l'acord estratègic entre HRC i MSi Racing.",
+        "en": "Two-photo report from WEB Mr. Bike detailing the strategic 2027 talent-development tie-up between HRC and MSi Racing."
       }
     },
     {
@@ -51,23 +58,6 @@
         "ja": "Honda Racing公式ポータルでの詳細リリース。Moto4からMoto2まで網羅する包括的な育成カリキュラムの概要が明記されています。",
         "ca": "Detall oficial publicat a la web corporativa d'HRC, desglossant la piràmide de promoció des de Moto4 fins a Moto2.",
         "en": "Full official release detailing the comprehensive pathway structured between HRC and MSi across lightweight and intermediate tiers."
-      }
-    },
-    {
-      "platform": "X",
-      "citationType": "official_channel",
-      "accountName": "MotoGP Official",
-      "handle": "@MotoGP",
-      "url": "https://x.com/MotoGP",
-      "quotedPostText": {
-        "ja": "FIMロードレース世界選手権パドックにおいて、次世代タレントの育成を見据えた新たなファクトリー・チーム提携が動き出します。",
-        "ca": "Noves aliances estratègiques al paddock del Campionat del Món per forjar el futur de la graella de MotoGP.",
-        "en": "Strategic collaboration in the Grand Prix paddock to foster the next generation of World Championship competitors."
-      },
-      "editorialCommentary": {
-        "ja": "MotoGP公式チャンネルも本提携を大きく注視。2027年新技術規則への移行期における象徴的な動きと位置づけられています。",
-        "ca": "MotoGP destaca la transcendència d'aquest acord de cara al nou reglament tècnic que entrarà en vigor el 2027.",
-        "en": "MotoGP official channels highlighted the strategic significance of this project ahead of the 2027 regulatory reset."
       }
     }
   ],

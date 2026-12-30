@@ -927,20 +927,11 @@ def _ground_and_sanitize_sns_citations(
                     has_verified_photo_x = True
                     cleaned_cites.append(cite)
                 else:
-                    # Never leave an unverified/fabricated /status/<id> URL
-                    off_info = official_x_by_handle.get(handle_clean)
-                    if off_info and off_info.get("url"):
-                        cite["citationType"] = "official_channel"
-                        cite["url"] = off_info["url"]
-                        cite["handle"] = off_info["handle"]
-                        cite.pop("postUrl", None)
-                        cite.pop("mediaUrls", None)
-                        cleaned_cites.append(cite)
+                    # Never downgrade unverified/fabricated X citations to profile-only links
+                    continue
             else:
-                if chan_url and is_allowed_domain(chan_url):
-                    cite.pop("postUrl", None)
-                    cite.pop("mediaUrls", None)
-                    cleaned_cites.append(cite)
+                # Never emit profile-only X citations without a verified /status/<id> photo post
+                continue
         else:
             # Non-X citations: strip fabricated deep-link IDs not grounded in research/sources
             deep_id_match = (
@@ -972,64 +963,30 @@ def _ground_and_sanitize_sns_citations(
             for sn in src.get("sns") or []:
                 plat = str(sn.get("platform") or "")
                 chan_u = str(sn.get("url") or "")
-                handle_raw = str(sn.get("handle") or "")
-                h_clean = handle_raw.lstrip("@").lower()
-                if not chan_u or not is_allowed_domain(chan_u):
-                    continue
-                if plat == "X" and h_clean not in rej_h:
+                if plat == "OfficialWeb" and chan_u and is_allowed_domain(chan_u):
                     cleaned_cites.append(
                         {
-                            "platform": "X",
-                            "citationType": "official_channel",
+                            "platform": "OfficialWeb",
+                            "citationType": "official_web",
                             "accountName": src_name,
-                            "handle": f"@{handle_raw.lstrip('@')}" if handle_raw else src_name,
+                            "handle": str(sn.get("handle") or src_name),
                             "url": chan_u,
                             "verifiedAt": today_str,
                             "quotedPostText": {
-                                "ja": f"{src_name} 公式Xアカウント（最新発表・関連ポスト参照）",
-                                "ca": f"Compte oficial de X de {src_name}.",
-                                "en": f"Official X channel for {src_name}.",
+                                "ja": f"{src_name} 公式Web情報",
+                                "ca": f"Web oficial de {src_name}.",
+                                "en": f"Official website for {src_name}.",
                             },
                             "editorialCommentary": {
-                                "ja": f"関連チャンピオンシップ／公式アカウント（{src_name}）の一次情報窓口。",
-                                "ca": f"Canal oficial de comunicació de {src_name}.",
-                                "en": f"Official social channel for {src_name}.",
+                                "ja": f"{src_name} 公式サイトの一次発表窓口。",
+                                "ca": f"Font oficial principal de {src_name}.",
+                                "en": f"Primary official web channel for {src_name}.",
                             },
                         }
                     )
                     break
             if len(cleaned_cites) >= 2:
                 break
-        if len(cleaned_cites) < 2:
-            for src in relevant_sources:
-                src_name = str((src.get("name") or {}).get("ja") or src.get("id") or "Official Source")
-                for sn in src.get("sns") or []:
-                    plat = str(sn.get("platform") or "")
-                    chan_u = str(sn.get("url") or "")
-                    if plat == "OfficialWeb" and chan_u and is_allowed_domain(chan_u):
-                        cleaned_cites.append(
-                            {
-                                "platform": "OfficialWeb",
-                                "citationType": "official_web",
-                                "accountName": src_name,
-                                "handle": str(sn.get("handle") or src_name),
-                                "url": chan_u,
-                                "verifiedAt": today_str,
-                                "quotedPostText": {
-                                    "ja": f"{src_name} 公式Web情報",
-                                    "ca": f"Web oficial de {src_name}.",
-                                    "en": f"Official website for {src_name}.",
-                                },
-                                "editorialCommentary": {
-                                    "ja": f"{src_name} 公式サイトの一次発表窓口。",
-                                    "ca": f"Font oficial principal de {src_name}.",
-                                    "en": f"Primary official web channel for {src_name}.",
-                                },
-                            }
-                        )
-                        break
-                if len(cleaned_cites) >= 2:
-                    break
 
     draft_json["snsCitations"] = cleaned_cites
     return cleaned_cites
@@ -1116,10 +1073,13 @@ def author_and_audit_article(
             "HSR九州 バイク",
             "サーキット バイク 走行",
         ]
+        broader_web_queries = [
+            f"site:x.com/{h.lstrip('@')}/status" for h in x_handles[:4] if h.strip()
+        ] + broader_queries[:4]
         verified_x_posts = x_photo_finder.find_verified_photo_tweets(
             queries=broader_queries[:6],
             relevance_keywords=relevance_keywords or None,
-            web_queries=broader_queries[:4],
+            web_queries=broader_web_queries[:6],
             handles=x_handles[:8],
             target_date=today_str,
             count=6,
@@ -2911,6 +2871,7 @@ OFFICIAL_ALLOWED_DOMAINS = [
     "barnisparkracingteam.it",
     "marcmarquez93.com",
     # Official Platforms & Social Media
+    "honda.cat",
     "x.com",
     "twitter.com",
     "twimg.com",
@@ -3067,7 +3028,9 @@ def validate_article_record(
                         errors.append(f"[{fname}] snsCitation #{idx} contains known 404/fabricated status ID `{bad_id}`")
 
             if cite.get("platform") == "X":
-                has_status = bool(re.search(r"^https?://(?:www\.)?(?:x\.com|twitter\.com)/[^/]+/status/\d+", str(cite.get("postUrl", ""))))
+                post_url_str = str(cite.get("postUrl") or "")
+                has_status = bool(re.search(r"^https?://(?:www\.)?(?:x\.com|twitter\.com)/[^/]+/status/\d+", post_url_str))
+                citation_type = cite.get("citationType")
                 media_urls = cite.get("mediaUrls") or []
                 valid_media = [
                     m for m in media_urls
@@ -3075,19 +3038,25 @@ def validate_article_record(
                 ]
                 if media_urls and len(valid_media) != len(media_urls):
                     errors.append(f"[{fname}] snsCitation #{idx} has invalid or disallowed domain in `mediaUrls`")
-                if has_status and len(valid_media) >= 1:
+                if citation_type != "direct_post":
+                    errors.append(
+                        f"[{fname}] snsCitation #{idx} (X) must have `citationType: 'direct_post'`, got `{citation_type}`"
+                    )
+                if not has_status:
+                    errors.append(
+                        f"[{fname}] snsCitation #{idx} (X) is missing a specific `/status/<id>` postUrl (`{post_url_str}`)"
+                    )
+                if len(valid_media) < 1:
+                    errors.append(
+                        f"[{fname}] snsCitation #{idx} (X) must include >= 1 `pbs.twimg.com/` photo URL in `mediaUrls`"
+                    )
+                if citation_type == "direct_post" and has_status and len(valid_media) >= 1:
                     has_verified_photo_x = True
 
         if not has_verified_photo_x:
-            is_breaking_with_official = (
-                doc.get("articleType") == "breaking"
-                and len(sns_cites) >= 1
-                and valid_official_source_count >= 1
+            errors.append(
+                f"[{fname}] Missing verified photo-attached X post (`platform: 'X'`, `citationType: 'direct_post'`, `/status/<id>` postUrl, and >=1 `pbs.twimg.com/` URL in `mediaUrls`)"
             )
-            if not is_breaking_with_official:
-                errors.append(
-                    f"[{fname}] Missing verified photo-attached X post (`platform: 'X'` with `/status/<id>` postUrl and >=1 `pbs.twimg.com/` URL in `mediaUrls`)"
-                )
 
     # 5. Hero Image Physical Existence
     hero_img = doc.get("heroImage", "")

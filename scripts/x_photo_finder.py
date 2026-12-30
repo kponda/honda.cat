@@ -587,10 +587,24 @@ def search_photo_tweets(
 
     if handles:
         for h in handles:
-            for cand in fetch_syndication_timeline(h):
-                tid = cand["id"]
-                if tid not in by_id:
-                    by_id[tid] = cand
+            clean_h = h.lstrip("@").strip()
+            if not clean_h:
+                continue
+            tl_items = fetch_syndication_timeline(clean_h)
+            if tl_items:
+                for cand in tl_items:
+                    tid = cand["id"]
+                    if tid not in by_id:
+                        by_id[tid] = cand
+            else:
+                for cand in _search_yahoo_web(f"site:x.com/{clean_h}/status", max_entries=8):
+                    tid = cand["id"]
+                    if tid not in by_id:
+                        by_id[tid] = cand
+                for cand in _search_yahoo_realtime(f"from:{clean_h}", max_entries=10):
+                    tid = cand["id"]
+                    if tid not in by_id:
+                        by_id[tid] = cand
 
     candidates = list(by_id.values())
     for c in candidates:
@@ -604,8 +618,264 @@ def search_photo_tweets(
     return candidates[:max_candidates]
 
 
+def _normalize_pbs_photo_url(raw_url: str) -> str | None:
+    if not raw_url or not isinstance(raw_url, str):
+        return None
+    u = raw_url.strip()
+    if not u.startswith("https://pbs.twimg.com/"):
+        return None
+    if "?" in u:
+        base, qs = u.split("?", 1)
+        params = urllib.parse.parse_qs(qs)
+        if params.get("name") == ["orig"]:
+            return base
+    return u
+
+
+def _check_official_oembed(screen_name: str, sid: str) -> bool:
+    """Confirm the tweet is publicly embeddable via X's official oEmbed endpoint."""
+    tweet_url = f"https://twitter.com/{screen_name}/status/{sid}"
+    url = f"https://publish.twitter.com/oembed?url={urllib.parse.quote(tweet_url, safe='')}&omit_script=true"
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    for attempt in range(2):
+        try:
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                return resp.status == 200
+        except urllib.error.HTTPError as e:
+            if e.code in (403, 404, 410):
+                return False
+            if e.code == 429 or e.code >= 500:
+                if attempt == 0:
+                    time.sleep(1.0)
+                    continue
+            return False
+        except Exception:
+            if attempt == 0:
+                time.sleep(1.0)
+                continue
+            return False
+    return False
+
+
+def _fetch_fxtwitter(sid: str) -> tuple[dict[str, Any] | None, str | None]:
+    """Fetch tweet metadata via fxtwitter. Returns (payload, invalid_reason_if_definitive)."""
+    url = f"https://api.fxtwitter.com/i/status/{sid}"
+    req = urllib.request.Request(url, headers={"User-Agent": "honda.cat-verifier/1.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            if resp.status != 200:
+                return None, None
+            data = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        if e.code in (404, 410):
+            return None, f"fxtwitter_http_{e.code}"
+        return None, None
+    except Exception:
+        return None, None
+
+    if not isinstance(data, dict) or data.get("code") != 200:
+        return None, None
+    tweet = data.get("tweet")
+    if not isinstance(tweet, dict):
+        return None, None
+    if tweet.get("possibly_sensitive"):
+        return None, "possibly_sensitive"
+
+    author = tweet.get("author") or {}
+    screen_name = str(author.get("screen_name") or "").strip()
+    account_name = str(author.get("name") or screen_name).strip()
+    raw_text = str(tweet.get("text") or "").strip()
+    cleaned_text = _clean_tweet_text(raw_text)
+    if not screen_name or not cleaned_text:
+        return None, "missing_author_or_text"
+    if _is_noise_post(cleaned_text, screen_name, account_name):
+        return None, "noise_post"
+
+    media = tweet.get("media") or {}
+    media_urls: list[str] = []
+    for item in (media.get("photos") or media.get("all") or []):
+        if not isinstance(item, dict) or item.get("type") != "photo":
+            continue
+        norm_u = _normalize_pbs_photo_url(item.get("url") or "")
+        if norm_u and norm_u not in media_urls:
+            media_urls.append(norm_u)
+
+    if not media_urls:
+        return None, "no_photo"
+
+    pub_date = dt.date.today().isoformat()
+    ts = tweet.get("created_timestamp")
+    if isinstance(ts, (int, float)):
+        try:
+            pub_date = dt.datetime.fromtimestamp(ts, tz=dt.timezone.utc).date().isoformat()
+        except Exception:
+            pass
+    elif tweet.get("created_at"):
+        try:
+            pub_date = dt.datetime.strptime(
+                str(tweet["created_at"]), "%a %b %d %H:%M:%S %z %Y"
+            ).date().isoformat()
+        except Exception:
+            pass
+
+    status_id = str(tweet.get("id") or sid)
+    return {
+        "statusId": status_id,
+        "screenName": screen_name,
+        "accountName": account_name,
+        "url": f"https://x.com/{screen_name}",
+        "postUrl": f"https://x.com/{screen_name}/status/{status_id}",
+        "publishedDate": pub_date,
+        "rawText": cleaned_text,
+        "mediaUrls": media_urls[:4],
+        "likesCount": int(tweet.get("likes") or 0),
+        "rtCount": int(tweet.get("retweets") or 0),
+    }, None
+
+
+def _fetch_vxtwitter(sid: str) -> tuple[dict[str, Any] | None, str | None]:
+    """Fetch tweet metadata via vxtwitter. Returns (payload, invalid_reason_if_definitive)."""
+    url = f"https://api.vxtwitter.com/i/status/{sid}"
+    req = urllib.request.Request(url, headers={"User-Agent": "honda.cat-verifier/1.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            if resp.status != 200:
+                return None, None
+            data = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        if e.code in (404, 410):
+            return None, f"vxtwitter_http_{e.code}"
+        return None, None
+    except Exception:
+        return None, None
+
+    if not isinstance(data, dict):
+        return None, None
+    if data.get("possibly_sensitive"):
+        return None, "possibly_sensitive"
+
+    screen_name = str(data.get("user_screen_name") or "").strip()
+    account_name = str(data.get("user_name") or screen_name).strip()
+    raw_text = str(data.get("text") or "").strip()
+    cleaned_text = _clean_tweet_text(raw_text)
+    if not screen_name or not cleaned_text:
+        return None, "missing_author_or_text"
+    if _is_noise_post(cleaned_text, screen_name, account_name):
+        return None, "noise_post"
+
+    media_urls: list[str] = []
+    for item in data.get("media_extended") or []:
+        if not isinstance(item, dict) or item.get("type") != "image":
+            continue
+        norm_u = _normalize_pbs_photo_url(item.get("url") or item.get("thumbnail_url") or "")
+        if norm_u and norm_u not in media_urls:
+            media_urls.append(norm_u)
+
+    if not media_urls:
+        return None, "no_photo"
+
+    pub_date = dt.date.today().isoformat()
+    ts = data.get("date_epoch")
+    if isinstance(ts, (int, float)):
+        try:
+            pub_date = dt.datetime.fromtimestamp(ts, tz=dt.timezone.utc).date().isoformat()
+        except Exception:
+            pass
+
+    status_id = str(data.get("tweetID") or data.get("conversationID") or sid)
+    # vxtwitter may return conversationID; prefer the requested sid if it differs
+    if not data.get("tweetID"):
+        status_id = sid
+    return {
+        "statusId": status_id,
+        "screenName": screen_name,
+        "accountName": account_name,
+        "url": f"https://x.com/{screen_name}",
+        "postUrl": f"https://x.com/{screen_name}/status/{status_id}",
+        "publishedDate": pub_date,
+        "rawText": cleaned_text,
+        "mediaUrls": media_urls[:4],
+        "likesCount": int(data.get("likes") or 0),
+        "rtCount": int(data.get("retweets") or 0),
+    }, None
+
+
+def _fetch_syndication_legacy(sid: str) -> tuple[dict[str, Any] | None, str | None]:
+    """Legacy fallback via cdn.syndication.twimg.com/tweet-result."""
+    url = f"https://cdn.syndication.twimg.com/tweet-result?id={sid}&lang=ja&token=x"
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+
+    sdata: dict[str, Any] | None = None
+    for attempt in range(2):
+        try:
+            time.sleep(0.35 * (attempt + 1))
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                if resp.status != 200:
+                    continue
+                sdata = json.loads(resp.read().decode("utf-8"))
+                break
+        except urllib.error.HTTPError as e:
+            if e.code in (404, 410):
+                return None, f"syndication_http_{e.code}"
+            if e.code == 429 and attempt == 0:
+                time.sleep(1.5)
+                continue
+            return None, None
+        except Exception:
+            if attempt == 1:
+                return None, None
+
+    if not sdata or not isinstance(sdata, dict):
+        return None, None
+
+    user = sdata.get("user")
+    raw_text = sdata.get("text")
+    if not isinstance(user, dict) or not raw_text:
+        return None, "syndication_empty"
+
+    screen_name = str(user.get("screen_name") or "").strip()
+    account_name = str(user.get("name") or screen_name).strip()
+    cleaned_text = _clean_tweet_text(raw_text)
+    if not screen_name or _is_noise_post(cleaned_text, screen_name, account_name):
+        return None, "noise_post"
+
+    media_urls: list[str] = []
+    for p in sdata.get("photos", []) or []:
+        u = _normalize_pbs_photo_url(p.get("url") if isinstance(p, dict) else "")
+        if u and u not in media_urls:
+            media_urls.append(u)
+
+    if not media_urls:
+        for m in sdata.get("mediaDetails", []) or []:
+            if not isinstance(m, dict):
+                continue
+            if m.get("type") == "photo":
+                u = _normalize_pbs_photo_url(m.get("media_url_https") or m.get("media_url") or "")
+                if u and u not in media_urls:
+                    media_urls.append(u)
+
+    if not media_urls:
+        return None, "no_photo"
+
+    created_raw = str(sdata.get("created_at") or "")
+    pub_date = created_raw[:10] if re.match(r"^\d{4}-\d{2}-\d{2}", created_raw) else dt.date.today().isoformat()
+    status_id = str(sdata.get("id_str") or sid)
+    return {
+        "statusId": status_id,
+        "screenName": screen_name,
+        "accountName": account_name,
+        "url": f"https://x.com/{screen_name}",
+        "postUrl": f"https://x.com/{screen_name}/status/{status_id}",
+        "publishedDate": pub_date,
+        "rawText": cleaned_text,
+        "mediaUrls": media_urls[:4],
+        "likesCount": int(sdata.get("favorite_count") or 0),
+        "rtCount": int(sdata.get("conversation_count") or 0),
+    }, None
+
+
 def verify_tweet_with_syndication(status_id: str) -> dict[str, Any] | None:
-    """Deterministically verify a tweet exists and contains >= 1 pbs.twimg.com photo URL."""
+    """Deterministically verify a tweet exists, is publicly embeddable via oEmbed, and has >= 1 pbs.twimg.com photo."""
     sid = str(status_id or "").strip()
     if not sid.isdigit():
         return None
@@ -614,94 +884,42 @@ def verify_tweet_with_syndication(status_id: str) -> dict[str, Any] | None:
     if sid in cache:
         cached = cache[sid]
         if isinstance(cached, dict):
-            if _is_noise_post(
-                str(cached.get("rawText") or ""),
-                str(cached.get("screenName") or ""),
-                str(cached.get("accountName") or ""),
-            ):
+            if cached.get("_status") == "invalid":
                 return None
-            return cached
-        return None
+            if cached.get("screenName") and cached.get("mediaUrls"):
+                if _is_noise_post(
+                    str(cached.get("rawText") or ""),
+                    str(cached.get("screenName") or ""),
+                    str(cached.get("accountName") or ""),
+                ):
+                    return None
+                return cached
+        # Ignore legacy bare False entries so previously 403'd tweets get re-checked
 
-    url = f"https://cdn.syndication.twimg.com/tweet-result?id={sid}&lang=ja&token=x"
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    verified_obj: dict[str, Any] | None = None
+    definitive_reason: str | None = None
 
-    sdata: dict[str, Any] | None = None
-    for attempt in range(3):
-        try:
-            time.sleep(0.35 * (attempt + 1))
-            with urllib.request.urlopen(req, timeout=12) as resp:
-                if resp.status != 200:
-                    continue
-                sdata = json.loads(resp.read().decode("utf-8"))
+    for fetcher in (_fetch_fxtwitter, _fetch_vxtwitter, _fetch_syndication_legacy):
+        res, reason = fetcher(sid)
+        if res is not None:
+            verified_obj = res
+            break
+        if reason is not None:
+            definitive_reason = reason
+            # Only short-circuit immediately on definitive content rejections
+            if reason in ("possibly_sensitive", "noise_post", "no_photo"):
                 break
-        except urllib.error.HTTPError as e:
-            if e.code in (404, 410):
-                cache[sid] = False
-                _save_json_cache(CACHE_PATH, cache)
-                return None
-            if e.code == 429:
-                time.sleep(2.0 * (attempt + 1))
-                continue
-            return None
-        except Exception:
-            if attempt == 2:
-                return None
 
-    if not sdata or not isinstance(sdata, dict):
+    if not verified_obj:
+        if definitive_reason:
+            cache[sid] = {"_status": "invalid", "reason": definitive_reason}
+            _save_json_cache(CACHE_PATH, cache)
         return None
 
-    user = sdata.get("user")
-    raw_text = sdata.get("text")
-    if not isinstance(user, dict) or not raw_text:
-        cache[sid] = False
+    if not _check_official_oembed(verified_obj["screenName"], verified_obj["statusId"]):
+        cache[sid] = {"_status": "invalid", "reason": "oembed_unavailable"}
         _save_json_cache(CACHE_PATH, cache)
         return None
-
-    screen_name = str(user.get("screen_name") or "").strip()
-    account_name = str(user.get("name") or screen_name).strip()
-    cleaned_text = _clean_tweet_text(raw_text)
-    if not screen_name or _is_noise_post(cleaned_text, screen_name, account_name):
-        cache[sid] = False
-        _save_json_cache(CACHE_PATH, cache)
-        return None
-
-    media_urls: list[str] = []
-    for p in sdata.get("photos", []) or []:
-        u = p.get("url") if isinstance(p, dict) else None
-        if u and u.startswith("https://pbs.twimg.com/") and u not in media_urls:
-            media_urls.append(u)
-
-    if not media_urls:
-        for m in sdata.get("mediaDetails", []) or []:
-            if not isinstance(m, dict):
-                continue
-            if m.get("type") == "photo":
-                u = m.get("media_url_https") or m.get("media_url")
-                if u and u.startswith("https://pbs.twimg.com/") and u not in media_urls:
-                    media_urls.append(u)
-
-    # Strictly require >= 1 real photo attachment
-    if not media_urls:
-        cache[sid] = False
-        _save_json_cache(CACHE_PATH, cache)
-        return None
-
-    created_raw = str(sdata.get("created_at") or "")
-    pub_date = created_raw[:10] if re.match(r"^\d{4}-\d{2}-\d{2}", created_raw) else dt.date.today().isoformat()
-
-    verified_obj = {
-        "statusId": str(sdata.get("id_str") or sid),
-        "screenName": screen_name,
-        "accountName": account_name,
-        "url": f"https://x.com/{screen_name}",
-        "postUrl": f"https://x.com/{screen_name}/status/{sdata.get('id_str') or sid}",
-        "publishedDate": pub_date,
-        "rawText": cleaned_text,
-        "mediaUrls": media_urls[:4],
-        "likesCount": int(sdata.get("favorite_count") or 0),
-        "rtCount": int(sdata.get("conversation_count") or 0),
-    }
 
     cache[sid] = verified_obj
     _save_json_cache(CACHE_PATH, cache)
@@ -766,6 +984,22 @@ def find_verified_photo_tweets(
 
 if __name__ == "__main__":
     import sys
+
+    if "--self-test" in sys.argv:
+        sample_id = "2133586592086585401"
+        result = verify_tweet_with_syndication(sample_id)
+        if (
+            not result
+            or not result.get("screenName")
+            or not any(
+                isinstance(u, str) and u.startswith("https://pbs.twimg.com/")
+                for u in (result.get("mediaUrls") or [])
+            )
+        ):
+            print(f"SELF-TEST FAILED for {sample_id}", file=sys.stderr)
+            sys.exit(1)
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        sys.exit(0)
 
     test_q = sys.argv[1:] or ["全日本ロードレース JSB1000"]
     found = find_verified_photo_tweets(test_q, web_queries=test_q, count=3)

@@ -21,21 +21,48 @@
   "snsCitations": [
     {
       "platform": "X",
-      "citationType": "official_channel",
-      "accountName": "MFJ全日本ロードレース選手権公式",
-      "handle": "@MFJ_JRR",
-      "url": "https://x.com/MFJ_JRR",
+      "citationType": "direct_post",
+      "accountName": "THE MOTO",
+      "handle": "@themoto2nd",
+      "url": "https://x.com/themoto2nd",
+      "postUrl": "https://x.com/themoto2nd/status/2136413017772343603",
       "publishedDate": "2026-12-25",
-      "verifiedAt": "2026-12-25T18:00:00+09:00",
+      "mediaUrls": [
+        "https://pbs.twimg.com/media/HaYQUbJWsAAicIN.jpg"
+      ],
+      "verifiedAt": "2026-12-30",
       "quotedPostText": {
-        "ja": "【ロードレース】2027 MFJ国内競技規則 ロードレースの主な改定内容およびJ-GP3クラス国内ライセンス所持者の参加（チャレンジクラス・特別参加枠）について公示いたしました。",
-        "ca": "【Velocitat】S'ha publicat oficialment la revisió del Reglament Nacional MFJ 2027 per a curses de velocitat i l'accés a J-GP3 per a llicències nacionals.",
-        "en": "【Road Racing】Official announcement published regarding the 2027 MFJ Domestic Competition Regulations overhaul and J-GP3 entry frameworks for domestic license holders."
+        "ja": "MFJロードレースのライセンス、2027年からジュニアは国内に統合。区分は国際・国内・フレッシュマン・MotoMiniの4つになり、J-GP3とJP-SPORTは12歳から参戦可能に。",
+        "ca": "Llicències MFJ de velocitat: a partir de 2027 la categoria júnior s'integra en la nacional. Quatre nivells (Internacional, Nacional, Freshman i MotoMini) i edat mínima de 12 anys per a J-GP3 i JP-SPORT.",
+        "en": "MFJ road racing licenses from 2027 merge Junior into National, creating four tiers (International, National, Freshman, MotoMini) with a minimum age of 12 for J-GP3 and JP-SPORT."
       },
       "editorialCommentary": {
-        "ja": "MFJ公式アカウントによる2027年度規則改定とJ-GP3国内ライセンス門戸開放の即時アナウンス。若手育成の現場にとって極めて重要な速報となった。",
-        "ca": "Comunicat oficial de la MFJ sobre la reforma reglamentària de 2027 i l'accés a J-GP3 per a llicències nacionals, clau per a la pedrera.",
-        "en": "Official MFJ post confirming the 2027 domestic regulation updates and youth ladder access in the J-GP3 Challenge class."
+        "ja": "2027年MFJ競技規則改定の要点を整理した写真付きポスト。ジュニア区分の国内統合とMotoMini新設で若手育成のステップが大きく変わる。",
+        "ca": "Resum visual de la reforma reglamentària MFJ 2027, clau per entendre la nova via d'accés dels pilots joves.",
+        "en": "Photo summary breaking down the 2027 MFJ license consolidation, MotoMini tier, and updated minimum class ages."
+      }
+    },
+    {
+      "platform": "X",
+      "citationType": "direct_post",
+      "accountName": "JRR 全日本ロードレース オフィシャル",
+      "handle": "@MFJ_JRR",
+      "url": "https://x.com/MFJ_JRR",
+      "postUrl": "https://x.com/MFJ_JRR/status/2133186763766345761",
+      "publishedDate": "2026-12-16",
+      "mediaUrls": [
+        "https://pbs.twimg.com/media/HZqQgjKasAAOqDH.jpg"
+      ],
+      "verifiedAt": "2026-12-30",
+      "quotedPostText": {
+        "ja": "📢2027年シーズン 指定ゼッケン発表。2027MFJ全日本ロードレース選手権シリーズの指定ゼッケンがMFJから発表されました（※2026年シーズンのランキングに基づくもの）。",
+        "ca": "Publicació dels dorsals assignats per a la temporada 2027 del Campionat MFJ All-Japan Road Race, basats en la classificació de 2026.",
+        "en": "Announcement of designated racing numbers for the 2027 MFJ All-Japan Road Race Championship series based on the 2026 standings."
+      },
+      "editorialCommentary": {
+        "ja": "MFJ全日本ロードレース公式による2027年指定ゼッケンの画像付き告知。新規定のゼッケン寸法ルールとともに来季開幕への準備が進む。",
+        "ca": "Comunicat oficial de JRR amb els dorsals de 2027, pas previ al nou reglament de mides de dorsal.",
+        "en": "Official JRR graphic post listing the 2027 assigned numbers ahead of the updated racing-number dimension rules."
       }
     },
     {

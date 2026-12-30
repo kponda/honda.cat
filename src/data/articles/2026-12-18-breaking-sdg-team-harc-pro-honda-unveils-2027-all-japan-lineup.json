@@ -23,53 +23,49 @@
   "snsCitations": [
     {
       "platform": "X",
-      "citationType": "official_channel",
-      "accountName": "有限会社ハルク・プロ",
-      "handle": "@HARC_PRO",
-      "url": "https://x.com/HARC_PRO",
+      "citationType": "direct_post",
+      "accountName": "SDG Motor Sports Official",
+      "handle": "@SdgMSOfficial",
+      "url": "https://x.com/SdgMSOfficial",
+      "postUrl": "https://x.com/SdgMSOfficial/status/2133487796866474478",
+      "publishedDate": "2026-12-17",
+      "mediaUrls": [
+        "https://pbs.twimg.com/media/HZur17pbsAAOiFL.jpg"
+      ],
+      "verifiedAt": "2026-12-30",
       "quotedPostText": {
-        "ja": "有限会社ハルク・プロの全日本ロードレース選手権・鈴鹿8耐・アジアロードレース選手権公式情報ハブ。",
-        "ca": "Compte oficial de HARC-PRO per a l'All-Japan Road Race Championship, les 8 Hores de Suzuka i l'ARRC.",
-        "en": "Official communication channel of HARC-PRO for the All-Japan Road Race Championship, Suzuka 8 Hours, and ARRC."
+        "ja": "📍SDG×ハルクプロ2027年参戦体制📍 全日本ロード：JSB1000 國井勇輝、ST1000 小田喜阿門、ST600 井吉亜衣稀＆池上聖竜。アジアロード：ASB1000 阿部恵斗、AP250 アルフォンシ・ダキイガン。",
+        "ca": "Alineació SDG × HARC-PRO 2027: JSB1000 Yuki Kunii, ST1000 Amon Odaki, ST600 Aiki Iyoshi i Seiryu Ikegami; ARRC amb Keito Abe i Alfonsi Daquigan.",
+        "en": "SDG × HARC-PRO 2027 lineup: All-Japan JSB1000 Yuki Kunii, ST1000 Amon Odaki, ST600 Aiki Iyoshi & Seiryu Ikegami; ARRC ASB1000 Keito Abe & AP250 Alfonsi Daquigan."
       },
       "editorialCommentary": {
-        "ja": "名門ハルクプロの公式SNS。茂原ツインサーキットで電撃発表された2027年シーズンの陣容が正式に発信された。",
-        "ca": "Canal oficial de HARC-PRO, que valida l'anunci realitzat al Mobara Twin Circuit sobre la seva estructura esportiva per al 2027.",
-        "en": "Official social feed of HARC-PRO confirming the 2027 sporting roster revealed at Mobara Twin Circuit."
+        "ja": "SDGモータースポーツ公式による画像付きの2027年参戦体制発表。本田光太郎監督のコメントとともに若手主体の布陣が確定した。",
+        "ca": "Anunci oficial amb imatge de SDG Motor Sports confirmant l'estructura completa de 2027.",
+        "en": "Official SDG Motor Sports graphic post confirming the full 2027 All-Japan and ARRC roster."
       }
     },
     {
       "platform": "X",
-      "citationType": "official_channel",
-      "accountName": "SDG株式会社",
-      "handle": "@SDG_GDO",
-      "url": "https://x.com/SDG_GDO",
+      "citationType": "direct_post",
+      "accountName": "Yuki Kunii",
+      "handle": "@YukiKunii921man",
+      "url": "https://x.com/YukiKunii921man",
+      "postUrl": "https://x.com/YukiKunii921man/status/2133510580103533032",
+      "publishedDate": "2026-12-17",
+      "mediaUrls": [
+        "https://pbs.twimg.com/media/HZvAi8paYAA-b2y.jpg",
+        "https://pbs.twimg.com/media/HZvAi8qbUAAs_N1.jpg"
+      ],
+      "verifiedAt": "2026-12-30",
       "quotedPostText": {
-        "ja": "チームメインパートナーであり『カシケン走行会』を主催するSDG株式会社の公式アカウント。",
-        "ca": "Compte oficial de SDG Co., Ltd., patrocinador principal de l'equip i organitzador del 'Kashiken Soukoukai'.",
-        "en": "Official corporate handle of team title sponsor SDG Co., Ltd., organizer of the 'Kashiken Track Day'."
+        "ja": "2027年も SDG Team HARC-PRO Honda. よりJSB1000クラスに継続参戦します！2年目のシーズンはより成長したところを見せれるように頑張ります。",
+        "ca": "El 2027 continuaré a JSB1000 amb SDG Team HARC-PRO Honda! Lluitaré per mostrar una gran evolució en la meva segona temporada.",
+        "en": "I'll continue racing in JSB1000 with SDG Team HARC-PRO Honda in 2027! Aiming to show even more growth in my second season."
       },
       "editorialCommentary": {
-        "ja": "柏木健作CEOが主宰する走行会会場にて新体制が発表され、若手育成プロジェクトの全貌が明らかにされた。",
-        "ca": "L'esdeveniment organitzat pel CEO Kensaku Kashiwagi va ser l'escenari escollit per destapar els plans de futur de l'equip.",
-        "en": "Hosted by CEO Kensaku Kashiwagi, the track day served as the venue to present the team's expanded young-rider program."
-      }
-    },
-    {
-      "platform": "X",
-      "citationType": "official_channel",
-      "accountName": "全日本ロードレース選手権 公式",
-      "handle": "@MFJ_JRR",
-      "url": "https://x.com/MFJ_JRR",
-      "quotedPostText": {
-        "ja": "MFJ全日本ロードレース選手権の公式情報アカウント。国内最高峰レースの最新動向を網羅。",
-        "ca": "Compte oficial del Campionat del Japó de Velocitat (JRR) organitzat per la federació MFJ.",
-        "en": "Official information handle of the MFJ All-Japan Road Race Championship covering Japan's premier racing series."
-      },
-      "editorialCommentary": {
-        "ja": "全日本パドックを揺るがすストーブリーグ最大のニュースであり、各クラスのタイトル争いの構図を決定づける。",
-        "ca": "Una de les notícies més rellevants del mercat d'hivern que defineix els aspirants als títols de JSB1000, ST1000 i ST600.",
-        "en": "One of the benchmark winter transfer announcements shaping the championship fights across JSB1000, ST1000, and ST600."
+        "ja": "國井勇輝選手本人による2枚組の写真付きポスト。2026年新人王から2年目のさらなる飛躍を誓う頼もしい宣言だ。",
+        "ca": "Dues fotografies del propi Yuki Kunii celebrant la seva renovació per a una segona temporada a JSB1000.",
+        "en": "Two photos directly from Yuki Kunii announcing his 2027 continuation in the premier JSB1000 class."
       }
     }
   ],

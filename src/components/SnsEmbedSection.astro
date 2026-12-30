@@ -35,9 +35,9 @@ const quotedLabel: Record<Lang, string> = {
 
 const viewActionLabels: Record<SnsCiteItem['platform'], Record<Lang, string>> = {
   X: {
-    ja: '𝕏 で元ポスト・写真を見る ↗',
-    ca: 'Veure publicació i fotos a 𝕏 ↗',
-    en: 'View Original Post & Photos on 𝕏 ↗'
+    ja: '元ポスト・写真を見る ↗',
+    ca: 'Veure publicació i fotos ↗',
+    en: 'View Original Post & Photos ↗'
   },
   YouTube: {
     ja: 'YouTube公式でフル映像を見る ↗',
@@ -85,6 +85,12 @@ function getXStatusUrl(url?: string): string | null {
   return `https://twitter.com/${m[1]}/status/${m[2]}`;
 }
 
+function getXTweetId(url?: string): string | null {
+  if (!url) return null;
+  const m = url.match(/^https?:\/\/(?:www\.)?(?:twitter\.com|x\.com)\/[^/]+\/status\/(\d+)/i);
+  return m ? m[1] : null;
+}
+
 function getInstagramEmbedUrl(url?: string): string | null {
   if (!url) return null;
   const postMatch = url.match(/instagram\.com\/(?:p|reel)\/([A-Za-z0-9_-]+)/i);
@@ -118,6 +124,7 @@ function getYouTubeEmbedUrl(url?: string): string | null {
         const badge = getPlatformBadge(item.platform);
         const rawTargetUrl = item.postUrl || item.url;
         const xStatusUrl = getXStatusUrl(item.postUrl) || getXStatusUrl(item.url);
+        const xTweetId = getXTweetId(item.postUrl) || getXTweetId(item.url);
         const igEmbedUrl = getInstagramEmbedUrl(item.postUrl) || getInstagramEmbedUrl(item.url);
         const ytEmbedUrl = getYouTubeEmbedUrl(item.postUrl) || getYouTubeEmbedUrl(item.url);
         const mediaUrls = (item.mediaUrls || []).slice(0, 4);
@@ -151,8 +158,8 @@ function getYouTubeEmbedUrl(url?: string): string | null {
             {hasRichMedia && (
               <div class="sns-embed-stage">
                 {xStatusUrl ? (
-                  <div class="sns-x-tweet-embed">
-                    <blockquote class="twitter-tweet" data-theme="dark" data-lang={lang} data-dnt="true" data-align="center">
+                  <div class="sns-x-tweet-embed" data-tweet-id={xTweetId || ''} data-tweet-lang={lang}>
+                    <blockquote class="twitter-tweet" data-lang={lang} data-dnt="true" data-align="center">
                       {mediaUrls.length > 0 && (
                         <div class="x-inline-photo-grid" data-count={mediaUrls.length}>
                           {mediaUrls.map((mediaUrl, imgIdx) => (
@@ -243,15 +250,44 @@ function getYouTubeEmbedUrl(url?: string): string | null {
   </section>
 )}
 
-{/* Twitter widgets.js and dynamic embed processor */}
+{/* Twitter widgets.js and dynamic embed processor with light/dark theme sync */}
 <script is:inline>
   (function() {
     if (window.__hondaCatTwitterInit) return;
     window.__hondaCatTwitterInit = true;
 
+    function getActiveTheme() {
+      return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+    }
+
+    function ensureTwitterQueue() {
+      window.twttr = window.twttr || {};
+      if (!Array.isArray(window.twttr._e)) {
+        window.twttr._e = [];
+      }
+      if (typeof window.twttr.ready !== 'function') {
+        window.twttr.ready = function(fn) {
+          window.twttr._e.push(fn);
+        };
+      }
+      return window.twttr;
+    }
+
+    function syncBlockquoteThemes(theme) {
+      document.querySelectorAll('blockquote.twitter-tweet').forEach(function(bq) {
+        bq.setAttribute('data-theme', theme);
+      });
+    }
+
+    let lastAppliedTheme = getActiveTheme();
+
     function loadTwitterWidgets() {
-      if (window.twttr && window.twttr.widgets) {
-        window.twttr.widgets.load();
+      const theme = getActiveTheme();
+      lastAppliedTheme = theme;
+      syncBlockquoteThemes(theme);
+      const twttr = ensureTwitterQueue();
+      if (twttr.widgets && typeof twttr.widgets.load === 'function') {
+        twttr.widgets.load();
       } else if (!document.getElementById('twitter-wjs')) {
         const script = document.createElement('script');
         script.id = 'twitter-wjs';
@@ -262,6 +298,54 @@ function getYouTubeEmbedUrl(url?: string): string | null {
       }
     }
 
+    function reRenderTweetsForTheme(theme) {
+      if (theme === lastAppliedTheme) return;
+      lastAppliedTheme = theme;
+      syncBlockquoteThemes(theme);
+
+      const containers = document.querySelectorAll('.sns-x-tweet-embed[data-tweet-id]');
+      if (!containers.length) return;
+
+      const twttr = ensureTwitterQueue();
+      twttr.ready(function(t) {
+        if (!t || !t.widgets || typeof t.widgets.createTweet !== 'function') return;
+        containers.forEach(function(container) {
+          const tweetId = container.getAttribute('data-tweet-id');
+          if (!tweetId) return;
+          const lang = container.getAttribute('data-tweet-lang') || 'ja';
+          const seq = Number(container.getAttribute('data-render-seq') || '0') + 1;
+          container.setAttribute('data-render-seq', String(seq));
+
+          const tempHost = document.createElement('div');
+          tempHost.style.position = 'absolute';
+          tempHost.style.visibility = 'hidden';
+          tempHost.style.pointerEvents = 'none';
+          tempHost.style.width = '100%';
+          tempHost.style.maxWidth = '550px';
+          tempHost.style.left = '-9999px';
+          document.body.appendChild(tempHost);
+
+          t.widgets.createTweet(tweetId, tempHost, {
+            theme: theme,
+            lang: lang,
+            dnt: true,
+            align: 'center'
+          }).then(function(el) {
+            if (Number(container.getAttribute('data-render-seq') || '0') !== seq) {
+              tempHost.remove();
+              return;
+            }
+            if (el) {
+              container.replaceChildren(el);
+            }
+            tempHost.remove();
+          }).catch(function() {
+            tempHost.remove();
+          });
+        });
+      });
+    }
+
     window.reloadHondaCatTwitterWidgets = loadTwitterWidgets;
 
     if (document.readyState === 'loading') {
@@ -270,22 +354,54 @@ function getYouTubeEmbedUrl(url?: string): string | null {
       loadTwitterWidgets();
     }
     document.addEventListener('astro:page-load', loadTwitterWidgets);
+    window.addEventListener('honda-cat:theme-change', function(ev) {
+      const nextTheme = ev && ev.detail && ev.detail.theme === 'light' ? 'light' : getActiveTheme();
+      reRenderTweetsForTheme(nextTheme);
+    });
+
+    if (typeof MutationObserver === 'function') {
+      const observer = new MutationObserver(function(mutations) {
+        for (let i = 0; i < mutations.length; i++) {
+          if (mutations[i].attributeName === 'data-theme') {
+            reRenderTweetsForTheme(getActiveTheme());
+            break;
+          }
+        }
+      });
+      observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    }
   })();
 </script>
 
 <style>
   .sns-citations-section {
+    container: sns-section / inline-size;
     margin-top: 2.8rem;
     background: var(--bg-card);
-    border: 1px solid rgba(29, 155, 240, 0.35);
+    border: 1px solid var(--border-subtle);
+    border-top: 3px solid rgba(29, 155, 240, 0.7);
     border-radius: 1rem;
-    padding: 1.6rem;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    padding: 1.5rem;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    --sns-surface-subtle: rgba(255, 255, 255, 0.04);
+    --sns-surface-hover: rgba(255, 255, 255, 0.08);
+    --sns-editorial-bg: rgba(255, 183, 3, 0.08);
+    --sns-editorial-border: rgba(255, 183, 3, 0.28);
+    --sns-quote-accent: #58a6ff;
+  }
+
+  :global([data-theme="light"]) .sns-citations-section {
+    box-shadow: 0 6px 22px rgba(15, 23, 42, 0.08);
+    --sns-surface-subtle: rgba(15, 23, 42, 0.035);
+    --sns-surface-hover: rgba(15, 23, 42, 0.06);
+    --sns-editorial-bg: rgba(180, 108, 0, 0.06);
+    --sns-editorial-border: rgba(180, 108, 0, 0.24);
+    --sns-quote-accent: #0969da;
   }
 
   .sns-section-header {
     margin-bottom: 1.35rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid var(--border-subtle);
     padding-bottom: 0.85rem;
   }
 
@@ -298,33 +414,44 @@ function getYouTubeEmbedUrl(url?: string): string | null {
 
   .sns-section-subtitle {
     font-size: 0.82rem;
-    color: var(--text-secondary, #8b949e);
+    color: var(--text-secondary);
     line-height: 1.5;
     margin: 0;
   }
 
   .sns-cards-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.4rem;
     align-items: stretch;
   }
 
+  @container sns-section (inline-size >= 940px) {
+    .sns-cards-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
   .sns-cite-card {
     background: var(--bg-secondary);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--border-subtle);
     border-radius: 0.95rem;
     padding: 1.25rem;
     display: flex;
     flex-direction: column;
     gap: 0.95rem;
-    transition: all 0.2s ease;
+    min-width: 0;
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
   }
 
   .sns-cite-card:hover {
     border-color: rgba(29, 155, 240, 0.45);
     transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  :global([data-theme="light"]) .sns-cite-card:hover {
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
   }
 
   .sns-card-top {
@@ -333,7 +460,7 @@ function getYouTubeEmbedUrl(url?: string): string | null {
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 0.75rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid var(--border-subtle);
     padding-bottom: 0.75rem;
   }
 
@@ -341,6 +468,7 @@ function getYouTubeEmbedUrl(url?: string): string | null {
     display: flex;
     align-items: center;
     gap: 0.75rem;
+    min-width: 0;
   }
 
   .sns-avatar-icon {
@@ -396,24 +524,35 @@ function getYouTubeEmbedUrl(url?: string): string | null {
   .sns-embed-stage {
     width: 100%;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
     border-radius: 0.75rem;
     margin: 0.2rem 0;
     background: transparent;
+    min-width: 0;
   }
 
   .sns-x-tweet-embed {
     width: 100%;
     max-width: 550px;
+    min-width: 0;
+    margin-inline: auto;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
     background: transparent;
+  }
+
+  :global(.sns-x-tweet-embed .twitter-tweet-rendered) {
+    width: 100% !important;
+    max-width: 550px !important;
+    margin: 0 auto !important;
   }
 
   .sns-x-tweet-embed blockquote.twitter-tweet {
     width: 100%;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: var(--sns-surface-subtle);
+    border: 1px solid var(--border-subtle);
     border-radius: 0.75rem;
     padding: 0.9rem 1rem;
     margin: 0.25rem 0;
@@ -450,7 +589,7 @@ function getYouTubeEmbedUrl(url?: string): string | null {
     overflow: hidden;
     border-radius: 0.45rem;
     background: var(--bg-secondary);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border-subtle);
   }
 
   .x-inline-photo {
@@ -476,7 +615,7 @@ function getYouTubeEmbedUrl(url?: string): string | null {
     background: #fff;
     border-radius: 0.75rem;
     overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    border: 1px solid var(--border-subtle);
   }
 
   .ig-embed-iframe {
@@ -492,19 +631,20 @@ function getYouTubeEmbedUrl(url?: string): string | null {
     border-radius: 0.75rem;
     overflow: hidden;
     background: #000;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
   }
 
   .yt-embed-iframe {
     width: 100%;
     height: 100%;
     border: 0;
+    display: block;
   }
 
   /* Quoted box */
   .sns-quoted-box {
-    background: rgba(255, 255, 255, 0.04);
-    border-left: 3px solid #58a6ff;
+    background: var(--sns-surface-subtle);
+    border-left: 3px solid var(--sns-quote-accent);
     border-radius: 0 0.5rem 0.5rem 0;
     padding: 0.75rem 1rem;
   }
@@ -527,8 +667,8 @@ function getYouTubeEmbedUrl(url?: string): string | null {
 
   /* Cat editorial box */
   .sns-editorial-box {
-    background: rgba(255, 183, 3, 0.07);
-    border: 1px solid rgba(255, 183, 3, 0.22);
+    background: var(--sns-editorial-bg);
+    border: 1px solid var(--sns-editorial-border);
     border-radius: 0.65rem;
     padding: 0.9rem 1.05rem;
     flex-grow: 1;
@@ -564,8 +704,8 @@ function getYouTubeEmbedUrl(url?: string): string | null {
     font-size: 0.85rem;
     font-weight: 700;
     color: var(--text-primary);
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid var(--btn-border, rgba(255, 255, 255, 0.15));
+    background: var(--sns-surface-subtle);
+    border: 1px solid var(--btn-border, var(--border-subtle));
     text-decoration: none;
     transition: all 0.2s ease;
   }
@@ -574,11 +714,21 @@ function getYouTubeEmbedUrl(url?: string): string | null {
     background: var(--btn-color, #1d9bf0);
     border-color: var(--btn-color, #1d9bf0);
     color: #fff;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
     transform: translateY(-1px);
   }
 
   .btn-icon {
     font-size: 1rem;
+  }
+
+  @media (max-width: 600px) {
+    .sns-citations-section {
+      padding: 1rem 0.75rem;
+    }
+
+    .sns-cite-card {
+      padding: 0.95rem 0.85rem;
+    }
   }
 </style>

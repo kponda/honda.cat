@@ -21,25 +21,55 @@
   "snsCitations": [
     {
       "platform": "X",
-      "citationType": "official_channel",
-      "accountName": "全日本ロードレースオフィシャル（MFJ_JRR）",
-      "handle": "@MFJ_JRR",
-      "url": "https://x.com/MFJ_JRR",
-      "publishedDate": "2026-12-19",
-      "verifiedAt": "2026-12-19",
+      "citationType": "direct_post",
+      "accountName": "ヤマハ レース",
+      "handle": "@yamaha_race",
+      "url": "https://x.com/yamaha_race",
+      "postUrl": "https://x.com/yamaha_race/status/2134579599095030160",
+      "publishedDate": "2026-12-20",
+      "mediaUrls": [
+        "https://pbs.twimg.com/media/HZ-M1INa8AAoIVO.jpg",
+        "https://pbs.twimg.com/media/HZ-M1H3bEAAp23I.jpg",
+        "https://pbs.twimg.com/media/HZ-M1IabIAAdm5x.jpg",
+        "https://pbs.twimg.com/media/HZ-M1IpacAAHpyg.jpg"
+      ],
+      "verifiedAt": "2026-12-30",
       "quotedPostText": {
-        "ja": "【MFJ MOTO AWARDS 2026】本日、東京ポートシティ竹芝にて国内二輪モータースポーツ年間表彰式を開催。全日本ロードレース選手権JSB1000新チャンピオンの水野涼選手、そして現役を退く中須賀克行選手へ特別功労杯が授与されました。",
-        "ca": "【MFJ MOTO AWARDS 2026】Avui se celebra a Tokyo Port City Takeshiba la gala anual de premis del motociclisme japonès. S'ha coronat Ryo Mizuno com a nou campió de JSB1000 i s'ha atorgat la Copa d'Honor a Katsuyuki Nakasuga en la seva retirada.",
-        "en": "【MFJ MOTO AWARDS 2026】The annual awards ceremony of Japanese motorcycle racing was held today at Tokyo Port City Takeshiba. JSB1000 new champion Ryo Mizuno was crowned, and retiring legend Katsuyuki Nakasuga received the Special Tribute Cup."
+        "ja": "MFJ MOTO AWARDS 2026。モーターサイクルスポーツ各種目のチャンピオンと成績優秀者を称える表彰式が開催。中須賀選手をはじめ多くのヤマハライダーが登壇しました。",
+        "ca": "Gala MFJ MOTO AWARDS 2026: reconeixement als campions i pilots destacats, amb la presència de Katsuyuki Nakasuga i els pilots de Yamaha.",
+        "en": "MFJ MOTO AWARDS 2026 celebrated champions across Japanese motorcycle sports, with Katsuyuki Nakasuga and fellow Yamaha factory riders on stage."
       },
       "editorialCommentary": {
-        "ja": "全日本ロードレース公式Xによる表彰式当日の速報発信。新旧王者が壇上で交わした崇高な敬意と決意が伝えられています。",
-        "ca": "Publicació oficial del compte de l'All-Japan Road Race a X, reflectint el solemne relleu generacional viscut a l'escenari de Takeshiba.",
-        "en": "Official All-Japan Road Race dispatch on X highlighting the moving handover between the newly crowned champion and the retiring icon."
+        "ja": "ヤマハ・レース公式が届けた4枚組の表彰式フォト。レーシングスーツとは違う正装姿の中須賀克行選手の表情が印象的だ。",
+        "ca": "Quatre fotografies oficials de Yamaha Racing des de la cerimònia amb el mític Nakasuga de protagonista.",
+        "en": "Four official Yamaha Racing photos capturing Nakasuga and teammates out of their leathers at the gala."
       }
     },
     {
-      "platform": "YouTube",
+      "platform": "X",
+      "citationType": "direct_post",
+      "accountName": "THE MOTO",
+      "handle": "@themoto2nd",
+      "url": "https://x.com/themoto2nd",
+      "postUrl": "https://x.com/themoto2nd/status/2134582206316061032",
+      "publishedDate": "2026-12-20",
+      "mediaUrls": [
+        "https://pbs.twimg.com/media/HZ-PNKjWwAAWNlq.jpg"
+      ],
+      "verifiedAt": "2026-12-30",
+      "quotedPostText": {
+        "ja": "MFJ MOTO AWARDS 2026が12月19日に東京ポートシティ竹芝で開催。JSB1000王者の水野涼、特別功労杯の中須賀克行、世界選手権参戦功労賞の小椋藍らが表彰された。",
+        "ca": "Els MFJ MOTO AWARDS 2026 a Tòquio van guardonar Ryo Mizuno (JSB1000), Katsuyuki Nakasuga (premi especial) i Ai Ogura entre altres figures.",
+        "en": "MFJ MOTO AWARDS 2026 honored JSB1000 champion Ryo Mizuno, special honoree Katsuyuki Nakasuga, and MotoGP winner Ai Ogura in Tokyo."
+      },
+      "editorialCommentary": {
+        "ja": "東京ポートシティ竹芝での表彰式の主要受賞者を一覧できる写真付きレポート。新旧王者の敬意あふれるやり取りが胸を打つ。",
+        "ca": "Crònica amb fotografia que resumeix els premis principals d'una nit emotiva per al motociclisme japonès.",
+        "en": "Photo summary of the evening's headline honorees and the heartfelt exchange between Mizuno and Nakasuga."
+      }
+    },
+    {
+      "platform": "OfficialWeb",
       "citationType": "official_channel",
       "accountName": "motoバトルLIVE",
       "handle": "@motobattlelive",

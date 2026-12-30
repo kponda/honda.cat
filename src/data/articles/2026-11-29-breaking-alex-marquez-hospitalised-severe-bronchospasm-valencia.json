@@ -85,25 +85,6 @@
         "ca": "Butlletí mèdic oficial emès per MotoGP.com confirmant la declaració de 'No Apte' (Unfit) pel Dr. Àngel Charte.",
         "en": "Official MotoGP.com medical bulletin confirming Alex Marquez declared unfit by Medical Director Dr. Angel Charte."
       }
-    },
-    {
-      "platform": "X",
-      "citationType": "official_channel",
-      "accountName": "Gresini Racing",
-      "handle": "@GresiniRacing",
-      "url": "https://x.com/GresiniRacing",
-      "publishedDate": "2026-11-29",
-      "verifiedAt": "2026-11-29T10:30:00Z",
-      "quotedPostText": {
-        "ja": "Official team communication hub for BK8 Gresini Racing MotoGP regarding Alex Marquez's medical condition and hospital transfer.",
-        "ca": "Canal oficial de comunicació de BK8 Gresini Racing MotoGP sobre l'estat mèdic i trasllat hospitalari d'Àlex Màrquez.",
-        "en": "Official team communication hub for BK8 Gresini Racing MotoGP regarding Alex Marquez's medical condition and hospital transfer."
-      },
-      "editorialCommentary": {
-        "ja": "BK8グレシーニ・レーシングの公式ハブ。アレックスが4シーズンを過ごした名門チームのラストレースでの無念を伝えている。",
-        "ca": "El compte oficial de l'equip BK8 Gresini Racing, informant del comiat precipitat del pilot català de l'estructura italiana.",
-        "en": "BK8 Gresini Racing official hub covering the sudden medical withdrawal from Alex's final race after four memorable years with the squad."
-      }
     }
   ],
   "factCheck": {

@@ -244,6 +244,7 @@ const ariaLabels = {
     root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
     syncTheme();
     try { localStorage.setItem('honda.cat.theme', root.dataset.theme); } catch {}
+    window.dispatchEvent(new CustomEvent('honda-cat:theme-change', { detail: { theme: root.dataset.theme } }));
   });
 
   (function () {

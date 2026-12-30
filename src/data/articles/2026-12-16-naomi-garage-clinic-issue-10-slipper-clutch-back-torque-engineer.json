@@ -45,42 +45,6 @@
       }
     },
     {
-      "platform": "X",
-      "citationType": "official_channel",
-      "accountName": "WorldSBK",
-      "handle": "@WorldSBK",
-      "url": "https://x.com/WorldSBK",
-      "publishedDate": "2026-10-18",
-      "quotedPostText": {
-        "ja": "WorldSBK公式テクニカルブリーフィング：スーパーバイク世界選手権におけるハードブレーキング時のバックトルク制御とスリッパークラッチの役割。",
-        "ca": "WorldSBK Technical Briefing: Anàlisi oficial de la gestió del fre motor i el paper dels embragatges antiribot en frenades extremes al Mundial de Superbike.",
-        "en": "WorldSBK official technical briefing: In-depth review of back-torque limiting clutches and chassis stability under heavy deceleration in World Superbike."
-      },
-      "editorialCommentary": {
-        "ja": "市販車最高峰クラスのWorldSBKでも、バックトルクリミッターの調律はブレーキング時の車体ピッチング抑制とコーナリング進入姿勢の決定打となります。",
-        "ca": "Fins i tot a la categoria reina de motos de producció com el WorldSBK, la calibració de l'embragatge antiribot és crucial per estabilitzar el pas per corba en frenada límit.",
-        "en": "In production-based pinnacle racing like WorldSBK, fine-tuning the back-torque limiter remains fundamental to managing pitch and establishing corner-entry stability."
-      }
-    },
-    {
-      "platform": "X",
-      "citationType": "official_channel",
-      "accountName": "MotoGP",
-      "handle": "@MotoGP",
-      "url": "https://x.com/MotoGP",
-      "publishedDate": "2026-11-15",
-      "quotedPostText": {
-        "ja": "MotoGP公式ピットレーン技術解説：シームレストランスミッションとスリッパークラッチ機構がもたらす極限の進入安定性とテレメトリーデータ。",
-        "ca": "MotoGP Pit Lane Tech: Anàlisi de telemetria i funcionament conjunt del canvi seamless amb l'embragatge antiribot per estabilitzar la frenada en MotoGP.",
-        "en": "MotoGP Official Pit Lane Tech: Telemetry examination of engine-braking management and slipper clutch mechanical slip during high-speed corner entries."
-      },
-      "editorialCommentary": {
-        "ja": "グランプリマシンであっても、後輪の急激なホッピングを防ぎタイヤ摩擦円を保持する基礎物理は全く同一の工学原理に基づいています。",
-        "ca": "Fins i tot als prototips de MotoGP, la física fonamental per evitar el xàter posterior i mantenir el cercle de fricció segueix els mateixos principis mecànics.",
-        "en": "Even on cutting-edge MotoGP prototypes, preventing rear chatter and preserving the friction circle relies on identical mechanical foundations."
-      }
-    },
-    {
       "platform": "OfficialWeb",
       "citationType": "official_web",
       "accountName": "F.C.C. Co., Ltd. Motorsports Engineering",

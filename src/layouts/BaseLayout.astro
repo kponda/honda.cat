@@ -46,6 +46,7 @@ const ogImageUrl = safeOgImage.startsWith('http')
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
     <title>{title}</title>
     <meta name="description" content={description} />
 
@@ -283,23 +284,5 @@ const ogImageUrl = safeOgImage.startsWith('http')
   </head>
   <body>
     <slot />
-
-    <!-- Official X (Twitter) Widget Loader for Embedded Official Posts & Timelines -->
-    <script is:inline>
-      document.addEventListener('DOMContentLoaded', () => {
-        if (
-          document.querySelector('blockquote.twitter-tweet, a.twitter-timeline') &&
-          !document.getElementById('twitter-wjs')
-        ) {
-          const s = document.createElement('script');
-          s.id = 'twitter-wjs';
-          s.src = 'https://platform.twitter.com/widgets.js';
-          s.async = true;
-          s.charset = 'utf-8';
-          document.body.appendChild(s);
-        }
-      });
-    </script>
-
   </body>
 </html>

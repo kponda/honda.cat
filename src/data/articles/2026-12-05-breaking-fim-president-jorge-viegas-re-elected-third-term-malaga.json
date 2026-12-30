@@ -18,25 +18,6 @@
   ],
   "snsCitations": [
     {
-      "platform": "X",
-      "citationType": "official_channel",
-      "accountName": "FIM",
-      "handle": "@FIM_live",
-      "url": "https://x.com/FIM_live",
-      "publishedDate": "2026-12-04",
-      "verifiedAt": "2026-12-05T01:00:00Z",
-      "quotedPostText": {
-        "ja": "FIM年次総会2026がスペイン・マラガのFYCMAにて開催。103の国内二輪連盟（FMN）代表が集結し、現職ホルヘ・ヴィエガス会長の3期目信任投票を実施。",
-        "ca": "L'Assemblea General de la FIM 2026 se celebra al FYCMA de Màlaga amb la presència de 103 federacions nacionals per votar la reelecció del president Jorge Viegas.",
-        "en": "The 2026 FIM General Assembly convenes at FYCMA Málaga with delegates from 103 national federations voting on the re-election of President Jorge Viegas."
-      },
-      "editorialCommentary": {
-        "ja": "FIM公式によるマラガ総会の議事進行速報。世界103カ国の国内連盟が圧倒的多数で現職ヴィエガス会長を支持しました。",
-        "ca": "Comunicació oficial de la FIM sobre l'Assemblea General de Màlaga, ratificant el suport massiu de 103 federacions nacionals.",
-        "en": "Official FIM channel report on the Málaga General Assembly, demonstrating overwhelming support across 103 national federations."
-      }
-    },
-    {
       "platform": "OfficialWeb",
       "citationType": "official_web",
       "accountName": "Fédération Internationale de Motocyclisme Official",

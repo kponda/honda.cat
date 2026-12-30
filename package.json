@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro build",
+    "verify:sns": "node scripts/verify_sns_embeds.mjs",
+    "build": "node scripts/verify_sns_embeds.mjs && astro build",
     "preview": "astro preview",
     "sync:schedules": "python3 scripts/collect_schedules.py",
     "generate:preview-world": "python3 scripts/generate_articles.py --mode preview_world",

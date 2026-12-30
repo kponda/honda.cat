@@ -19,6 +19,52 @@
   ],
   "snsCitations": [
     {
+      "platform": "X",
+      "citationType": "direct_post",
+      "accountName": "TNT Sports Bikes",
+      "handle": "@bikesontnt",
+      "url": "https://x.com/bikesontnt",
+      "postUrl": "https://x.com/bikesontnt/status/2135645152475545900",
+      "publishedDate": "2026-12-23",
+      "mediaUrls": [
+        "https://pbs.twimg.com/media/HaNV8pKWIAAQmnH.jpg"
+      ],
+      "verifiedAt": "2026-12-30",
+      "quotedPostText": {
+        "ja": "引退という選択肢はバウティスタにはなかった。2度のWorldSBK王者がStrack Racing＆ドゥカティからMotoAmericaスーパーバイクへ転戦すると正式発表。",
+        "ca": "La retirada mai va ser una opció per a Bautista. El bicampió de WorldSBK anuncia el seu salt a MotoAmerica amb Strack Racing i Ducati.",
+        "en": "Retirement was never an option for Bautista 💪 The 2x WorldSBK World Champion has finally announced his next chapter switching to the Superbike Championship across the pond with Strack Racing and Ducati in MotoAmerica."
+      },
+      "editorialCommentary": {
+        "ja": "TNT Sports BikesによるバウティスタMotoAmerica電撃参戦のビジュアル速報。42歳での北米チャレンジに欧州パドックも沸いた。",
+        "ca": "Cobertura visual de TNT Sports Bikes destacant el nou capítol nord-americà d'Álvaro Bautista.",
+        "en": "Visual dispatch from TNT Sports Bikes spotlighting Bautista's move across the Atlantic with Ducati."
+      }
+    },
+    {
+      "platform": "X",
+      "citationType": "direct_post",
+      "accountName": "THE MOTO",
+      "handle": "@themoto2nd",
+      "url": "https://x.com/themoto2nd",
+      "postUrl": "https://x.com/themoto2nd/status/2135669369065599469",
+      "publishedDate": "2026-12-23",
+      "mediaUrls": [
+        "https://pbs.twimg.com/media/HaNr-XbWwAAbwW7.jpg"
+      ],
+      "verifiedAt": "2026-12-30",
+      "quotedPostText": {
+        "ja": "MotoAmericaスーパーバイクの2027年、バウティスタがドゥカティで参戦。Strack Racingから新型ドゥカティPanigale V4 Rで北米戦線に初登場する。",
+        "ca": "Álvaro Bautista competirà a MotoAmerica Superbike 2027 amb la nova Ducati Panigale V4 R de l'equip Strack Racing.",
+        "en": "Alvaro Bautista will make his MotoAmerica Superbike debut in 2027 riding a new Ducati Panigale V4 R for Strack Racing."
+      },
+      "editorialCommentary": {
+        "ja": "ドゥカティ北米の正式発表を日本語で速報した写真付きポスト。2027年のMotoAmericaはかつてない注目度になりそうだ。",
+        "ca": "Resum en imatges de l'anunci de Ducati North America sobre l'arribada de Bautista a la categoria reina dels EUA.",
+        "en": "Photo post recapping Ducati North America's official announcement of Bautista's 2027 Panigale V4 R campaign."
+      }
+    },
+    {
       "platform": "YouTube",
       "citationType": "official_channel",
       "accountName": "MotoAmerica Official",
@@ -58,25 +104,6 @@
         "ja": "MotoAmerica公式が世界に向けて発信した電撃ティザー。全米のロードレース界に激震が走った瞬間を捉えています。",
         "ca": "El clip oficial que ha sacsejat el paddock nord-americà anunciant l'arribada del pilot de Talavera de la Reina.",
         "en": "The high-voltage official announcement clip that sent shockwaves across the American and international road racing paddock."
-      }
-    },
-    {
-      "platform": "X",
-      "citationType": "hashtag_hub",
-      "accountName": "MotoAmerica on X",
-      "handle": "MotoAmerica",
-      "url": "https://x.com/MotoAmerica",
-      "publishedDate": "2026-12-22",
-      "verifiedAt": "2026-12-23T10:00:00Z",
-      "quotedPostText": {
-        "ja": "MotoAmerica公式Xアカウント（@MotoAmerica）：世界王者アルバロ・バウティスタの2027年フル参戦決定を世界中のファンへ速報発信。",
-        "ca": "Compte oficial de MotoAmerica a X (@MotoAmerica): Cobertura oficial de l'arribada del bicampió mundial Álvaro Bautista a la graella americana.",
-        "en": "MotoAmerica Official X Account (@MotoAmerica): Official breaking announcements regarding two-time WorldSBK Champion Álvaro Bautista joining the grid for 2027."
-      },
-      "editorialCommentary": {
-        "ja": "ダニロ・ペトルッチらとの因縁の再戦を含め、世界中のモータースポーツファンから熱狂的なリアクションが寄せられています。",
-        "ca": "Reaccions entusiastes a escala global davant el futur enfrontament entre Bautista i Danilo Petrucci en traçats americans.",
-        "en": "Riders and fans across the globe are reacting to Bautista's North American venture and the anticipated rematches with rivals like Petrucci."
       }
     }
   ],
