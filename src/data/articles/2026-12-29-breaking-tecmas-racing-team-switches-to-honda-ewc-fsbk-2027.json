@@ -20,38 +20,50 @@
   "snsCitations": [
     {
       "platform": "X",
-      "citationType": "official_channel",
-      "accountName": "FIM EWC",
-      "handle": "@FIM_EWC",
-      "url": "https://x.com/FIM_EWC",
-      "verifiedAt": "2026-12-29T10:00:00Z",
+      "citationType": "direct_post",
+      "accountName": "Team Étoile | チーム・エトワール | #25 EWC",
+      "handle": "@TeamEtoile25",
+      "url": "https://x.com/TeamEtoile25",
+      "postUrl": "https://x.com/TeamEtoile25/status/2104237572360732816",
+      "publishedDate": "2026-09-27",
+      "mediaUrls": [
+        "https://pbs.twimg.com/media/HTPAyZnWYAABqmJ.jpg",
+        "https://pbs.twimg.com/media/HTPAyZkXwAAthRB.jpg",
+        "https://pbs.twimg.com/media/HTPAyZfWwAAYNSH.jpg"
+      ],
+      "verifiedAt": "2026-12-30",
       "quotedPostText": {
-        "ja": "FIM世界耐久選手権（EWC）公式アカウント。2027年シーズンに向けた各チームの登録およびマニュファクチャラー体制の最新情報。",
-        "ca": "Compte oficial del Campionat del Món de Resistència FIM EWC amb informació sobre els equips i canvis de constructor per al 2027.",
-        "en": "FIM Endurance World Championship official account sharing team registrations and manufacturer lineups for the 2027 campaign."
+        "ja": "【Race2 結果 / FSBK最終戦 マニクール】2位フィニッシュ。お声がけいただいたTecmasのArnaudさんにも、いいレースをお見せできたのではないかと思います。#FSBK #MagnyCours",
+        "ca": "Resultat Cursa 2 / Final FSBK Magny-Cours: 2a posició. Agreïm la confiança d'en Arnaud de Tecmas i tanquem la temporada 2026 amb una gran cursa.",
+        "en": "FSBK Magny-Cours Finale Race 2: 2nd place! Pleased to deliver a great race for Arnaud at Tecmas as Team Etoile wraps up the 2026 season."
       },
       "editorialCommentary": {
-        "ja": "ル・マンやボルドールで常に上位を争ってきた名門テクマスのホンダ電撃復帰は、2027年EWCスーパーストック（SST）クラスの勢力図を大きく塗り替える決定打です。",
-        "ca": "El retorn de l'emblemàtic equip Tecmas a Honda sacseja per complet l'escenari de la categoria Superstock de cara a l'EWC 2027 a Le Mans i al Bol d'Or.",
-        "en": "Tecmas Racing Team's high-profile return to Honda represents a massive shakeup for the 2027 FIM EWC Superstock grid at Le Mans and Bol d'Or."
+        "ja": "EWCとFSBKの両戦線で戦うTeam ÉtoileがTecmas陣営への感謝を綴った現地3枚組フォト。フランス選手権の現場感とTecmasの存在感が伝わる。",
+        "ca": "Tres fotografies de Team Étoile a Magny-Cours amb menció directa a Tecmas dins el pàdoc de FSBK i EWC.",
+        "en": "Three trackside photos from Team Etoile's FSBK finale directly referencing Tecmas inside the shared French Superbike and EWC paddock."
       }
     },
     {
       "platform": "X",
-      "citationType": "official_channel",
-      "accountName": "Honda France Moto",
-      "handle": "@HondaFranceMoto",
-      "url": "https://x.com/HondaFranceMoto",
-      "verifiedAt": "2026-12-29T10:00:00Z",
+      "citationType": "direct_post",
+      "accountName": "FIM EWC",
+      "handle": "@FIM_EWC",
+      "url": "https://x.com/FIM_EWC",
+      "postUrl": "https://x.com/FIM_EWC/status/2105930835220164832",
+      "publishedDate": "2026-10-02",
+      "mediaUrls": [
+        "https://pbs.twimg.com/media/HTnE7iIXYAAGYhs.jpg"
+      ],
+      "verifiedAt": "2026-12-30",
       "quotedPostText": {
-        "ja": "ホンダ・フランス公式レーシングアカウント。テクマス・レーシングチームとの新たなパートナーシップおよびCBR1000RR-R投入アナウンス。",
-        "ca": "Compte oficial de Honda France Moto anunciant l'acord de col·laboració amb el Tecmas Racing Team i el desplegament de la CBR1000RR-R.",
-        "en": "Honda France Moto official account confirming the partnership with Tecmas Racing Team deploying the CBR1000RR-R Fireblade."
+        "ja": "🗓️ THE 2027 FIM EWC CALENDAR \n\n8–11 APR. — 24 Heures Motos\n4–5 JUNE — 8 Hours of Spa\n2–4 JULY — 8 Hours of Suzuka\n16–19 SEPT. — Bol d’Or\n\nFour rounds. Four iconic circuits. \nOne World Championship. 🌍🏆\n#FIMEWC",
+        "ca": "🗓️ THE 2027 FIM EWC CALENDAR \n\n8–11 APR. — 24 Heures Motos\n4–5 JUNE — 8 Hours of Spa\n2–4 JULY — 8 Hours of Suzuka\n16–19 SEPT. — Bol d’Or\n\nFour rounds. Four iconic circuits. \nOne World Championship. 🌍🏆\n#FIMEWC",
+        "en": "🗓️ THE 2027 FIM EWC CALENDAR \n\n8–11 APR. — 24 Heures Motos\n4–5 JUNE — 8 Hours of Spa\n2–4 JULY — 8 Hours of Suzuka\n16–19 SEPT. — Bol d’Or\n\nFour rounds. Four iconic circuits. \nOne World Championship. 🌍🏆\n#FIMEWC"
       },
       "editorialCommentary": {
-        "ja": "国内スプリント最高峰FSBKと世界耐久SSTという2大プログラムを強力サポートするホンダ・フランスの本気度が伝わってきます。",
-        "ca": "Honda France aposta fort per un doble programa d'elit que abraça tant el certamen nacional de Superbike com el Mundial d'Endurança.",
-        "en": "Honda France reinforces its competitive commitment by backing a dual top-tier programme across both the national FSBK series and the global EWC."
+        "ja": "FIM EWC公式による2027年シーズンのカレンダー告知画像。テクマスがCBR1000RR-Rで復帰する戦いの舞台が並ぶ。",
+        "ca": "Calendari oficial del Mundial FIM EWC 2027 on competirà el retorn de Tecmas amb Honda.",
+        "en": "Official 2027 FIM EWC calendar graphic framing the rounds ahead for Tecmas Racing Team's Honda return."
       }
     },
     {

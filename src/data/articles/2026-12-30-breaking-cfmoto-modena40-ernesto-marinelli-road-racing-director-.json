@@ -19,25 +19,52 @@
   "snsCitations": [
     {
       "platform": "X",
-      "citationType": "official_channel",
-      "accountName": "WorldSBK",
-      "handle": "@WorldSBK",
-      "url": "https://x.com/WorldSBK",
-      "publishedDate": "2026-12-29T18:00:00Z",
-      "verifiedAt": "2026-12-30T03:00:00Z",
+      "citationType": "direct_post",
+      "accountName": "Aspar Team",
+      "handle": "@AsparTeam",
+      "url": "https://x.com/AsparTeam",
+      "postUrl": "https://x.com/AsparTeam/status/2137843743097323844",
+      "publishedDate": "2026-12-29",
+      "mediaUrls": [
+        "https://pbs.twimg.com/media/HasljVkWoAANl29.jpg"
+      ],
+      "verifiedAt": "2026-12-30",
       "quotedPostText": {
-        "ja": "2027年に向けたパドック重大ニュース：CFMOTOが伊リミニにレース技術部門を新設し、元ドゥカティSBK総帥エルネスト・マリネッリ氏をロードレースディレクターに招聘！ #WorldSBK",
-        "ca": "Notícia destacada al pàdoc de cara al 2027: CFMOTO crea el Departament de Tecnologia de Curses a Rímini i fitxa l'exdirector de Ducati SBK Ernesto Marinelli com a Road Racing Director! #WorldSBK",
-        "en": "Major paddock news ahead of 2027: CFMOTO establishes European Racing Technology Department in Rimini and signs former Ducati SBK boss Ernesto Marinelli as Road Racing Director! #WorldSBK"
+        "ja": "CFMOTOがイタリアに新しいレース技術部門を設立し、エルネスト・マリネッリ氏のロードレースディレクター就任を発表。モータースポーツの頂点を目指し体制を強化する。",
+        "ca": "CFMOTO obre un nou Departament de Tecnologia de Curses a Itàlia i anuncia el fitxatge d'Ernesto Marinelli com a Road Racing Director.",
+        "en": "CFMOTO Aims for the Top of Motorsport: opens a new Racing Technology Department established in Italy for the development of racing technologies and announces the appointment of Ernesto Marinelli as Road Racing Director."
       },
       "editorialCommentary": {
-        "ja": "WorldSBK公式が速報。元ドゥカティの名将マリネッリの電撃復帰はパドック全体に大きな衝撃を与えています。",
-        "ca": "El compte oficial de WorldSBK destaca el fitxatge d'Ernesto Marinelli, un retorn clau que sacseja el campionat de producció.",
-        "en": "WorldSBK official announcement acknowledging Ernesto Marinelli's high-profile return to head CFMOTO's production racing push."
+        "ja": "CFMOTOとMoto2/Moto3でタッグを組む名門アスパーチーム公式による写真付き速報。欧州開発拠点とマリネッリ氏招聘の重要性が端的に伝わる。",
+        "ca": "Publicació oficial d'Aspar Team amb imatge destacant l'obertura del centre italià de CFMOTO i l'arribada de Marinelli.",
+        "en": "Official photo announcement from partner squad Aspar Team highlighting CFMOTO's new Italian racing department and Marinelli's appointment."
       }
     },
     {
-      "platform": "YouTube",
+      "platform": "X",
+      "citationType": "direct_post",
+      "accountName": "Alessio Piana",
+      "handle": "@AlessioPiana130",
+      "url": "https://x.com/AlessioPiana130",
+      "postUrl": "https://x.com/AlessioPiana130/status/2137844923579666764",
+      "publishedDate": "2026-12-29",
+      "mediaUrls": [
+        "https://pbs.twimg.com/media/HasmcYHW8AAgBOL.jpg"
+      ],
+      "verifiedAt": "2026-12-30",
+      "quotedPostText": {
+        "ja": "エルネスト・マリネッリ氏が2027年3月1日付でCFMOTOの新ロードレースディレクターに就任。ドゥカティで22年間活躍し、テルミニョーニを経てリミニのModena40を統括する。",
+        "ca": "Ernesto Marinelli assumirà el càrrec de Road Racing Director de CFMOTO l'1 de març de 2027 al centre Modena40 de Rímini després de 22 anys a Ducati i la seva etapa a Termignoni.",
+        "en": "Ernesto Marinelli takes over as CFMOTO's Road Racing Director from March 1, 2027 at Modena40 in Rimini, overseeing Moto2/Moto3 with Aspar and upcoming WorldSBK preparations."
+      },
+      "editorialCommentary": {
+        "ja": "イタリアの専門記者アレッシオ・ピアナ氏による写真付き解説。ドゥカティ退任からテルミニョーニ時代、そして2027年のSBK見据えた人事の背景が濃い。",
+        "ca": "Context detallat del periodista italià Alessio Piana sobre la trajectòria de Marinelli i el salt cap a Superbike.",
+        "en": "Detailed background from Italian motorsport journalist Alessio Piana linking Marinelli's 22-year Ducati history with CFMOTO's Superbike ambitions."
+      }
+    },
+    {
+      "platform": "OfficialWeb",
       "citationType": "official_channel",
       "accountName": "WorldSBK",
       "handle": "@WorldSBK",
