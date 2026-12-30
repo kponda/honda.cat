@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "lastScoutedAt": "2026-12-29T22:50:20.852884+00:00",
+  "lastScoutedAt": "2026-12-30T03:24:25.319165+00:00",
   "dailyPublishedCount": {
     "2026-11-28": 1,
     "2026-11-29": 2,
@@ -18,9 +18,33 @@
     "2026-12-19": 2,
     "2026-12-23": 1,
     "2026-12-25": 1,
-    "2026-12-29": 1
+    "2026-12-29": 1,
+    "2026-12-30": 1
   },
   "events": [
+    {
+      "canonicalEventKey": "2026-12-29-cfmoto-modena40-ernesto-marinelli-road-racing-director-worldsbk",
+      "eventType": "factory_entry_exit",
+      "primaryEntities": [
+        "CFMOTO",
+        "Ernesto Marinelli",
+        "Modena40",
+        "WorldSBK",
+        "Ducati Corse"
+      ],
+      "headlineJa": "【WorldSBK電撃参戦へ】CFMOTOが伊リミニにレース技術部門を新設！元ドゥカティSBK総責任者エルネスト・マリネッリをロードレースディレクターに招聘、2027年V4スーパーバイクで世界選手権進出を加速",
+      "headlineEn": "CFMOTO Establishes European Racing Technology Department in Rimini, Names Ex-Ducati Boss Ernesto Marinelli as Road Racing Director Ahead of 2027 WorldSBK Entry",
+      "impactScore": 82,
+      "sensitivityLevel": "normal",
+      "status": "published",
+      "firstDetectedAt": "2026-12-30T03:16:26.098400+00:00",
+      "publishedAt": "2026-12-30",
+      "articleId": "2026-12-30-breaking-cfmoto-modena40-ernesto-marinelli-road-racing-director-",
+      "sourceUrls": [
+        "https://www.cfmoto.com",
+        "https://www.worldsbk.com/en/news"
+      ]
+    },
     {
       "canonicalEventKey": "2026-12-26-tecmas-racing-team-switches-to-honda-ewc-fsbk-2027",
       "eventType": "factory_entry_exit",
